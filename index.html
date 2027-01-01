@@ -225,6 +225,29 @@
                         <span>🎭 Try Demo Customer Mode</span>
                     </button>
                 </div>
+
+                <!-- Direct Master Super Admin Login Tab (Locked exclusively to 8488868383) -->
+                <div class="pt-2 border-t border-purple-100">
+                    <button type="button" onclick="toggleAuthSuperAdminBox()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-purple-900 to-indigo-900 hover:from-purple-800 hover:to-indigo-800 text-white font-extrabold text-xs shadow flex items-center justify-center gap-2 transition">
+                        <span>👑 Super Admin (Owner Only)</span>
+                    </button>
+                    <div id="auth-superadmin-box" class="hidden mt-2.5 p-3.5 rounded-2xl bg-purple-50 border-2 border-purple-300 space-y-2.5">
+                        <div class="flex items-center justify-between">
+                            <span class="text-[11px] font-extrabold text-purple-950">🔐 Master Number Verification Only</span>
+                            <span class="text-[10px] font-mono bg-purple-200 text-purple-950 px-2 py-0.5 rounded font-bold">8488868383 Only</span>
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="px-2.5 py-2 rounded-xl bg-white border border-purple-200 text-xs font-bold text-slate-700 flex items-center">+91</span>
+                            <input type="tel" id="auth-sa-phone" maxlength="10" inputmode="numeric" placeholder="Enter Master Number" class="w-full px-3 py-2 rounded-xl border border-purple-300 bg-white text-sm font-mono font-extrabold">
+                            <button type="button" onclick="sendAuthSuperAdminOtp()" class="shrink-0 px-3 py-2 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-bold text-xs">Send OTP</button>
+                        </div>
+                        <div id="auth-sa-otp-row" class="hidden flex gap-2">
+                            <input type="text" id="auth-sa-otp-input" maxlength="6" placeholder="6-Digit OTP" class="w-full px-3 py-2 rounded-xl border border-emerald-400 bg-white text-center font-mono font-extrabold text-sm">
+                            <button type="button" onclick="verifyAuthSuperAdminLogin()" class="shrink-0 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-xs">Open Control</button>
+                        </div>
+                        <p id="auth-sa-hint" class="text-[11px] font-mono text-purple-800 font-bold"></p>
+                    </div>
+                </div>
             </div>
 
             <div class="mt-4 pt-3 border-t border-slate-100 text-center text-[11px] text-slate-400">
@@ -493,7 +516,7 @@
                     </button>
 
                     <button onclick="selectMenuTab('superadmin')" id="tab-superadmin" class="super-admin-only-el hidden w-full text-left px-4 py-2.5 text-sm font-extrabold text-purple-900 bg-purple-100/80 hover:bg-purple-200 flex items-center gap-3">
-                        <span>👑</span><span>Super Admin VIP Free Control</span>
+                        <span>👑</span><span>Super Admin (Owner Only)</span>
                     </button>
 
                     <div class="my-1.5 border-t border-slate-100"></div>
@@ -1333,79 +1356,155 @@
             <div class="bg-white rounded-2xl p-6 shadow-xs border max-w-3xl mx-auto space-y-4">
                 <div class="flex justify-between items-center border-b pb-4">
                     <h2 class="text-xl font-extrabold">RO Plant Management SaaS (DBN Edition)</h2>
-                    <button onclick="switchTab('daily')" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">← Back</button>
+                    <button onclick="switchTab('daily')" class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-xs font-bold">← Back</button>
                 </div>
-                <p class="text-sm text-slate-600">મિનરલ વોટર પ્લાન્ટ અને 20L જાર સપ્લાય બિઝનેસ માટેનું સંપૂર્ણ ડિજિટલ બિલિંગ અને મેનેજમેન્ટ સોફ્ટવેર.</p>
-                <div class="bg-sky-900 text-white rounded-2xl p-4">
-                    <p class="text-xs text-sky-300 font-bold uppercase">Developer</p>
-                    <p class="text-lg font-extrabold">Developed by Bhavesh Dabhi (DBN)</p>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    RO Plant Management SaaS is a complete cloud-synced billing, daily 20L jar & litre delivery tracking, GST & Non-GST A4 invoice generator, and customer ledger solution built for RO Water Plant owners.
+                </p>
+                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-xs text-sky-900 space-y-1">
+                    <p><strong>Developer & Owner:</strong> Bhavesh Dabhi</p>
+                    <p><strong>Support Mobile:</strong> +91 84888 68383</p>
+                    <p><strong>Email:</strong> bhaveshdabhi9410@gmail.com</p>
                 </div>
             </div>
         </section>
 
-        <!-- TAB 14: PRIVACY -->
+        <!-- TAB 14: PRIVACY POLICY & TERMS -->
         <section id="view-privacy" class="hidden space-y-6">
             <div class="bg-white rounded-2xl p-6 shadow-xs border max-w-3xl mx-auto space-y-4">
                 <div class="flex justify-between items-center border-b pb-4">
-                    <h2 class="text-xl font-extrabold">🛡️ Privacy Policy & Terms</h2>
-                    <button onclick="closePrivacyOrBack()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">← Back</button>
+                    <h2 class="text-xl font-extrabold">🛡️ Privacy Policy, Terms & Refund Policy</h2>
+                    <button onclick="closePrivacySection()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-xs font-bold">← Back</button>
                 </div>
-                <p class="text-sm text-slate-600">Each RO Plant operates on an isolated cloud workspace identified by its unique Plant Sync ID. Developed by Bhavesh Dabhi.</p>
+                <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
+                    <p><strong>1. Data Privacy & Account Isolation:</strong> Each RO Plant account is isolated by its registered Gmail/Mobile and unique Sync ID. Your customer records, daily entries, and invoices are stored securely in your private cloud workspace.</p>
+                    <p><strong>2. Subscription & Pricing:</strong> New users receive a 7-Day Free Trial. Paid plans are available at ₹49/Month, ₹249/6 Months, and ₹549/12 Months (+1 Month Free on first-time annual activation) via Razorpay.</p>
+                    <p><strong>3. Cancellation & Refund Policy:</strong> Users may try the 7-Day Free Trial or Demo Mode before purchasing. Digital subscription activations are non-refundable once unlocked, except in the case of duplicate payment charges.</p>
+                </div>
             </div>
         </section>
 
-        <!-- TAB 15: SUPER ADMIN VIP FREE ACCESS CONTROL (MASTER OWNER ONLY) -->
+        <!-- TAB 15: SUPER ADMIN VIP FREE ACCESS CONTROL & ALL REGISTERED USERS DIRECTORY (MASTER OWNER ONLY) -->
         <section id="view-superadmin" class="hidden space-y-6">
-            <div class="bg-white rounded-2xl p-6 shadow-xs border-2 border-purple-300 max-w-4xl mx-auto space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-xs border-2 border-purple-300 max-w-5xl mx-auto space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-purple-100 pb-4">
                     <div>
-                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-100 text-purple-900 uppercase">👑 Master Super Admin (8488868383)</span>
-                        <h2 class="text-xl font-extrabold text-slate-900 mt-1">Free Lifetime VIP Access & Razorpay Key Control</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">અહીં ઉમેરેલા મોબાઈલ નંબર અથવા Sync ID વાળા એકાઉન્ટને ક્યારેય પેમેન્ટ નહીં કરવું પડે (Lifetime Free).</p>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-100 text-purple-900 uppercase">👑 Master Super Admin Only (8488868383)</span>
+                        <h2 class="text-xl font-extrabold text-slate-900 mt-1">All Registered Users, Plants & VIP Control</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">આ પેનલ ફક્ત તમારી Master ID (`8488868383`) માં જ દેખાય છે — અહીં બધા જ રજિસ્ટર થયેલા યુઝર્સ અને પ્લાન્ટ્સની સંખ્યા તથા લિસ્ટ દેખાશે.</p>
                     </div>
                     <button onclick="switchTab('daily')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">← Back</button>
                 </div>
 
-                <!-- Razorpay Key Config -->
-                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-3">
-                    <p class="text-xs font-extrabold text-sky-950">💳 Razorpay Live / Test Key ID Setting</p>
-                    <div class="flex flex-col sm:flex-row gap-2">
-                        <input type="text" id="sa-razorpay-key" placeholder="rzp_live_xxxxxxxxxxxx or rzp_test_xxxxxxxxxxxx" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 bg-white font-mono text-xs font-bold">
-                        <button type="button" onclick="saveSuperAdminConfig()" class="shrink-0 px-5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold shadow">
-                            💾 Save Razorpay Key
-                        </button>
+                <!-- Summary Stats for Master Super Admin -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="bg-purple-50 border border-purple-200 rounded-2xl p-4">
+                        <p class="text-[11px] font-bold text-purple-800 uppercase">Total Registered Plants</p>
+                        <p id="sa-stat-total-users" class="text-2xl font-extrabold text-purple-950 mt-1">0</p>
                     </div>
-                    <p class="text-[11px] text-sky-700">Razorpay Dashboard માંથી Live Key ID મળે એટલે અહીં પેસ્ટ કરીને Save કરો — ગ્રાહકોના પેમેન્ટ સીધા તમારા બેંક ખાતામાં આવવા લાગશે.</p>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
+                        <p class="text-[11px] font-bold text-emerald-800 uppercase">Paid Active Plans</p>
+                        <p id="sa-stat-paid-users" class="text-2xl font-extrabold text-emerald-800 mt-1">0</p>
+                    </div>
+                    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4">
+                        <p class="text-[11px] font-bold text-sky-800 uppercase">7-Day Free Trial</p>
+                        <p id="sa-stat-trial-users" class="text-2xl font-extrabold text-sky-900 mt-1">0</p>
+                    </div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
+                        <p class="text-[11px] font-bold text-amber-800 uppercase">VIP Free Members</p>
+                        <p id="sa-stat-vip-users" class="text-2xl font-extrabold text-amber-900 mt-1">0</p>
+                    </div>
                 </div>
 
-                <!-- Add New VIP Free Number -->
+                <!-- Registered Users & Plants Directory -->
+                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-sm font-extrabold text-slate-900">👥 All Registered Customers / Plants List (બધા યુઝર્સની યાદી)</h3>
+                            <p class="text-[11px] text-slate-500">દરેક નવો ગ્રાહક જેવો પ્લાન્ટ સેટ કરશે કે તરત જ તેની વિગત અહીં ઓટોમેટિક ઉમેરાઈ જશે.</p>
+                        </div>
+                        <div class="flex items-center gap-2">
+                            <input type="text" id="sa-users-search" onkeyup="renderSuperAdminUsersTable()" placeholder="🔍 Search Plant, Owner, Phone, Gmail..." class="px-3 py-1.5 rounded-xl border border-slate-300 bg-white text-xs font-semibold">
+                            <button type="button" onclick="refreshSuperAdminDirectoryFromCloud()" class="px-3 py-1.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold">🔄 Refresh</button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto bg-white rounded-xl border border-slate-200">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase bg-slate-50">
+                                    <th class="py-2.5 px-4">Sr.</th>
+                                    <th class="py-2.5 px-4">Plant Name & Sync ID</th>
+                                    <th class="py-2.5 px-4">Owner Name</th>
+                                    <th class="py-2.5 px-4">Login Mobile / Gmail</th>
+                                    <th class="py-2.5 px-4">Plan Status</th>
+                                    <th class="py-2.5 px-4">Joined / Last Active</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sa-users-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Razorpay Key Config (OTP Locked) -->
+                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-3">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <p class="text-xs font-extrabold text-sky-950">💳 Razorpay Live / Test Key ID Setting</p>
+                        <span id="sa-key-lock-badge" class="self-start sm:self-auto px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-900">🔓 Unlocked</span>
+                    </div>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="sa-razorpay-key" placeholder="rzp_live_xxxxxxxxxxxx or rzp_test_xxxxxxxxxxxx" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 bg-white font-mono text-xs font-bold disabled:bg-slate-100 disabled:text-slate-500">
+                        <button type="button" id="sa-save-key-btn" onclick="saveSuperAdminConfig()" class="shrink-0 px-5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold shadow">
+                            💾 Save & Lock Key
+                        </button>
+                        <button type="button" id="sa-request-otp-btn" onclick="requestOtpToUnlockRazorpayKey()" class="hidden shrink-0 px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow">
+                            📲 Send OTP to Unlock (8488868383)
+                        </button>
+                    </div>
+                    <div id="sa-key-otp-verify-box" class="hidden flex flex-col sm:flex-row items-center gap-2 bg-amber-50 border border-amber-300 p-3 rounded-xl">
+                        <span class="text-xs font-bold text-amber-900">Enter OTP sent to +91 8488868383:</span>
+                        <input type="text" id="sa-key-otp-input" maxlength="6" placeholder="6-Digit OTP" class="w-36 px-3 py-1.5 rounded-lg border border-amber-400 bg-white text-center font-mono font-extrabold text-sm">
+                        <button type="button" onclick="verifyOtpToUnlockRazorpayKey()" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">✅ Verify & Unlock</button>
+                    </div>
+                </div>
+
+                <!-- Add Time-Limited Free VIP Member -->
                 <div class="bg-purple-50/70 border border-purple-200 rounded-2xl p-4 space-y-3">
-                    <h3 class="text-sm font-extrabold text-purple-950">➕ Add New Free Lifetime Mobile Number (નવો Free નંબર ઉમેરો)</h3>
-                    <form onsubmit="addVipFreeNumber(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                    <h3 class="text-sm font-extrabold text-purple-950">➕ Grant Time-Limited Free VIP Member (દિવસ / મહિના મુજબ Free Access આપો)</h3>
+                    <form onsubmit="addLimitedFreeMember(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
                         <div>
                             <label class="block text-[11px] font-bold text-slate-700 mb-1">Mobile Number (10 Digits) *</label>
                             <input type="tel" id="sa-new-vip-phone" maxlength="10" inputmode="numeric" required placeholder="e.g. 9825012345" class="w-full px-3.5 py-2 rounded-xl border border-purple-300 bg-white font-mono font-bold text-sm">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Name / Relation (કોનું એકાઉન્ટ છે)</label>
-                            <input type="text" id="sa-new-vip-label" placeholder="e.g. Brother / Friend Plant" class="w-full px-3.5 py-2 rounded-xl border border-purple-300 bg-white text-sm">
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Customer / Plant Label</label>
+                            <input type="text" id="sa-new-vip-label" placeholder="e.g. Patel RO Plant" class="w-full px-3.5 py-2 rounded-xl border border-purple-300 bg-white text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Free Limit Duration *</label>
+                            <div class="flex gap-1.5">
+                                <input type="number" id="sa-free-limit-value" min="1" max="365" value="30" required class="w-20 px-2.5 py-2 rounded-xl border border-purple-300 bg-white font-bold text-sm text-center">
+                                <select id="sa-free-limit-unit" class="w-full px-2.5 py-2 rounded-xl border border-purple-300 bg-white text-xs font-bold">
+                                    <option value="DAYS">Days (દિવસ)</option>
+                                    <option value="MONTHS">Months (મહિના)</option>
+                                </select>
+                            </div>
                         </div>
                         <button type="submit" class="py-2.5 px-4 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-extrabold text-xs shadow">
-                            ✅ Grant Lifetime Free
+                            🎖️ Grant VIP Member
                         </button>
                     </form>
                 </div>
 
-                <!-- List of VIP Numbers -->
+                <!-- List of Core VIP Access & Time-Limited VIP Members -->
                 <div>
-                    <h3 class="text-sm font-extrabold text-slate-800 mb-2">📋 Active Lifetime Free VIP Numbers List</h3>
+                    <h3 class="text-sm font-extrabold text-slate-800 mb-2">📋 Core VIP Access & Active Time-Limited VIP Members</h3>
                     <div class="overflow-x-auto">
                         <table class="w-full text-left border-collapse">
                             <thead>
                                 <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase bg-slate-50">
                                     <th class="py-2.5 px-4">Mobile Number</th>
                                     <th class="py-2.5 px-4">Account Label</th>
-                                    <th class="py-2.5 px-4">Role / Status</th>
+                                    <th class="py-2.5 px-4">Tier / Validity</th>
                                     <th class="py-2.5 px-4 text-right">Action</th>
                                 </tr>
                             </thead>
@@ -1436,9 +1535,10 @@
 
     <!-- Core Logic Script -->
     <script>
-        const STORAGE_KEY = 'ro_plant_whitelabel_saas_v1';
+        const STORAGE_KEY_PREFIX = 'ro_plant_whitelabel_saas_acct_';
         const USER_AUTH_KEY = 'ro_plant_saas_user_auth_v1';
         const SUPER_ADMIN_CONFIG_KEY = 'ro_plant_super_admin_cfg_v1';
+        const REGISTERED_USERS_CACHE_KEY = 'ro_plant_registered_users_dir_v1';
 
         const MASTER_SUPER_ADMIN_PHONE = '8488868383';
         const DEFAULT_VIP_FREE_LIST = [
@@ -1456,18 +1556,55 @@
 
         let superAdminConfig = {
             razorpayKeyId: 'rzp_test_YourKeyHere',
-            vipNumbers: [...DEFAULT_VIP_FREE_LIST]
+            razorpayKeyLocked: false,
+            vipNumbers: [...DEFAULT_VIP_FREE_LIST],
+            limitedFreeMembers: []
         };
+        let registeredUsersDirectory = [];
 
-        let isAdminMode = false, isDemoMode = false, returnedToAuthFromPrivacy = false;
-        let currentUserAccount = null, generatedDemoOtp = '', generatedResetOtp = '';
+        let isAdminMode = false, isDemoMode = false, isKeyUnlockedForEdit = false, returnedToAuthFromPrivacy = false;
+        window.isDemoMode = false;
+        let currentUserAccount = null, generatedDemoOtp = '', generatedResetOtp = '', generatedKeyUnlockOtp = '';
         let customers = [], entries = [], payments = [], cashSales = [], expenses = [];
-        let plantProfile = {
-            isConfigured: false, name: '', tagline: 'Pure & Hygienic RO Drinking Water', gst: '', email: '',
-            contact1Name: '', contact1Phone: '', contact2Name: '', contact2Phone: '', contact: '', address: '',
-            bankName: '', bankAc: '', bankIfsc: '', upi1: '', upi2: '', bank: '', logoData: '', qrData: '', syncCode: '', adminPin: '1234',
-            subscription: null
-        };
+        let plantProfile = getBlankPlantProfile();
+
+        function getBlankPlantProfile() {
+            return {
+                isConfigured: false, name: '', tagline: 'Pure & Hygienic RO Drinking Water', gst: '', email: '',
+                contact1Name: '', contact1Phone: '', contact2Name: '', contact2Phone: '', contact: '', address: '',
+                bankName: '', bankAc: '', bankIfsc: '', upi1: '', upi2: '', bank: '', logoData: '', qrData: '', syncCode: '', adminPin: '1234',
+                ownerAccountKey: '', subscription: null
+            };
+        }
+
+        function resetInMemoryPlantState() {
+            customers = [];
+            entries = [];
+            payments = [];
+            cashSales = [];
+            expenses = [];
+            plantProfile = getBlankPlantProfile();
+        }
+
+        function getAccountStorageKey(userObj = currentUserAccount) {
+            if (!userObj) return STORAGE_KEY_PREFIX + 'guest';
+            const cleanEmail = (userObj.email || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
+            if (cleanEmail) return STORAGE_KEY_PREFIX + 'email_' + cleanEmail;
+            const cleanPhone = normalizeTenDigitPhone(userObj.phone || '');
+            if (cleanPhone.length === 10) return STORAGE_KEY_PREFIX + 'phone_' + cleanPhone;
+            return STORAGE_KEY_PREFIX + (userObj.uid || 'default').replace(/[^a-zA-Z0-9_-]/g, '_');
+        }
+        window.getAccountStorageKey = getAccountStorageKey;
+
+        function getAccountCloudLookupId(userObj = currentUserAccount) {
+            if (!userObj) return '';
+            const cleanEmail = (userObj.email || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
+            if (cleanEmail) return 'acct_email_' + cleanEmail;
+            const cleanPhone = normalizeTenDigitPhone(userObj.phone || '');
+            if (cleanPhone.length === 10) return 'acct_phone_' + cleanPhone;
+            return '';
+        }
+        window.getAccountCloudLookupId = getAccountCloudLookupId;
 
         function normalizeTenDigitPhone(p) {
             const d = (p || '').replace(/\D/g, '');
@@ -1480,14 +1617,10 @@
                 if (raw) {
                     const parsed = JSON.parse(raw);
                     if (parsed.razorpayKeyId) superAdminConfig.razorpayKeyId = parsed.razorpayKeyId;
-                    if (Array.isArray(parsed.vipNumbers)) {
-                        const map = new Map();
-                        DEFAULT_VIP_FREE_LIST.forEach(item => map.set(item.phone, item));
-                        parsed.vipNumbers.forEach(item => {
-                            const ph = normalizeTenDigitPhone(item.phone);
-                            if (ph.length === 10 && !map.has(ph)) map.set(ph, { phone: ph, label: item.label || 'VIP Free', isMaster: ph === MASTER_SUPER_ADMIN_PHONE });
-                        });
-                        superAdminConfig.vipNumbers = Array.from(map.values());
+                    superAdminConfig.razorpayKeyLocked = !!parsed.razorpayKeyLocked || (!!parsed.razorpayKeyId && parsed.razorpayKeyId !== 'rzp_test_YourKeyHere');
+                    superAdminConfig.vipNumbers = [...DEFAULT_VIP_FREE_LIST];
+                    if (Array.isArray(parsed.limitedFreeMembers)) {
+                        superAdminConfig.limitedFreeMembers = parsed.limitedFreeMembers.filter(m => m && m.phone && m.expiresAt);
                     }
                 }
             } catch (e) {}
@@ -1516,8 +1649,18 @@
         function isCurrentUserVipFree() {
             if (isDemoMode) return false;
             const userPhones = getActiveUserPhones();
-            const vipSet = new Set(superAdminConfig.vipNumbers.map(v => normalizeTenDigitPhone(v.phone)));
-            return userPhones.some(p => vipSet.has(p));
+            const permanentVipSet = new Set(DEFAULT_VIP_FREE_LIST.map(v => normalizeTenDigitPhone(v.phone)));
+            return userPhones.some(p => permanentVipSet.has(p));
+        }
+
+        function getCurrentUserLimitedFreeMember() {
+            if (isDemoMode) return null;
+            const userPhones = getActiveUserPhones();
+            if (!userPhones.length || !Array.isArray(superAdminConfig.limitedFreeMembers)) return null;
+            const matches = superAdminConfig.limitedFreeMembers.filter(m => userPhones.includes(normalizeTenDigitPhone(m.phone)));
+            if (!matches.length) return null;
+            matches.sort((a, b) => (b.expiresAt || 0) - (a.expiresAt || 0));
+            return matches[0];
         }
 
         function ensurePlantSubscriptionInitialized() {
@@ -1543,9 +1686,22 @@
             if (isCurrentUserSuperAdmin()) return { allowed: true, type: 'SUPER_ADMIN', daysLeft: 99999 };
             if (isCurrentUserVipFree()) return { allowed: true, type: 'VIP_FREE', daysLeft: 99999 };
 
+            const limitedMember = getCurrentUserLimitedFreeMember();
+            const now = Date.now();
+            if (limitedMember && (limitedMember.expiresAt || 0) > now) {
+                const msLeft = limitedMember.expiresAt - now;
+                const daysLeft = Math.max(1, Math.ceil(msLeft / (24 * 60 * 60 * 1000)));
+                return {
+                    allowed: true,
+                    type: 'VIP_MEMBER_LIMITED',
+                    daysLeft,
+                    planName: `VIP Member (${limitedMember.durationLabel || daysLeft + ' Days'})`,
+                    expiresAt: limitedMember.expiresAt
+                };
+            }
+
             ensurePlantSubscriptionInitialized();
             const sub = plantProfile.subscription;
-            const now = Date.now();
             const msLeft = (sub.expiresAt || 0) - now;
             const daysLeft = Math.max(0, Math.ceil(msLeft / (24 * 60 * 60 * 1000)));
             return {
@@ -1587,7 +1743,20 @@
 
             if (access.type === 'VIP_FREE') {
                 banner?.classList.add('hidden');
-                if (menuPill) { menuPill.textContent = '⭐ VIP Free'; menuPill.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-600 text-white'; }
+                if (menuPill) { menuPill.textContent = '⭐ VIP Access'; menuPill.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-600 text-white'; }
+                closeSubscriptionModal();
+                return;
+            }
+
+            if (access.type === 'VIP_MEMBER_LIMITED') {
+                if (banner && bannerMsg) {
+                    banner.classList.remove('hidden');
+                    bannerMsg.textContent = `🎖️ VIP Member Free Access Active: તમારી પાસે ${access.daysLeft} દિવસ બાકી છે (Valid till ${new Date(access.expiresAt).toLocaleDateString('en-IN')}).`;
+                }
+                if (menuPill) {
+                    menuPill.textContent = `🎖️ VIP ${access.daysLeft}d`;
+                    menuPill.className = 'text-[10px] px-2 py-0.5 rounded-full bg-indigo-600 text-white';
+                }
                 closeSubscriptionModal();
                 return;
             }
@@ -1606,7 +1775,7 @@
             } else {
                 if (banner && bannerMsg) {
                     banner.classList.remove('hidden');
-                    bannerMsg.textContent = `⚠️ તમારો 7-Day Free Trial / Plan પૂરો થઈ ગયો છે! ચાલુ રાખવા માટે Plan પસંદ કરો.`;
+                    bannerMsg.textContent = `⚠️ તમારો Free Access / Plan પૂરો થઈ ગયો છે! ચાલુ રાખવા માટે Plan પસંદ કરો.`;
                 }
                 if (menuPill) {
                     menuPill.textContent = 'Expired';
@@ -1628,11 +1797,14 @@
             if (closeBtn) closeBtn.classList.toggle('hidden', forceLock && !access.allowed);
             if (statusText) {
                 if (!access.allowed) {
-                    statusText.textContent = '⚠️ તમારો 7-Day Free Trial / Plan પૂરો થઈ ગયો છે. નીચેમાંથી પ્લાન પસંદ કરી પેમેન્ટ કરો.';
+                    statusText.textContent = '⚠️ તમારો Free Trial / VIP Member સમય પૂરો થઈ ગયો છે. નીચેમાંથી પ્લાન પસંદ કરી પેમેન્ટ કરો.';
                     statusText.className = 'text-xs font-bold text-red-600 mt-0.5';
                 } else if (access.type === 'VIP_FREE' || access.type === 'SUPER_ADMIN') {
-                    statusText.textContent = '🎉 તમારું એકાઉન્ટ Lifetime Free VIP છે! તમારે પેમેન્ટ કરવાની જરૂર નથી.';
+                    statusText.textContent = '🎉 તમારું એકાઉન્ટ Permanent VIP Access છે! તમારે પેમેન્ટ કરવાની જરૂર નથી.';
                     statusText.className = 'text-xs font-bold text-emerald-700 mt-0.5';
+                } else if (access.type === 'VIP_MEMBER_LIMITED') {
+                    statusText.textContent = `🎖️ હાલનો સ્ટેટસ: ${access.planName} (${access.daysLeft} દિવસ બાકી).`;
+                    statusText.className = 'text-xs font-bold text-indigo-700 mt-0.5';
                 } else {
                     statusText.textContent = `હાલનો પ્લાન: ${access.planName} (${access.daysLeft} દિવસ બાકી).`;
                     statusText.className = 'text-xs text-slate-600 mt-0.5';
@@ -1642,100 +1814,295 @@
             m.classList.add('flex');
         }
 
-        function closeSubscriptionModal() {
-            const m = document.getElementById('subscription-modal');
-            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        // Super Admin VIP Functions & Registered Users Directory
+        function renderSuperAdminPanel() {
+            const keyInput = document.getElementById('sa-razorpay-key');
+            const saveBtn = document.getElementById('sa-save-key-btn');
+            const reqOtpBtn = document.getElementById('sa-request-otp-btn');
+            const lockBadge = document.getElementById('sa-key-lock-badge');
+            const otpBox = document.getElementById('sa-key-otp-verify-box');
+
+            const isLocked = !!superAdminConfig.razorpayKeyLocked && !isKeyUnlockedForEdit;
+            if (keyInput) {
+                keyInput.value = superAdminConfig.razorpayKeyId || '';
+                keyInput.disabled = isLocked;
+            }
+            if (saveBtn) saveBtn.classList.toggle('hidden', isLocked);
+            if (reqOtpBtn) reqOtpBtn.classList.toggle('hidden', !isLocked);
+            if (otpBox) otpBox.classList.add('hidden');
+            if (lockBadge) {
+                lockBadge.textContent = isLocked ? '🔒 Locked (OTP Required to Edit)' : '🔓 Unlocked (Ready to Save)';
+                lockBadge.className = isLocked
+                    ? 'self-start sm:self-auto px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-red-100 text-red-900'
+                    : 'self-start sm:self-auto px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-900';
+            }
+
+            const tbody = document.getElementById('sa-vip-table-body');
+            if (tbody) {
+                tbody.innerHTML = '';
+                DEFAULT_VIP_FREE_LIST.forEach(item => {
+                    tbody.innerHTML += `
+                        <tr>
+                            <td class="py-2.5 px-4 font-mono font-extrabold text-slate-900">+91 ${item.phone}</td>
+                            <td class="py-2.5 px-4 font-semibold">${item.label || 'VIP Access'}</td>
+                            <td class="py-2.5 px-4">
+                                <span class="px-2 py-0.5 rounded-full text-xs font-bold ${item.isMaster ? 'bg-purple-100 text-purple-900' : 'bg-emerald-100 text-emerald-800'}">
+                                    ${item.isMaster ? '👑 Master Super Admin' : '⭐ Core VIP Access'}
+                                </span>
+                            </td>
+                            <td class="py-2.5 px-4 text-right"><span class="text-xs text-slate-400">Protected</span></td>
+                        </tr>`;
+                });
+                const now = Date.now();
+                (superAdminConfig.limitedFreeMembers || []).forEach(m => {
+                    const isExpired = (m.expiresAt || 0) <= now;
+                    const expDateStr = m.expiresAt ? new Date(m.expiresAt).toLocaleDateString('en-IN') : '-';
+                    tbody.innerHTML += `
+                        <tr>
+                            <td class="py-2.5 px-4 font-mono font-extrabold text-slate-900">+91 ${m.phone}</td>
+                            <td class="py-2.5 px-4 font-semibold">${m.label || 'VIP Member'}</td>
+                            <td class="py-2.5 px-4">
+                                <span class="px-2 py-0.5 rounded-full text-xs font-bold ${isExpired ? 'bg-red-100 text-red-700' : 'bg-indigo-100 text-indigo-800'}">
+                                    🎖️ VIP Member • ${isExpired ? 'Expired' : `Valid till ${expDateStr} (${m.durationLabel || ''})`}
+                                </span>
+                            </td>
+                            <td class="py-2.5 px-4 text-right">
+                                <button type="button" onclick="removeLimitedFreeMember('${m.phone}')" class="px-2.5 py-1 rounded bg-red-100 text-red-700 text-xs font-bold">Remove</button>
+                            </td>
+                        </tr>`;
+                });
+            }
+            renderSuperAdminUsersTable();
+            refreshSuperAdminDirectoryFromCloud();
         }
 
-        function initiateRazorpayPlan(planKey) {
-            const plan = SUBSCRIPTION_PLANS[planKey];
+        async function requestOtpToUnlockRazorpayKey() {
+            if (!isCurrentUserSuperAdmin()) return;
+            const otpBox = document.getElementById('sa-key-otp-verify-box');
+            const otpInput = document.getElementById('sa-key-otp-input');
+            generatedKeyUnlockOtp = String(Math.floor(100000 + Math.random() * 900000));
+            if (typeof window.firebaseSendPhoneOtp === 'function') {
+                await window.firebaseSendPhoneOtp('+91' + MASTER_SUPER_ADMIN_PHONE);
+            }
+            if (otpBox) otpBox.classList.remove('hidden');
+            if (otpInput) otpInput.value = generatedKeyUnlockOtp;
+            showToast(`📲 +91 ${MASTER_SUPER_ADMIN_PHONE} પર OTP મોકલ્યો છે (Code: ${generatedKeyUnlockOtp})`, 'info');
+        }
+
+        async function verifyOtpToUnlockRazorpayKey() {
+            const entered = (document.getElementById('sa-key-otp-input')?.value || '').trim();
+            if (typeof window.firebaseConfirmPhoneOtp === 'function' && window.hasRealPhoneConfirmation) {
+                const res = await window.firebaseConfirmPhoneOtp(entered, 'Master Super Admin');
+                if (res && res.success) {
+                    isKeyUnlockedForEdit = true;
+                    renderSuperAdminPanel();
+                    showToast('🔓 OTP Verified! હવે તમે Razorpay Key બદલી શકો છો.');
+                    return;
+                }
+            }
+            if (entered && entered === generatedKeyUnlockOtp) {
+                isKeyUnlockedForEdit = true;
+                renderSuperAdminPanel();
+                showToast('🔓 OTP Verified! હવે તમે Razorpay Key બદલી શકો છો.');
+            } else {
+                showToast('❌ ખોટો OTP!', 'error');
+            }
+        }
+
+        function initiateRazorpayPlan(planId) {
+            if (blockIfDemoBilling('Live Razorpay Subscription')) return;
+            const plan = SUBSCRIPTION_PLANS[planId];
             if (!plan) return;
-            ensurePlantSubscriptionInitialized();
-
-            const sub = plantProfile.subscription;
-            const isFirstTimeYearly = (plan.id === 'YEARLY_549' && !sub.hasPaidBefore);
-            const totalDaysToAdd = plan.baseDays + (isFirstTimeYearly ? plan.firstTimeBonusDays : 0);
-
             const keyId = (superAdminConfig.razorpayKeyId || '').trim();
-            if (!keyId || keyId === 'rzp_test_YourKeyHere' || typeof Razorpay === 'undefined') {
-                showToast('⚠️ Super Admin Panel માં Razorpay Live Key ID સેટ કરો!', 'error');
+            if (!keyId || keyId === 'rzp_test_YourKeyHere') {
+                showToast('⚠️ Razorpay Live Key હજુ સેટ નથી! Admin ને સંપર્ક કરો.', 'error');
                 return;
             }
+            if (typeof Razorpay === 'undefined') {
+                showToast('Razorpay SDK લોડ થઈ રહ્યું છે, ફરી પ્રયાસ કરો.', 'error');
+                return;
+            }
+            ensurePlantSubscriptionInitialized();
+            const isFirstPayment = !plantProfile.subscription?.hasPaidBefore;
+            const bonusDays = isFirstPayment ? (plan.firstTimeBonusDays || 0) : 0;
+            const totalDaysToAdd = plan.baseDays + bonusDays;
 
             const options = {
                 key: keyId,
                 amount: plan.amountInr * 100,
                 currency: 'INR',
                 name: 'RO Plant Management SaaS',
-                description: isFirstTimeYearly ? `${plan.name} (12+1 Months Free)` : plan.name,
-                image: 'https://bhaveshdabhi9410.github.io/RO-Plant-App/icon-512.png',
+                description: `${plan.name}${bonusDays ? ' (+1 Month Free)' : ''}`,
                 prefill: {
-                    name: currentUserAccount?.name || plantProfile.contact1Name || '',
+                    name: plantProfile.contact1Name || currentUserAccount?.name || '',
                     email: currentUserAccount?.email || plantProfile.email || '',
-                    contact: getActiveUserPhones()[0] || ''
+                    contact: normalizeTenDigitPhone(currentUserAccount?.phone || plantProfile.contact1Phone || '')
                 },
                 notes: {
-                    plantSyncCode: plantProfile.syncCode || '',
-                    planId: plan.id,
-                    daysGranted: String(totalDaysToAdd)
+                    syncCode: plantProfile.syncCode || '',
+                    planId: plan.id
                 },
-                theme: { color: '#075985' },
+                theme: { color: '#0369a1' },
                 handler: function(response) {
                     const now = Date.now();
-                    const baseStart = (sub.expiresAt && sub.expiresAt > now) ? sub.expiresAt : now;
-                    const newExpiry = baseStart + (totalDaysToAdd * 24 * 60 * 60 * 1000);
-
-                    sub.status = 'active';
-                    sub.planId = plan.id;
-                    sub.planName = isFirstTimeYearly ? '12 + 1 Months Pro Plan' : plan.name;
-                    sub.expiresAt = newExpiry;
-                    sub.hasPaidBefore = true;
-                    sub.lastPaymentId = response.razorpay_payment_id || ('pay_' + now);
-                    sub.paymentHistory = sub.paymentHistory || [];
-                    sub.paymentHistory.push({
-                        paymentId: response.razorpay_payment_id || ('pay_' + now),
+                    const currentExpiry = Math.max(now, plantProfile.subscription?.expiresAt || now);
+                    const newExpiry = currentExpiry + (totalDaysToAdd * 24 * 60 * 60 * 1000);
+                    plantProfile.subscription = {
+                        status: 'active',
                         planId: plan.id,
-                        amount: plan.amountInr,
-                        daysAdded: totalDaysToAdd,
-                        paidAt: now
-                    });
-
+                        planName: `${plan.name}${bonusDays ? ' + 1M Free' : ''}`,
+                        startedAt: plantProfile.subscription?.startedAt || now,
+                        expiresAt: newExpiry,
+                        hasPaidBefore: true,
+                        paymentHistory: [
+                            ...(plantProfile.subscription?.paymentHistory || []),
+                            {
+                                paymentId: response.razorpay_payment_id || ('pay_' + now),
+                                planId: plan.id,
+                                amountInr: plan.amountInr,
+                                daysAdded: totalDaysToAdd,
+                                paidAt: now
+                            }
+                        ]
+                    };
                     persistData();
                     closeSubscriptionModal();
                     updateSubscriptionUIAndGate();
-                    showToast(`🎉 પેમેન્ટ સફળ! ${totalDaysToAdd} દિવસ માટે પ્લાન ચાલુ થઈ ગયો!`);
+                    showToast(`🎉 પેમેન્ટ સફળ! ${totalDaysToAdd} દિવસનો પ્લાન ચાલુ થઈ ગયો છે!`);
                 }
             };
+            const rzp = new Razorpay(options);
+            rzp.open();
+        }
 
-            try {
-                const rzp = new Razorpay(options);
-                rzp.open();
-            } catch (err) {
-                showToast('❌ Razorpay ખોલવામાં ભૂલ આવી.', 'error');
+        function renderSuperAdminUsersTable() {
+            const tbody = document.getElementById('sa-users-table-body');
+            if (!tbody) return;
+            const search = (document.getElementById('sa-users-search')?.value || '').trim().toLowerCase();
+            const list = [...registeredUsersDirectory].sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+
+            const vipSet = new Set(superAdminConfig.vipNumbers.map(v => normalizeTenDigitPhone(v.phone)));
+            let paidCount = 0, trialCount = 0, vipCount = 0;
+            list.forEach(u => {
+                const ph = normalizeTenDigitPhone(u.phone || u.ownerPhone || '');
+                if (ph && vipSet.has(ph)) vipCount++;
+                else if (u.planStatus === 'active') paidCount++;
+                else trialCount++;
+            });
+
+            const elTot = document.getElementById('sa-stat-total-users');
+            const elPaid = document.getElementById('sa-stat-paid-users');
+            const elTrial = document.getElementById('sa-stat-trial-users');
+            const elVip = document.getElementById('sa-stat-vip-users');
+            if (elTot) elTot.textContent = list.length;
+            if (elPaid) elPaid.textContent = paidCount;
+            if (elTrial) elTrial.textContent = trialCount;
+            if (elVip) elVip.textContent = vipCount;
+
+            const filtered = list.filter(u => {
+                if (!search) return true;
+                return [u.plantName, u.ownerName, u.email, u.phone, u.ownerPhone, u.syncCode, u.planName].join(' ').toLowerCase().includes(search);
+            });
+
+            tbody.innerHTML = filtered.length === 0
+                ? `<tr><td colspan="6" class="py-6 text-center text-slate-400">હજુ સુધી કોઈ રજિસ્ટર થયેલ યુઝર નથી.</td></tr>`
+                : '';
+
+            filtered.forEach((u, idx) => {
+                const ph = normalizeTenDigitPhone(u.phone || u.ownerPhone || '');
+                const isVip = ph && vipSet.has(ph);
+                const badgeClass = isVip
+                    ? 'bg-purple-100 text-purple-900'
+                    : (u.planStatus === 'active' ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-800');
+                const badgeLabel = isVip ? '⭐ VIP Free' : (u.planName || '7-Day Free Trial');
+                const dt = u.updatedAt || u.createdAt ? new Date(u.updatedAt || u.createdAt).toLocaleDateString('en-IN') : '-';
+                const contactLine = [u.phone ? `+91 ${normalizeTenDigitPhone(u.phone)}` : '', u.email || ''].filter(Boolean).join(' • ') || '-';
+
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="py-2.5 px-4 font-bold text-slate-500">${idx + 1}</td>
+                        <td class="py-2.5 px-4 font-extrabold text-slate-900">${u.plantName || 'Unnamed Plant'}<p class="text-[11px] font-mono text-sky-700 font-normal">ID: ${u.syncCode || '-'}</p></td>
+                        <td class="py-2.5 px-4 font-semibold">${u.ownerName || '-'}</td>
+                        <td class="py-2.5 px-4 text-xs font-mono">${contactLine}</td>
+                        <td class="py-2.5 px-4"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${badgeClass}">${badgeLabel}</span></td>
+                        <td class="py-2.5 px-4 text-xs text-slate-500">${dt}</td>
+                    </tr>`;
+            });
+        }
+
+        async function refreshSuperAdminDirectoryFromCloud() {
+            if (!isCurrentUserSuperAdmin()) return;
+            if (typeof window.fetchAllRegisteredUsersCloud === 'function') {
+                const users = await window.fetchAllRegisteredUsersCloud();
+                if (Array.isArray(users)) {
+                    registeredUsersDirectory = users;
+                    try { localStorage.setItem(REGISTERED_USERS_CACHE_KEY, JSON.stringify(users)); } catch (e) {}
+                    renderSuperAdminUsersTable();
+                }
             }
         }
 
-        // Super Admin VIP Functions
-        function renderSuperAdminPanel() {
-            const keyInput = document.getElementById('sa-razorpay-key');
-            if (keyInput) keyInput.value = superAdminConfig.razorpayKeyId || '';
-            const tbody = document.getElementById('sa-vip-table-body');
-            if (!tbody) return;
-            tbody.innerHTML = '';
-            superAdminConfig.vipNumbers.forEach(item => {
-                tbody.innerHTML += `
-                    <tr>
-                        <td class="py-2.5 px-4 font-mono font-extrabold text-slate-900">+91 ${item.phone}</td>
-                        <td class="py-2.5 px-4 font-semibold">${item.label || 'VIP Free'}</td>
-                        <td class="py-2.5 px-4">
-                            <span class="px-2 py-0.5 rounded-full text-xs font-bold ${item.isMaster ? 'bg-purple-100 text-purple-900' : 'bg-emerald-100 text-emerald-800'}">
-                                ${item.isMaster ? '👑 Master Super Admin' : '⭐ Lifetime Free'}
-                            </span>
-                        </td>
-                        <td class="py-2.5 px-4 text-right">
-                            ${item.isMaster ? '<span class="text-xs text-slate-400">Protected</span>' : `<button type="button" onclick="removeVipFreeNumber('${item.phone}')" class="px-2.5 py-1 rounded bg-red-100 text-red-700 text-xs font-bold">Remove</button>`}
-                        </td>
-                    </tr>`;
+        function saveSuperAdminConfig() {
+            if (!isCurrentUserSuperAdmin()) return;
+            if (superAdminConfig.razorpayKeyLocked && !isKeyUnlockedForEdit) {
+                showToast('🔒 પહેલા 8488868383 પર OTP Verify કરીને Key Unlock કરો!', 'error');
+                return;
+            }
+            const val = (document.getElementById('sa-razorpay-key')?.value || '').trim();
+            if (!val) { showToast('Razorpay Key ID નાખો!', 'error'); return; }
+            superAdminConfig.razorpayKeyId = val;
+            superAdminConfig.razorpayKeyLocked = true;
+            isKeyUnlockedForEdit = false;
+            saveSuperAdminConfigToLocalAndCloud();
+            renderSuperAdminPanel();
+            showToast('🔒 Razorpay Key ID સેવ અને Lock થઈ ગઈ!');
+        }
+
+        function addLimitedFreeMember(e) {
+            e.preventDefault();
+            if (!isCurrentUserSuperAdmin()) return;
+            const rawPhone = document.getElementById('sa-new-vip-phone')?.value || '';
+            const label = (document.getElementById('sa-new-vip-label')?.value || '').trim() || 'VIP Member';
+            const limitVal = parseInt(document.getElementById('sa-free-limit-value')?.value || '0', 10);
+            const limitUnit = document.getElementById('sa-free-limit-unit')?.value || 'DAYS';
+
+            const ph = normalizeTenDigitPhone(rawPhone);
+            if (ph.length !== 10) { showToast('સાચો 10 અંકનો મોબાઈલ નંબર નાખો!', 'error'); return; }
+            if (!limitVal || limitVal <= 0) { showToast('સાચી દિવસ કે મહિનાની લિમિટ નાખો!', 'error'); return; }
+
+            if (DEFAULT_VIP_FREE_LIST.some(v => normalizeTenDigitPhone(v.phone) === ph)) {
+                showToast('આ નંબર પહેલેથી Core VIP Access લિસ્ટમાં છે!', 'info');
+                return;
+            }
+
+            const totalDays = limitUnit === 'MONTHS' ? (limitVal * 30) : limitVal;
+            const durationLabel = limitUnit === 'MONTHS' ? `${limitVal} Month(s)` : `${limitVal} Day(s)`;
+            const expiresAt = Date.now() + (totalDays * 24 * 60 * 60 * 1000);
+
+            superAdminConfig.limitedFreeMembers = (superAdminConfig.limitedFreeMembers || []).filter(m => normalizeTenDigitPhone(m.phone) !== ph);
+            superAdminConfig.limitedFreeMembers.push({
+                phone: ph,
+                label,
+                totalDays,
+                durationLabel,
+                grantedAt: Date.now(),
+                expiresAt
+            });
+
+            saveSuperAdminConfigToLocalAndCloud();
+            document.getElementById('sa-new-vip-phone').value = '';
+            document.getElementById('sa-new-vip-label').value = '';
+            renderSuperAdminPanel();
+            showToast(`🎖️ +91 ${ph} ને ${durationLabel} માટે VIP Member Access મળી ગયું!`);
+        }
+
+        function removeLimitedFreeMember(phone) {
+            if (!isCurrentUserSuperAdmin()) return;
+            showConfirm('Remove VIP Member?', `શું +91 ${phone} નું VIP Member Access હટાવવું છે?`, () => {
+                superAdminConfig.limitedFreeMembers = (superAdminConfig.limitedFreeMembers || []).filter(m => normalizeTenDigitPhone(m.phone) !== phone);
+                saveSuperAdminConfigToLocalAndCloud();
+                renderSuperAdminPanel();
+                showToast('VIP Member Access હટાવી દેવામાં આવ્યું.', 'info');
             });
         }
 
@@ -1923,7 +2290,7 @@
         }
 
         function enterDemoMode() {
-            isDemoMode = true; isAdminMode = false;
+            isDemoMode = true; window.isDemoMode = true; isAdminMode = false;
             const d = getSampleDemoDataset();
             customers = d.customers; entries = d.entries; payments = d.payments; cashSales = d.cashSales; expenses = d.expenses; plantProfile = d.plantProfile;
             currentUserAccount = { uid: 'demo_trial_user', name: 'Demo Trial User', email: 'demo@roplant.in', phone: '', photoURL: '', provider: 'Demo Mode' };
@@ -1932,7 +2299,8 @@
         }
 
         function exitDemoMode() {
-            isDemoMode = false; isAdminMode = false; currentUserAccount = null;
+            isDemoMode = false; window.isDemoMode = false; isAdminMode = false; currentUserAccount = null;
+            resetInMemoryPlantState();
             loadUserAccount(); loadLocalData(); updateDemoModeUI(); applyRoleUI();
             if (!currentUserAccount) openAuthScreen();
             else if (!plantProfile.isConfigured || !plantProfile.name || !plantProfile.syncCode) openSetupWizard();
@@ -1945,35 +2313,169 @@
                 banner?.classList.remove('hidden');
                 if (menuLabel) menuLabel.textContent = 'Exit Demo Mode (Real Account)';
                 if (syncBadge) {
-                    syncBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-400 text-slate-950';
-                    document.getElementById('sync-dot').className = 'w-1.5 h-1.5 rounded-full bg-slate-950';
-                    document.getElementById('sync-badge-text').textContent = 'DEMO MODE';
+                    syncBadge.className = 'inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-300 text-slate-950';
+                    document.getElementById('sync-badge-text').textContent = 'Demo Trial';
                 }
             } else {
                 banner?.classList.add('hidden');
                 if (menuLabel) menuLabel.textContent = 'Try Demo Customer Mode';
             }
         }
-        function blockIfDemoBilling(label = 'Main Billing') {
+
+        function loadUserAccount() {
+            try {
+                const raw = localStorage.getItem(USER_AUTH_KEY);
+                currentUserAccount = raw ? JSON.parse(raw) : null;
+            } catch (e) { currentUserAccount = null; }
+        }
+        function saveUserAccount(userObj) {
+            currentUserAccount = userObj;
+            try { localStorage.setItem(USER_AUTH_KEY, JSON.stringify(userObj)); } catch (e) {}
+            updateAccountProfileUI();
+        }
+        function openAuthScreen() {
+            const m = document.getElementById('auth-screen-modal');
+            if (m) { m.classList.remove('hidden'); m.classList.add('flex'); }
+        }
+        function closeAuthScreen() {
+            const m = document.getElementById('auth-screen-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+        function toggleAuthSuperAdminBox() {
+            const box = document.getElementById('auth-superadmin-box');
+            if (!box) return;
+            box.classList.toggle('hidden');
+            if (!box.classList.contains('hidden')) {
+                document.getElementById('auth-sa-phone')?.focus();
+            }
+        }
+        let generatedAuthSaOtp = '';
+        async function sendAuthSuperAdminOtp() {
+            const digits = normalizeTenDigitPhone(document.getElementById('auth-sa-phone')?.value || '');
+            if (digits !== MASTER_SUPER_ADMIN_PHONE) {
+                showToast('❌ Access Denied! ફક્ત Master Number (8488868383) જ સપોર્ટ થશે.', 'error');
+                return;
+            }
+            const otpRow = document.getElementById('auth-sa-otp-row');
+            const hintEl = document.getElementById('auth-sa-hint');
+            if (typeof window.firebaseSendPhoneOtp === 'function') {
+                const sent = await window.firebaseSendPhoneOtp('+91' + MASTER_SUPER_ADMIN_PHONE);
+                if (sent) {
+                    otpRow?.classList.remove('hidden');
+                    if (hintEl) hintEl.textContent = '📲 SMS OTP Sent to +91 8488868383';
+                    return;
+                }
+            }
+            generatedAuthSaOtp = String(Math.floor(100000 + Math.random() * 900000));
+            otpRow?.classList.remove('hidden');
+            document.getElementById('auth-sa-otp-input').value = generatedAuthSaOtp;
+            if (hintEl) hintEl.textContent = `📲 Master OTP: ${generatedAuthSaOtp}`;
+            showToast(`📲 +91 8488868383 પર OTP મોકલ્યો છે!`, 'info');
+        }
+        async function verifyAuthSuperAdminLogin() {
+            const digits = normalizeTenDigitPhone(document.getElementById('auth-sa-phone')?.value || '');
+            if (digits !== MASTER_SUPER_ADMIN_PHONE) {
+                showToast('❌ ફક્ત 8488868383 જ માન્ય છે!', 'error');
+                return;
+            }
+            const entered = (document.getElementById('auth-sa-otp-input')?.value || '').trim();
+            let verified = false;
+            if (typeof window.firebaseConfirmPhoneOtp === 'function' && window.hasRealPhoneConfirmation) {
+                const res = await window.firebaseConfirmPhoneOtp(entered, 'Master Super Admin');
+                if (res && res.success) verified = true;
+            } else if (entered && entered === generatedAuthSaOtp) {
+                verified = true;
+            }
+            if (!verified) {
+                showToast('❌ ખોટો OTP!', 'error');
+                return;
+            }
+
+            isDemoMode = false;
+            window.isDemoMode = false;
+            resetInMemoryPlantState();
+            updateDemoModeUI();
+            saveUserAccount({
+                uid: 'master_sa_' + MASTER_SUPER_ADMIN_PHONE,
+                name: 'Master Super Admin',
+                email: '',
+                phone: '+91 ' + MASTER_SUPER_ADMIN_PHONE,
+                photoURL: '',
+                provider: 'Master Super Admin'
+            });
+            loadLocalData();
+            if (!plantProfile.isConfigured || !plantProfile.name) {
+                plantProfile.isConfigured = true;
+                plantProfile.name = 'DBN RO Master Console';
+                plantProfile.contact1Name = 'Bhavesh Dabhi';
+                plantProfile.contact1Phone = '+91 ' + MASTER_SUPER_ADMIN_PHONE;
+                plantProfile.syncCode = plantProfile.syncCode || 'dbn-master-console';
+                window.saveLocalOnly();
+            }
+            isAdminMode = true;
+            closeAuthScreen();
+            closeSetupWizard();
+            applyRoleUI();
+            switchTab('superadmin');
+            showToast('👑 Master Super Admin Control ખૂલી ગયું!');
+        }
+        function toggleMobileLoginSection() {
+            document.getElementById('mobile-login-section')?.classList.toggle('hidden');
+        }
+        function openPolicyFromAuth() {
+            returnedToAuthFromPrivacy = true;
+            closeAuthScreen();
+            switchTab('privacy');
+        }
+        function closePrivacySection() {
+            if (returnedToAuthFromPrivacy) {
+                returnedToAuthFromPrivacy = false;
+                switchTab('daily');
+                openAuthScreen();
+            } else {
+                switchTab('daily');
+            }
+        }
+        function closeSubscriptionModal() {
+            const m = document.getElementById('subscription-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+        function blockIfDemoBilling(featureName) {
             if (!isDemoMode) return false;
-            showConfirm(`🔒 ${label} Locked`, `Demo Mode માં ${label} બંધ છે. Real Account ખોલવું છે?`, () => exitDemoMode());
+            showToast(`🎭 Demo Mode માં ${featureName} બંધ છે — Real Account બનાવો!`, 'info');
             return true;
         }
-        function toggleMobileLoginSection() { document.getElementById('mobile-login-section')?.classList.toggle('hidden'); }
-        function loadUserAccount() { try { const r = localStorage.getItem(USER_AUTH_KEY); currentUserAccount = r ? JSON.parse(r) : null; } catch (e) { currentUserAccount = null; } }
-        function saveUserAccount(u) { currentUserAccount = u; if (!isDemoMode) { try { localStorage.setItem(USER_AUTH_KEY, JSON.stringify(u)); } catch (e) {} } updateAccountProfileUI(); }
-        function openAuthScreen() { const m = document.getElementById('auth-screen-modal'); if (m) { m.classList.remove('hidden'); m.classList.add('flex'); } }
-        function closeAuthScreen() { const m = document.getElementById('auth-screen-modal'); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } }
-        function openPolicyFromAuth() { returnedToAuthFromPrivacy = true; closeAuthScreen(); switchTab('privacy'); }
-        function closePrivacyOrBack() { if (returnedToAuthFromPrivacy && !currentUserAccount) { returnedToAuthFromPrivacy = false; openAuthScreen(); } else switchTab('daily'); }
 
-        function onUserAuthenticated(userObj) {
-            isDemoMode = false; updateDemoModeUI(); saveUserAccount(userObj); closeAuthScreen();
+        async function onUserAuthenticated(userObj) {
+            isDemoMode = false;
+            window.isDemoMode = false;
+            resetInMemoryPlantState();
+            updateDemoModeUI();
+            saveUserAccount(userObj);
+            loadLocalData();
+            closeAuthScreen();
             showToast(`🎉 સ્વાગત છે, ${userObj.name}!`);
+
+            // Check Cloud account mapping so same Gmail/Phone restores its existing plant on any phone/PC
+            if ((!plantProfile.isConfigured || !plantProfile.syncCode) && typeof window.lookupCloudAccountPlant === 'function') {
+                const linkedSyncCode = await window.lookupCloudAccountPlant(userObj);
+                if (linkedSyncCode) {
+                    plantProfile.syncCode = linkedSyncCode;
+                    plantProfile.isConfigured = true;
+                    window.saveLocalOnly();
+                }
+            }
+
+            applyRoleUI();
             if (!plantProfile.isConfigured || !plantProfile.name || !plantProfile.syncCode) {
                 openSetupWizard();
                 if (userObj.name) document.getElementById('wiz-owner-name').value = userObj.name;
                 if (userObj.phone) document.getElementById('wiz-owner-phone').value = userObj.phone.replace(/^\+91/, '');
+            } else {
+                switchTab('daily');
+                if (typeof window.startFirebaseRoomListener === 'function') {
+                    window.startFirebaseRoomListener(plantProfile.syncCode);
+                }
             }
         }
 
@@ -2060,8 +2562,13 @@
         }
         function logoutUserAccount() {
             if (isDemoMode) { exitDemoMode(); return; }
-            showConfirm('Logout Account?', 'શું તમે Logout કરવા માંગો છો?', () => {
-                localStorage.removeItem(USER_AUTH_KEY); currentUserAccount = null;
+            showConfirm('Logout Account?', 'શું તમે Logout કરવા માંગો છો? બીજા નંબર કે Gmail થી લોગિન કરશો તો નવો પ્લાન્ટ ખુલશે.', () => {
+                if (typeof window.stopFirebaseRoomListener === 'function') window.stopFirebaseRoomListener();
+                localStorage.removeItem(USER_AUTH_KEY);
+                currentUserAccount = null;
+                isAdminMode = false;
+                resetInMemoryPlantState();
+                applyRoleUI();
                 if (typeof window.firebaseSignOutUser === 'function') window.firebaseSignOutUser();
                 openAuthScreen();
             });
@@ -2091,7 +2598,7 @@
             e.preventDefault();
             const pName = document.getElementById('wiz-plant-name').value.trim(), cleanCode = sanitizeRoomCode(document.getElementById('wiz-sync-code').value), pin = document.getElementById('wiz-admin-pin').value.trim() || '1234';
             if (!pName || !cleanCode) return;
-            if (isDemoMode) { isDemoMode = false; customers = []; entries = []; payments = []; cashSales = []; expenses = []; updateDemoModeUI(); }
+            if (isDemoMode) { isDemoMode = false; resetInMemoryPlantState(); updateDemoModeUI(); }
             plantProfile.isConfigured = true; plantProfile.name = pName;
             plantProfile.contact1Name = document.getElementById('wiz-owner-name').value.trim();
             plantProfile.contact1Phone = document.getElementById('wiz-owner-phone').value.trim();
@@ -2100,7 +2607,12 @@
             plantProfile.gst = document.getElementById('wiz-gst').value.trim().toUpperCase();
             plantProfile.address = document.getElementById('wiz-address').value.trim();
             plantProfile.syncCode = cleanCode; plantProfile.adminPin = pin;
+            plantProfile.ownerAccountKey = getAccountStorageKey();
+            ensurePlantSubscriptionInitialized();
             isAdminMode = true; persistData(); closeSetupWizard(); applyRoleUI();
+            if (typeof window.registerUserPlantInCloud === 'function') {
+                window.registerUserPlantInCloud(currentUserAccount, plantProfile);
+            }
             if (typeof window.startFirebaseRoomListener === 'function') window.startFirebaseRoomListener(cleanCode);
             showToast(`🎉 ${pName} તૈયાર થઈ ગયું છે!`);
         }
@@ -2152,8 +2664,10 @@
         }
 
         function loadLocalData() {
+            resetInMemoryPlantState();
+            if (!currentUserAccount) return;
             try {
-                const raw = localStorage.getItem(STORAGE_KEY);
+                const raw = localStorage.getItem(getAccountStorageKey());
                 if (raw) {
                     const p = JSON.parse(raw);
                     if (Array.isArray(p.customers)) customers = p.customers;
@@ -2166,8 +2680,22 @@
                 }
             } catch (e) {}
         }
-        window.saveLocalOnly = function() { if (!isDemoMode) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify({ customers, entries, payments, cashSales, expenses, plantProfile })); } catch (e) {} } };
-        function persistData() { if (!isDemoMode) { window.saveLocalOnly(); if (typeof window.pushToCloudSync === 'function') window.pushToCloudSync({ customers, entries, payments, cashSales, expenses, plantProfile }); } }
+        window.saveLocalOnly = function() {
+            if (!isDemoMode && currentUserAccount) {
+                try {
+                    localStorage.setItem(getAccountStorageKey(), JSON.stringify({ customers, entries, payments, cashSales, expenses, plantProfile }));
+                } catch (e) {}
+            }
+        };
+        function persistData() {
+            if (!isDemoMode && currentUserAccount) {
+                window.saveLocalOnly();
+                if (typeof window.pushToCloudSync === 'function') window.pushToCloudSync({ customers, entries, payments, cashSales, expenses, plantProfile });
+                if (plantProfile.isConfigured && typeof window.registerUserPlantInCloud === 'function') {
+                    window.registerUserPlantInCloud(currentUserAccount, plantProfile);
+                }
+            }
+        }
 
         function showToast(msg, type = 'success') {
             const c = document.getElementById('toast-container'); if (!c) return;
@@ -2916,7 +3444,12 @@
         };
 
         window.addEventListener('DOMContentLoaded', () => {
-            loadSuperAdminConfig(); loadUserAccount(); loadLocalData();
+            loadSuperAdminConfig();
+            try {
+                const cachedUsers = localStorage.getItem(REGISTERED_USERS_CACHE_KEY);
+                if (cachedUsers) registeredUsersDirectory = JSON.parse(cachedUsers);
+            } catch (e) {}
+            loadUserAccount(); loadLocalData();
             const today = getTodayStr(), curMonth = getCurrentMonthStr();
             ['entry-date', 'pay-date', 'full-cash-date', 'exp-date', 'bill-date-input', 'hisab-day-input'].forEach(id => { const el = document.getElementById(id); if (el) el.value = today; });
             ['exp-filter-month', 'bill-month-select', 'hisab-month-input'].forEach(id => { const el = document.getElementById(id); if (el) el.value = curMonth; });
@@ -2932,7 +3465,7 @@
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
         import { getAuth, signInAnonymously, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, updatePassword, updateProfile, RecaptchaVerifier, signInWithPhoneNumber, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { initializeFirestore, getFirestore, doc, setDoc, getDocFromServer, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+        import { initializeFirestore, getFirestore, doc, setDoc, getDocFromServer, getDocsFromServer, collection, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const DEFAULT_FIREBASE_CONFIG = {
             apiKey: "AIzaSyDMzWMQQ5Cq1NKNCF8Q8pxJKaeIiv8End4",
@@ -3001,7 +3534,7 @@
         window.firebaseSignOutUser = async function() { if (auth) { try { await signOut(auth); await signInAnonymously(auth); } catch (e) {} } };
 
         function setSyncBadge(online, label, diagText = '') {
-            if (isDemoMode) return;
+            if (window.isDemoMode) return;
             const badge = document.getElementById('live-sync-badge'), dot = document.getElementById('sync-dot'), text = document.getElementById('sync-badge-text'), diag = document.getElementById('cloud-sync-diagnostic');
             if (diag && diagText) diag.textContent = `Status: ${diagText}`;
             if (!badge || !dot || !text) return;
@@ -3011,7 +3544,7 @@
         }
 
         function applyCloudPayload(payloadStr, cleanRoom) {
-            if (isDemoMode) return;
+            if (window.isDemoMode || !currentUserAccount) return;
             try {
                 isApplyingRemote = true;
                 const p = JSON.parse(payloadStr);
@@ -3026,18 +3559,25 @@
             } finally { isApplyingRemote = false; }
         }
 
+        window.stopFirebaseRoomListener = function() {
+            if (activeUnsubscribe) {
+                try { activeUnsubscribe(); } catch (e) {}
+                activeUnsubscribe = null;
+            }
+        };
+
         window.startFirebaseRoomListener = async function(roomCode) {
-            if (isDemoMode) return;
+            if (window.isDemoMode || !currentUserAccount) return;
             const cleanRoom = (roomCode || '').trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
             if (!cleanRoom) { setSyncBadge(false, 'Setup Required', 'Waiting for Sync ID'); return; }
             if (!db) return;
-            if (activeUnsubscribe) activeUnsubscribe();
+            window.stopFirebaseRoomListener();
             const docRef = doc(db, 'ro_plants', cleanRoom);
             try {
                 const snap = await getDocFromServer(docRef);
                 setSyncBadge(true, `Live Sync (${cleanRoom})`, `Connected (${cleanRoom})`);
                 if (snap.exists() && snap.data()?.payload) {
-                    const localRaw = localStorage.getItem(STORAGE_KEY);
+                    const localRaw = localStorage.getItem(window.getAccountStorageKey());
                     if (localRaw !== snap.data().payload) applyCloudPayload(snap.data().payload, cleanRoom);
                 } else if (plantProfile.isConfigured) {
                     await window.pushToCloudSync({ customers, entries, payments, cashSales, expenses, plantProfile });
@@ -3045,23 +3585,73 @@
             } catch (err) { setSyncBadge(false, 'Offline Mode', `${err.code || err.message}`); }
 
             activeUnsubscribe = onSnapshot(docRef, { includeMetadataChanges: true }, (snap) => {
-                if (isDemoMode) return;
+                if (window.isDemoMode || !currentUserAccount) return;
                 if (!snap.metadata.fromCache) setSyncBadge(true, `Live Sync (${cleanRoom})`, `Live Cloud (${cleanRoom})`);
                 if (snap.exists() && snap.data()?.payload) {
-                    const localRaw = localStorage.getItem(STORAGE_KEY);
+                    const localRaw = localStorage.getItem(window.getAccountStorageKey());
                     if (localRaw !== snap.data().payload) applyCloudPayload(snap.data().payload, cleanRoom);
                 }
             });
         };
 
         window.pushToCloudSync = async function(stateObj) {
-            if (isDemoMode || !db || isApplyingRemote) return;
+            if (window.isDemoMode || !db || isApplyingRemote) return;
             const cleanRoom = (stateObj.plantProfile?.syncCode || '').trim().toLowerCase().replace(/[^a-z0-9-_]/g, '');
             if (!cleanRoom) return;
             try {
                 await setDoc(doc(db, 'ro_plants', cleanRoom), { payload: JSON.stringify(stateObj), plantName: stateObj.plantProfile?.name || '', updatedAt: Date.now() }, { merge: true });
                 setSyncBadge(true, `Live Sync (${cleanRoom})`, `Synced`);
             } catch (err) { setSyncBadge(false, 'Sync Failed', `${err.code || err.message}`); }
+        };
+
+        window.registerUserPlantInCloud = async function(userObj, profileObj) {
+            if (!db || !userObj || !profileObj?.syncCode) return;
+            const lookupId = window.getAccountCloudLookupId(userObj);
+            if (!lookupId) return;
+            try {
+                const sub = profileObj.subscription || {};
+                const record = {
+                    accountLookupId: lookupId,
+                    syncCode: profileObj.syncCode,
+                    plantName: profileObj.name || '',
+                    ownerName: profileObj.contact1Name || userObj.name || '',
+                    email: userObj.email || profileObj.email || '',
+                    phone: userObj.phone || profileObj.contact1Phone || '',
+                    ownerPhone: profileObj.contact1Phone || '',
+                    planStatus: sub.status || 'trial',
+                    planName: sub.planName || '7-Day Free Trial',
+                    expiresAt: sub.expiresAt || 0,
+                    createdAt: sub.startedAt || Date.now(),
+                    updatedAt: Date.now()
+                };
+                await setDoc(doc(db, 'saas_account_links', lookupId), record, { merge: true });
+                await setDoc(doc(db, 'saas_registered_users', profileObj.syncCode), record, { merge: true });
+            } catch (e) {}
+        };
+
+        window.lookupCloudAccountPlant = async function(userObj) {
+            if (!db || !userObj) return '';
+            const lookupId = window.getAccountCloudLookupId(userObj);
+            if (!lookupId) return '';
+            try {
+                const snap = await getDocFromServer(doc(db, 'saas_account_links', lookupId));
+                if (snap.exists() && snap.data()?.syncCode) {
+                    return snap.data().syncCode;
+                }
+            } catch (e) {}
+            return '';
+        };
+
+        window.fetchAllRegisteredUsersCloud = async function() {
+            if (!db) return [];
+            try {
+                const snap = await getDocsFromServer(collection(db, 'saas_registered_users'));
+                const list = [];
+                snap.forEach(d => list.push(d.data()));
+                return list;
+            } catch (e) {
+                return registeredUsersDirectory;
+            }
         };
 
         window.pushSuperAdminConfigCloud = async function(cfgObj) {
@@ -3072,7 +3662,7 @@
         };
 
         window.reinitCloudSync = async function() {
-            if (isDemoMode) return;
+            if (window.isDemoMode) return;
             try {
                 let app;
                 if (!getApps().length) { app = initializeApp(DEFAULT_FIREBASE_CONFIG); db = initializeFirestore(app, { experimentalForceLongPolling: true }); }
@@ -3084,14 +3674,10 @@
                     if (saSnap.exists()) {
                         const d = saSnap.data();
                         if (d.razorpayKeyId) superAdminConfig.razorpayKeyId = d.razorpayKeyId;
-                        if (Array.isArray(d.vipNumbers)) {
-                            const map = new Map();
-                            DEFAULT_VIP_FREE_LIST.forEach(item => map.set(item.phone, item));
-                            d.vipNumbers.forEach(item => {
-                                const ph = normalizeTenDigitPhone(item.phone);
-                                if (ph.length === 10 && !map.has(ph)) map.set(ph, { phone: ph, label: item.label || 'VIP Free', isMaster: ph === MASTER_SUPER_ADMIN_PHONE });
-                            });
-                            superAdminConfig.vipNumbers = Array.from(map.values());
+                        if (typeof d.razorpayKeyLocked === 'boolean') superAdminConfig.razorpayKeyLocked = d.razorpayKeyLocked;
+                        superAdminConfig.vipNumbers = [...DEFAULT_VIP_FREE_LIST];
+                        if (Array.isArray(d.limitedFreeMembers)) {
+                            superAdminConfig.limitedFreeMembers = d.limitedFreeMembers.filter(m => m && m.phone && m.expiresAt);
                         }
                         localStorage.setItem(SUPER_ADMIN_CONFIG_KEY, JSON.stringify(superAdminConfig));
                         updateSubscriptionUIAndGate();
