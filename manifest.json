@@ -1,7 +1,10 @@
 {
+  "id": "/RO-Plant-App/",
   "name": "RO Plant Management SaaS",
   "short_name": "RO Plant App",
   "description": "Complete RO Mineral Water Plant Management, Billing & Delivery App",
+  "lang": "en-IN",
+  "dir": "ltr",
   "start_url": "/RO-Plant-App/index.html",
   "scope": "/RO-Plant-App/",
   "display": "standalone",
@@ -22,6 +25,29 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "https://bhaveshdabhi9410.github.io/RO-Plant-App/screenshot-1.png",
+      "sizes": "1280x720",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "RO Plant Daily Entry & Billing Dashboard"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Daily Water Entry",
+      "short_name": "Daily Entry",
+      "url": "/RO-Plant-App/index.html",
+      "icons": [
+        {
+          "src": "https://bhaveshdabhi9410.github.io/RO-Plant-App/icon-512.png",
+          "sizes": "512x512",
+          "type": "image/png"
+        }
+      ]
     }
   ]
 }
