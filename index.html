@@ -234,7 +234,7 @@
                     <div id="auth-superadmin-box" class="hidden mt-2.5 p-3.5 rounded-2xl bg-purple-50 border-2 border-purple-300 space-y-2.5">
                         <div class="flex items-center justify-between">
                             <span class="text-[11px] font-extrabold text-purple-950">🔐 Master Number Verification Only</span>
-                            <span class="text-[10px] font-mono bg-purple-200 text-purple-950 px-2 py-0.5 rounded font-bold">8488868383 Only</span>
+                            <span class="text-[10px] font-mono bg-purple-200 text-purple-950 px-2 py-0.5 rounded font-bold">84xxxxxx83 Only</span>
                         </div>
                         <div class="flex gap-2">
                             <span class="px-2.5 py-2 rounded-xl bg-white border border-purple-200 text-xs font-bold text-slate-700 flex items-center">+91</span>
@@ -251,8 +251,8 @@
             </div>
 
             <div class="mt-4 pt-3 border-t border-slate-100 text-center text-[11px] text-slate-400">
-                <p>By continuing, you agree to our <button type="button" onclick="openPolicyFromAuth()" class="text-sky-700 underline font-semibold">Privacy Policy & Terms</button>.</p>
-                <p class="mt-1 font-semibold text-slate-500">Developed by Bhavesh Dabhi</p>
+                <p>By continuing, you agree to our <button type="button" onclick="openPolicyFromAuth()" class="text-sky-700 underline font-semibold">Privacy Policy, Terms & Refund Rules</button>.</p>
+                <p class="mt-1 font-semibold text-slate-500">Support: divyarajcsccybercafe@gmail.com</p>
             </div>
         </div>
         <div id="recaptcha-container"></div>
@@ -521,11 +521,14 @@
 
                     <div class="my-1.5 border-t border-slate-100"></div>
 
+                    <button onclick="selectMenuTab('community')" id="tab-community" class="w-full text-left px-4 py-2.5 text-xs font-extrabold text-teal-800 bg-teal-50/70 hover:bg-teal-100 flex items-center gap-3">
+                        <span>💬</span><span>Community, Reviews & Help Center</span>
+                    </button>
                     <button onclick="selectMenuTab('about')" id="tab-about" class="w-full text-left px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 flex items-center gap-3">
-                        <span>ℹ️</span><span>About App & Developer</span>
+                        <span>ℹ️</span><span>About App & Contact Us</span>
                     </button>
                     <button onclick="selectMenuTab('privacy')" id="tab-privacy" class="w-full text-left px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 flex items-center gap-3">
-                        <span>🛡️</span><span>Privacy Policy & Terms</span>
+                        <span>🛡️</span><span>Privacy Policy, Terms & Refund Rules</span>
                     </button>
                     <button onclick="closeAppMenu(); logoutUserAccount();" class="w-full text-left px-4 py-2 text-xs font-bold text-red-600 hover:bg-red-50 flex items-center gap-3">
                         <span>🚪</span><span>Logout Account</span>
@@ -1246,141 +1249,141 @@
                         <tbody id="hisab-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
                     </table>
                 </div>
-            </div>
-        </section>
-
-        <!-- TAB 11: SETTINGS -->
-        <section id="view-settings" class="hidden space-y-6">
-            <div class="bg-gradient-to-br from-sky-900 via-teal-900 to-emerald-900 text-white rounded-2xl p-6 shadow-md">
-                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div><h2 class="text-xl font-bold">Multi-Device Live Sync (PC + Mobile)</h2><p id="cloud-sync-diagnostic" class="text-xs font-mono text-amber-200 mt-1">Status: Ready</p></div>
-                    <div class="flex gap-2"><input type="text" id="sync-room-code" placeholder="ganga-ro-01" class="px-3.5 py-2 rounded-xl bg-white text-slate-900 font-mono font-bold text-sm"><button type="button" onclick="connectLiveSync()" class="px-5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm">Sync Now</button></div>
-                </div>
-            </div>
-
-            <div class="bg-white rounded-2xl p-6 shadow-xs border border-slate-200/80">
-                <h2 class="text-lg font-bold text-slate-800 mb-4">RO Plant Profile, Logo & Bank Details</h2>
-                <form onsubmit="savePlantProfile(event)" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <div class="md:col-span-2 bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-center justify-between">
-                        <span class="text-xs font-extrabold text-amber-900">🔐 Owner Admin Security PIN</span>
-                        <input type="text" id="set-admin-pin" maxlength="8" inputmode="numeric" value="1234" class="w-32 px-3 py-2 rounded-xl border border-amber-300 bg-white text-center font-mono font-extrabold">
-                    </div>
-                    <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border">
-                        <div class="flex items-center gap-4">
-                            <div class="w-16 h-16 rounded-xl border bg-white flex items-center justify-center overflow-hidden"><img id="preview-logo" src="" class="hidden w-full h-full object-contain"><span id="placeholder-logo" class="text-[10px] text-slate-400">No Logo</span></div>
-                            <div><p class="text-xs font-bold mb-1">1. Plant Logo</p><label class="cursor-pointer px-3 py-1.5 rounded-lg bg-sky-700 text-white text-xs font-semibold">Upload Logo<input type="file" accept="image/*" onchange="handleBrandImageUpload(event, 'logo')" class="hidden"></label><button type="button" onclick="clearBrandImage('logo')" class="px-2 py-1.5 rounded-lg bg-slate-200 text-xs">Remove</button></div>
-                        </div>
-                        <div class="flex items-center gap-4">
-                            <div class="w-16 h-16 rounded-xl border bg-white flex items-center justify-center overflow-hidden"><img id="preview-qr" src="" class="hidden w-full h-full object-contain"><span id="placeholder-qr" class="text-[10px] text-slate-400">No QR</span></div>
-                            <div><p class="text-xs font-bold mb-1">2. UPI QR Code</p><label class="cursor-pointer px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold">Upload QR<input type="file" accept="image/*" onchange="handleBrandImageUpload(event, 'qr')" class="hidden"></label><button type="button" onclick="clearBrandImage('qr')" class="px-2 py-1.5 rounded-lg bg-slate-200 text-xs">Remove</button></div>
-                        </div>
-                    </div>
-                    <div><label class="block text-xs font-semibold mb-1">Plant Name *</label><input type="text" id="set-plant-name" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm font-bold"></div>
-                    <div><label class="block text-xs font-semibold mb-1">Tagline</label><input type="text" id="set-plant-tagline" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                    <div><label class="block text-xs font-semibold mb-1">GSTIN</label><input type="text" id="set-plant-gst" class="w-full px-3.5 py-2.5 rounded-xl border text-sm uppercase"></div>
-                    <div><label class="block text-xs font-semibold mb-1">Email</label><input type="email" id="set-plant-email" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                    <div><label class="block text-xs font-semibold mb-1">Contact 1 Name</label><input type="text" id="set-contact1-name" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                    <div><label class="block text-xs font-semibold mb-1">Contact 1 Phone</label><input type="tel" id="set-contact1-phone" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                    <div><label class="block text-xs font-semibold mb-1">Contact 2 Name</label><input type="text" id="set-contact2-name" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                    <div><label class="block text-xs font-semibold mb-1">Contact 2 Phone</label><input type="tel" id="set-contact2-phone" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                    <div class="md:col-span-2"><label class="block text-xs font-semibold mb-1">Address</label><input type="text" id="set-plant-address" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                    <div><label class="block text-xs font-semibold mb-1">Bank Name</label><input type="text" id="set-bank-name" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                    <div><label class="block text-xs font-semibold mb-1">Account No</label><input type="text" id="set-bank-ac" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                    <div><label class="block text-xs font-semibold mb-1">IFSC Code</label><input type="text" id="set-bank-ifsc" class="w-full px-3.5 py-2.5 rounded-xl border text-sm uppercase"></div>
-                    <div><label class="block text-xs font-semibold mb-1">UPI ID 1</label><input type="text" id="set-upi-1" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                    <div><label class="block text-xs font-semibold mb-1">UPI ID 2</label><input type="text" id="set-upi-2" class="w-full px-3.5 py-2.5 rounded-xl border text-sm"></div>
-                    <div class="md:col-span-2 flex justify-between pt-2">
-                        <button type="button" onclick="clearAllDataConfirm()" class="px-4 py-2 rounded-xl bg-red-50 text-red-600 text-xs font-bold border border-red-200">⚠️ Reset All Data</button>
-                        <button type="submit" class="px-6 py-2.5 rounded-xl bg-sky-700 text-white font-bold text-sm shadow">💾 Save Settings</button>
-                    </div>
-                </form>
-            </div>
-        </section>
-
-        <!-- TAB 12: PROFILE (WITH CHANGE PASSWORD & FORGOT PASSWORD) -->
-        <section id="view-profile" class="hidden space-y-6">
-            <div class="bg-white rounded-2xl p-6 shadow-xs border max-w-3xl mx-auto space-y-6">
-                <div class="flex items-center justify-between border-b pb-4">
-                    <div class="flex items-center gap-4">
-                        <div class="w-16 h-16 rounded-2xl bg-sky-700 text-white flex items-center justify-center text-2xl font-extrabold overflow-hidden">
-                            <img id="prof-avatar-img" src="" class="hidden w-full h-full object-cover">
-                            <span id="prof-avatar-initial">U</span>
-                        </div>
-                        <div>
-                            <h2 id="prof-display-name" class="text-xl font-extrabold">User Account</h2>
-                            <p id="prof-contact-info" class="text-xs text-slate-500"></p>
-                            <p id="prof-uid-text" class="text-[11px] font-mono text-slate-400"></p>
-                            <span id="prof-auth-badge" class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800">Verified</span>
-                        </div>
-                    </div>
-                    <button onclick="logoutUserAccount()" class="px-4 py-2 rounded-xl bg-red-50 text-red-700 text-xs font-bold border border-red-200">🚪 Logout</button>
-                </div>
-
-                <form onsubmit="saveUserProfileChanges(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div><label class="block text-xs font-bold mb-1">Full Name</label><input type="text" id="prof-edit-name" required class="w-full px-3.5 py-2 rounded-xl border text-sm"></div>
-                    <div><label class="block text-xs font-bold mb-1">Login Method</label><input type="text" id="prof-edit-method" disabled class="w-full px-3.5 py-2 rounded-xl border bg-slate-50 text-sm"></div>
-                    <div><label class="block text-xs font-bold mb-1">Email</label><input type="email" id="prof-edit-email" class="w-full px-3.5 py-2 rounded-xl border text-sm"></div>
-                    <div><label class="block text-xs font-bold mb-1">Phone</label><input type="tel" id="prof-edit-phone" class="w-full px-3.5 py-2 rounded-xl border text-sm"></div>
-                    <div class="sm:col-span-2 bg-sky-50 p-3.5 rounded-xl flex justify-between items-center">
-                        <p id="prof-connected-plant" class="text-xs font-bold text-sky-900"></p>
-                        <button type="button" onclick="openSetupWizard()" class="px-3 py-1.5 rounded-lg bg-sky-700 text-white text-xs font-bold">Change Plant</button>
-                    </div>
-                    <div class="sm:col-span-2 flex justify-end gap-2">
-                        <button type="button" onclick="switchTab('daily')" class="px-4 py-2 rounded-xl bg-slate-100 text-sm">Back</button>
-                        <button type="submit" class="px-6 py-2 rounded-xl bg-sky-700 text-white text-sm font-bold">Save Profile</button>
-                    </div>
-                </form>
-
-                <!-- Change Password & Forgot Password Card -->
-                <div class="border-t pt-5 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <div>
-                            <h3 class="text-sm font-extrabold text-slate-900">🔐 Change / Reset Password</h3>
-                            <p class="text-xs text-slate-500">એકાઉન્ટનો Password બદલો અથવા ભૂલી ગયા હોવ તો Reset કરો.</p>
-                        </div>
-                        <button type="button" onclick="openForgotPasswordModal()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold">
-                            🔑 Forgot Password
-                        </button>
-                    </div>
-                    <form onsubmit="changeAccountPassword(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end bg-slate-50 p-4 rounded-2xl border">
-                        <div><label class="block text-[11px] font-bold mb-1">Current Password</label><input type="password" id="cp-old-pass" placeholder="••••••" class="w-full px-3 py-2 rounded-xl border bg-white text-sm"></div>
-                        <div><label class="block text-[11px] font-bold mb-1">New Password *</label><input type="password" id="cp-new-pass" minlength="6" required placeholder="min 6 chars" class="w-full px-3 py-2 rounded-xl border bg-white text-sm"></div>
-                        <button type="submit" class="py-2 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-extrabold shadow">Update Password</button>
-                    </form>
-                </div>
-            </div>
-        </section>
-
-        <!-- TAB 13: ABOUT -->
+        <!-- TAB 13: ABOUT & CONTACT US (NO PERSONAL PHONE NUMBER SHOWN) -->
         <section id="view-about" class="hidden space-y-6">
-            <div class="bg-white rounded-2xl p-6 shadow-xs border max-w-3xl mx-auto space-y-4">
+            <div class="bg-white rounded-2xl p-6 shadow-xs border max-w-3xl mx-auto space-y-5">
                 <div class="flex justify-between items-center border-b pb-4">
-                    <h2 class="text-xl font-extrabold">RO Plant Management SaaS (DBN Edition)</h2>
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-100 text-sky-800 uppercase">Official Info & Help Desk</span>
+                        <h2 class="text-xl font-extrabold text-slate-900 mt-1">About RO Plant Management SaaS</h2>
+                    </div>
                     <button onclick="switchTab('daily')" class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-xs font-bold">← Back</button>
                 </div>
                 <p class="text-sm text-slate-600 leading-relaxed">
-                    RO Plant Management SaaS is a complete cloud-synced billing, daily 20L jar & litre delivery tracking, GST & Non-GST A4 invoice generator, and customer ledger solution built for RO Water Plant owners.
+                    <strong>RO Plant Management SaaS</strong> is a complete cloud-synced billing, daily 20L water jar & litre delivery tracking, GST & Non-GST A4 invoice generator, and customer ledger solution built for RO Water Plant owners.
                 </p>
-                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-xs text-sky-900 space-y-1">
-                    <p><strong>Developer & Owner:</strong> Bhavesh Dabhi</p>
-                    <p><strong>Support Mobile:</strong> +91 84888 68383</p>
-                    <p><strong>Email:</strong> bhaveshdabhi9410@gmail.com</p>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-1.5">
+                        <h3 class="text-sm font-extrabold text-sky-950">📧 Official Contact Us & Help Center</h3>
+                        <p class="text-xs text-slate-600">કોઈપણ પ્રશ્ન, ટેકનિકલ મદદ, અથવા પેમેન્ટ સપોર્ટ માટે નીચેના ઈમેલ પર સંપર્ક કરો:</p>
+                        <p class="text-sm font-mono font-extrabold text-sky-800 pt-1">divyarajcsccybercafe@gmail.com</p>
+                        <a href="mailto:divyarajcsccybercafe@gmail.com?subject=RO%20Plant%20App%20Support" class="inline-block mt-2 px-3.5 py-1.5 rounded-xl bg-sky-700 text-white text-xs font-bold">✉️ Send Email Now</a>
+                    </div>
+                    <div class="bg-teal-50 border border-teal-200 rounded-2xl p-4 space-y-1.5">
+                        <h3 class="text-sm font-extrabold text-teal-950">💬 App Reviews & Complaint Desk</h3>
+                        <p class="text-xs text-slate-600">એપ વિશે તમારો રિવ્યુ આપો અથવા કોઈ સમસ્યા હોય તો સીધી Complaint નોંધાવી તેનું લાઈવ સ્ટેટસ જુઓ.</p>
+                        <button type="button" onclick="switchTab('community')" class="mt-2 px-3.5 py-1.5 rounded-xl bg-teal-700 text-white text-xs font-bold">Open Community & Complaints →</button>
+                    </div>
                 </div>
             </div>
         </section>
 
-        <!-- TAB 14: PRIVACY POLICY & TERMS -->
+        <!-- TAB 14: PRIVACY POLICY, TERMS, PAYMENT & NO-REFUND RULES -->
         <section id="view-privacy" class="hidden space-y-6">
-            <div class="bg-white rounded-2xl p-6 shadow-xs border max-w-3xl mx-auto space-y-4">
+            <div class="bg-white rounded-2xl p-6 shadow-xs border max-w-3xl mx-auto space-y-5">
                 <div class="flex justify-between items-center border-b pb-4">
-                    <h2 class="text-xl font-extrabold">🛡️ Privacy Policy, Terms & Refund Policy</h2>
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900 uppercase">Rules & Regulations</span>
+                        <h2 class="text-xl font-extrabold text-slate-900 mt-1">🛡️ Privacy Policy, Terms & Payment Rules</h2>
+                    </div>
                     <button onclick="closePrivacySection()" class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-xs font-bold">← Back</button>
                 </div>
-                <div class="space-y-3 text-xs text-slate-600 leading-relaxed">
-                    <p><strong>1. Data Privacy & Account Isolation:</strong> Each RO Plant account is isolated by its registered Gmail/Mobile and unique Sync ID. Your customer records, daily entries, and invoices are stored securely in your private cloud workspace.</p>
-                    <p><strong>2. Subscription & Pricing:</strong> New users receive a 7-Day Free Trial. Paid plans are available at ₹49/Month, ₹249/6 Months, and ₹549/12 Months (+1 Month Free on first-time annual activation) via Razorpay.</p>
-                    <p><strong>3. Cancellation & Refund Policy:</strong> Users may try the 7-Day Free Trial or Demo Mode before purchasing. Digital subscription activations are non-refundable once unlocked, except in the case of duplicate payment charges.</p>
+
+                <div class="space-y-4 text-xs text-slate-700 leading-relaxed">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-1.5">
+                        <h3 class="text-sm font-extrabold text-slate-900">1. Data Privacy & Strict Account Isolation</h3>
+                        <p>તમારા RO Plant નો બધો ડેટા (ગ્રાહકો, રોજની એન્ટ્રી, બિલ, અને હિસાબ) તમારા રજિસ્ટર કરેલા Gmail / Mobile અને અલગ Cloud Sync ID સાથે સંપૂર્ણ સુરક્ષિત અને અલગ રહે છે. અન્ય કોઈ યુઝર તમારો ડેટા જોઈ શકતું નથી.</p>
+                    </div>
+
+                    <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-1.5">
+                        <h3 class="text-sm font-extrabold text-sky-950">2. Subscription Plans & Payment Rules (પેમેન્ટના નિયમો)</h3>
+                        <p>• દરેક નવા યુઝરને શરૂઆતમાં <strong>7-Day Free Trial</strong> મળે છે, જેથી તમે એપના બધા ફીચર્સ ચકાસી શકો.</p>
+                        <p>• ત્યારબાદ પ્લાન: <strong>1 Month (₹49)</strong>, <strong>6 Months (₹249)</strong>, અને <strong>12 Months (₹549 + પ્રથમ વખત પેમેન્ટ પર 1 મહિનો ફ્રી)</strong>.</p>
+                        <p>• <strong>Payment Failed / Pending Issue Process:</strong> જો Razorpay દ્વારા પેમેન્ટ કપાઈ ગયું હોય પરંતુ એપમાં પ્લાન એક્ટિવ ન થયો હોય અથવા Payment Failed બતાવે, તો ગભરાશો નહીં — તમારા <strong>Payment Transaction ID / Screenshot</strong> અને તમારા <strong>Plant Sync ID</strong> સાથે અમારા Help Center Gmail (<strong class="font-mono text-sky-900">divyarajcsccybercafe@gmail.com</strong>) પર ઈમેલ કરો અથવા <strong>Community & Complaints</strong> માં ફરિયાદ નોંધાવો. વેરિફિકેશન બાદ તમારો પ્લાન એક્ટિવ કરી આપવામાં આવશે (અથવા બેંક નિયમ મુજબ 5–7 દિવસમાં રિફંડ થશે).</p>
+                    </div>
+
+                    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 space-y-1.5">
+                        <h3 class="text-sm font-extrabold text-rose-950">3. Strict No-Refund Policy (રિફંડ અંગેનો કડક નિયમ)</h3>
+                        <p>• પ્લાન ખરીદતા પહેલા <strong>7 દિવસની ફ્રી ટ્રાયલ (7-Day Free Trial)</strong> અને <strong>Demo Mode</strong> આપવામાં આવે છે.</p>
+                        <p>• <strong>એકવાર કોઈપણ Subscription Plan (જેમ કે 1 Month, 6 Months, અથવા 12 Months) લીધા અને એક્ટિવ થયા પછી, વચ્ચેથી પ્લાન કેન્સલ કરવા પર કોઈપણ પ્રકારનું રિફંડ (Partial કે Full Refund) મળશે નહીં.</strong></p>
+                        <p>• ઉદાહરણ તરીકે: જો તમે 6 મહિનાનો પ્લાન લીધો હોય અને 3 કે 4 મહિના વાપર્યા પછી એમ કહો કે હવે એપ નથી વાપરવી અને બાકીના મહિનાના પૈસા પાછા આપો, તો <strong>બાકીના મહિનાનું કોઈપણ પેમેન્ટ પાછું (Refund) મળવાપાત્ર રહેશે નહીં.</strong></p>
+                    </div>
+
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 space-y-1.5">
+                        <h3 class="text-sm font-extrabold text-emerald-950">4. Help Center & Official Support</h3>
+                        <p>સમગ્ર એપમાં સપોર્ટ માટે ફક્ત અમારું ઓફિશિયલ Gmail ID જ માન્ય છે: <strong class="font-mono text-emerald-900">divyarajcsccybercafe@gmail.com</strong></p>
+                    </div>
                 </div>
+            </div>
+        </section>
+
+        <!-- TAB 16: COMMUNITY POSTS, APP REVIEWS & COMPLAINT STATUS TRACKER -->
+        <section id="view-community" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-xs border border-slate-200 max-w-4xl mx-auto space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 pb-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-teal-100 text-teal-900 uppercase">Community, Reviews & Help Center</span>
+                        <h2 class="text-xl font-extrabold text-slate-900 mt-1">💬 App Reviews, Suggestions & Complaints</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">એપનો રિવ્યુ આપો, કોઈ ખામી (Bug) જણાવો અથવા તમારી ફરિયાદ (Complaint) નોંધાવી તેનું લાઈવ સ્ટેટસ જુઓ.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-[11px] font-mono bg-sky-50 border border-sky-200 text-sky-900 px-3 py-1.5 rounded-xl font-bold">Help: divyarajcsccybercafe@gmail.com</span>
+                        <button onclick="switchTab('daily')" class="px-3.5 py-1.5 rounded-xl bg-slate-100 text-xs font-bold">← Back</button>
+                    </div>
+                </div>
+
+                <!-- Post Form -->
+                <form onsubmit="submitCommunityPost(event)" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 space-y-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Post Type (પ્રકાર) *</label>
+                            <select id="comm-post-type" onchange="toggleCommunityRatingVisibility()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-extrabold text-slate-800">
+                                <option value="COMPLAINT">🛠️ App Complaint / Problem (ફરિયાદ / ખામી)</option>
+                                <option value="REVIEW">⭐ App Review / Feedback (રિવ્યુ)</option>
+                                <option value="SUGGESTION">💡 New Feature Suggestion (નવું સૂચન)</option>
+                            </select>
+                        </div>
+                        <div id="comm-rating-wrap" class="hidden">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Rating (સ્ટાર)</label>
+                            <select id="comm-post-rating" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-xs font-bold">
+                                <option value="5">⭐⭐⭐⭐⭐ (5 - Excellent)</option>
+                                <option value="4">⭐⭐⭐⭐ (4 - Very Good)</option>
+                                <option value="3">⭐⭐⭐ (3 - Good)</option>
+                                <option value="2">⭐⭐ (2 - Average)</option>
+                                <option value="1">⭐ (1 - Poor)</option>
+                            </select>
+                        </div>
+                        <div class="sm:col-span-2" id="comm-title-wrap">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Subject / Title *</label>
+                            <input type="text" id="comm-post-title" required placeholder="દા.ત. પેમેન્ટ / બિલ / એન્ટ્રી અંગે..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Message / Details (તમારી વિગત લખો) *</label>
+                        <textarea id="comm-post-message" rows="3" required placeholder="તમારી ફરિયાદ, એપની ખામી, અથવા રિવ્યુ વિગતવાર લખો..." class="w-full px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-sm"></textarea>
+                    </div>
+                    <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
+                        <span class="text-[11px] text-slate-500">📌 નોંધ: Complaint નું સ્ટેટસ જ્યાં સુધી Solve ન થાય ત્યાં સુધી <strong>⏳ In Process</strong> દેખાશે અને Solve થયા બાદ <strong>✅ Done</strong> થશે.</span>
+                        <button type="submit" class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-xs shadow">
+                            📤 Submit Post / Complaint
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Filter Tabs -->
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                    <div class="flex flex-wrap gap-2">
+                        <button type="button" onclick="setCommunityFilter('ALL')" id="comm-filter-ALL" class="px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-sky-700 text-white">All Posts</button>
+                        <button type="button" onclick="setCommunityFilter('MY')" id="comm-filter-MY" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">My Posts & Complaints</button>
+                        <button type="button" onclick="setCommunityFilter('COMPLAINT')" id="comm-filter-COMPLAINT" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">🛠️ Complaints</button>
+                        <button type="button" onclick="setCommunityFilter('REVIEW')" id="comm-filter-REVIEW" class="px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700">⭐ Reviews</button>
+                    </div>
+                    <button type="button" onclick="refreshCommunityPostsFromCloud()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-xs font-bold text-slate-700">🔄 Refresh Status</button>
+                </div>
+
+                <!-- Community Feed & Complaint Status List -->
+                <div id="community-posts-list" class="space-y-3"></div>
             </div>
         </section>
 
@@ -1389,9 +1392,9 @@
             <div class="bg-white rounded-2xl p-6 shadow-xs border-2 border-purple-300 max-w-5xl mx-auto space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-purple-100 pb-4">
                     <div>
-                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-100 text-purple-900 uppercase">👑 Master Super Admin Only (8488868383)</span>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-100 text-purple-900 uppercase">👑 Master Super Admin Only (84xxxxxx83)</span>
                         <h2 class="text-xl font-extrabold text-slate-900 mt-1">All Registered Users, Plants & VIP Control</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">આ પેનલ ફક્ત તમારી Master ID (`8488868383`) માં જ દેખાય છે — અહીં બધા જ રજિસ્ટર થયેલા યુઝર્સ અને પ્લાન્ટ્સની સંખ્યા તથા લિસ્ટ દેખાશે.</p>
+                        <p class="text-xs text-slate-500 mt-0.5">આ પેનલ ફક્ત તમારી Master ID (`84xxxxxx83`) માં જ દેખાય છે — અહીં બધા જ રજિસ્ટર થયેલા યુઝર્સ અને પ્લાન્ટ્સની સંખ્યા તથા લિસ્ટ દેખાશે.</p>
                     </div>
                     <button onclick="switchTab('daily')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">← Back</button>
                 </div>
@@ -1457,11 +1460,11 @@
                             💾 Save & Lock Key
                         </button>
                         <button type="button" id="sa-request-otp-btn" onclick="requestOtpToUnlockRazorpayKey()" class="hidden shrink-0 px-5 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold shadow">
-                            📲 Send OTP to Unlock (8488868383)
+                            📲 Send OTP to Unlock (84xxxxxx83)
                         </button>
                     </div>
                     <div id="sa-key-otp-verify-box" class="hidden flex flex-col sm:flex-row items-center gap-2 bg-amber-50 border border-amber-300 p-3 rounded-xl">
-                        <span class="text-xs font-bold text-amber-900">Enter OTP sent to +91 8488868383:</span>
+                        <span class="text-xs font-bold text-amber-900">Enter OTP sent to +91 84xxxxxx83:</span>
                         <input type="text" id="sa-key-otp-input" maxlength="6" placeholder="6-Digit OTP" class="w-36 px-3 py-1.5 rounded-lg border border-amber-400 bg-white text-center font-mono font-extrabold text-sm">
                         <button type="button" onclick="verifyOtpToUnlockRazorpayKey()" class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold">✅ Verify & Unlock</button>
                     </div>
@@ -1525,11 +1528,13 @@
                 <span>•</span>
                 <span id="footer-sync-id" class="font-mono text-[11px] bg-slate-100 px-2 py-0.5 rounded"></span>
                 <span>•</span>
-                <button onclick="switchTab('about')" class="hover:text-sky-700 font-semibold">About</button>
+                <button onclick="switchTab('community')" class="hover:text-teal-700 font-bold text-teal-700">Community & Help</button>
                 <span>•</span>
-                <button onclick="switchTab('privacy')" class="hover:text-sky-700 font-semibold">Privacy Policy</button>
+                <button onclick="switchTab('about')" class="hover:text-sky-700 font-semibold">About & Contact Us</button>
+                <span>•</span>
+                <button onclick="switchTab('privacy')" class="hover:text-sky-700 font-semibold">Privacy & Refund Rules</button>
             </div>
-            <div class="font-semibold text-slate-600">Developed by <span class="text-sky-700 font-extrabold">Bhavesh Dabhi</span></div>
+            <div class="font-semibold text-slate-600">Support: <a href="mailto:divyarajcsccybercafe@gmail.com" class="text-sky-700 font-extrabold hover:underline">divyarajcsccybercafe@gmail.com</a></div>
         </div>
     </footer>
 
@@ -1539,8 +1544,11 @@
         const USER_AUTH_KEY = 'ro_plant_saas_user_auth_v1';
         const SUPER_ADMIN_CONFIG_KEY = 'ro_plant_super_admin_cfg_v1';
         const REGISTERED_USERS_CACHE_KEY = 'ro_plant_registered_users_dir_v1';
+        const COMMUNITY_POSTS_CACHE_KEY = 'ro_plant_community_posts_v1';
+        const OFFICIAL_SUPPORT_GMAIL = 'divyarajcsccybercafe@gmail.com';
 
         const MASTER_SUPER_ADMIN_PHONE = '8488868383';
+        const MASKED_MASTER_PHONE = '84xxxxxx83';
         const DEFAULT_VIP_FREE_LIST = [
             { phone: '8488868383', label: 'Master Super Admin (Owner)', isMaster: true },
             { phone: '9558094005', label: 'VIP Family / Brother Free #1', isMaster: false },
@@ -1561,9 +1569,12 @@
             limitedFreeMembers: []
         };
         let registeredUsersDirectory = [];
-
-        let isAdminMode = false, isDemoMode = false, isKeyUnlockedForEdit = false, returnedToAuthFromPrivacy = false;
+        let communityPostsList = [];
+        let currentCommunityFilter = 'ALL';
         window.isDemoMode = false;
+        let isAdminMode = false;
+        let isKeyUnlockedForEdit = false;
+        let returnedToAuthFromPrivacy = false;
         let currentUserAccount = null, generatedDemoOtp = '', generatedResetOtp = '', generatedKeyUnlockOtp = '';
         let customers = [], entries = [], payments = [], cashSales = [], expenses = [];
         let plantProfile = getBlankPlantProfile();
@@ -1886,7 +1897,7 @@
             }
             if (otpBox) otpBox.classList.remove('hidden');
             if (otpInput) otpInput.value = generatedKeyUnlockOtp;
-            showToast(`📲 +91 ${MASTER_SUPER_ADMIN_PHONE} પર OTP મોકલ્યો છે (Code: ${generatedKeyUnlockOtp})`, 'info');
+            showToast(`📲 +91 ${MASKED_MASTER_PHONE} પર OTP મોકલ્યો છે (Code: ${generatedKeyUnlockOtp})`, 'info');
         }
 
         async function verifyOtpToUnlockRazorpayKey() {
@@ -2016,7 +2027,8 @@
                     : (u.planStatus === 'active' ? 'bg-emerald-100 text-emerald-800' : 'bg-sky-100 text-sky-800');
                 const badgeLabel = isVip ? '⭐ VIP Free' : (u.planName || '7-Day Free Trial');
                 const dt = u.updatedAt || u.createdAt ? new Date(u.updatedAt || u.createdAt).toLocaleDateString('en-IN') : '-';
-                const contactLine = [u.phone ? `+91 ${normalizeTenDigitPhone(u.phone)}` : '', u.email || ''].filter(Boolean).join(' • ') || '-';
+                const displayPh = ph === MASTER_SUPER_ADMIN_PHONE ? `+91 ${MASKED_MASTER_PHONE}` : (ph ? `+91 ${ph}` : '');
+                const contactLine = [displayPh, u.email || ''].filter(Boolean).join(' • ') || '-';
 
                 tbody.innerHTML += `
                     <tr>
@@ -2045,7 +2057,7 @@
         function saveSuperAdminConfig() {
             if (!isCurrentUserSuperAdmin()) return;
             if (superAdminConfig.razorpayKeyLocked && !isKeyUnlockedForEdit) {
-                showToast('🔒 પહેલા 8488868383 પર OTP Verify કરીને Key Unlock કરો!', 'error');
+                showToast(`🔒 પહેલા ${MASKED_MASTER_PHONE} પર OTP Verify કરીને Key Unlock કરો!`, 'error');
                 return;
             }
             const val = (document.getElementById('sa-razorpay-key')?.value || '').trim();
@@ -2353,7 +2365,7 @@
         async function sendAuthSuperAdminOtp() {
             const digits = normalizeTenDigitPhone(document.getElementById('auth-sa-phone')?.value || '');
             if (digits !== MASTER_SUPER_ADMIN_PHONE) {
-                showToast('❌ Access Denied! ફક્ત Master Number (8488868383) જ સપોર્ટ થશે.', 'error');
+                showToast(`❌ Access Denied! ફક્ત Master Number (${MASKED_MASTER_PHONE}) જ સપોર્ટ થશે.`, 'error');
                 return;
             }
             const otpRow = document.getElementById('auth-sa-otp-row');
@@ -2362,7 +2374,7 @@
                 const sent = await window.firebaseSendPhoneOtp('+91' + MASTER_SUPER_ADMIN_PHONE);
                 if (sent) {
                     otpRow?.classList.remove('hidden');
-                    if (hintEl) hintEl.textContent = '📲 SMS OTP Sent to +91 8488868383';
+                    if (hintEl) hintEl.textContent = `📲 SMS OTP Sent to +91 ${MASKED_MASTER_PHONE}`;
                     return;
                 }
             }
@@ -2370,12 +2382,12 @@
             otpRow?.classList.remove('hidden');
             document.getElementById('auth-sa-otp-input').value = generatedAuthSaOtp;
             if (hintEl) hintEl.textContent = `📲 Master OTP: ${generatedAuthSaOtp}`;
-            showToast(`📲 +91 8488868383 પર OTP મોકલ્યો છે!`, 'info');
+            showToast(`📲 +91 ${MASKED_MASTER_PHONE} પર OTP મોકલ્યો છે!`, 'info');
         }
         async function verifyAuthSuperAdminLogin() {
             const digits = normalizeTenDigitPhone(document.getElementById('auth-sa-phone')?.value || '');
             if (digits !== MASTER_SUPER_ADMIN_PHONE) {
-                showToast('❌ ફક્ત 8488868383 જ માન્ય છે!', 'error');
+                showToast(`❌ ફક્ત ${MASKED_MASTER_PHONE} જ માન્ય છે!`, 'error');
                 return;
             }
             const entered = (document.getElementById('auth-sa-otp-input')?.value || '').trim();
@@ -2398,7 +2410,7 @@
             saveUserAccount({
                 uid: 'master_sa_' + MASTER_SUPER_ADMIN_PHONE,
                 name: 'Master Super Admin',
-                email: '',
+                email: OFFICIAL_SUPPORT_GMAIL,
                 phone: '+91 ' + MASTER_SUPER_ADMIN_PHONE,
                 photoURL: '',
                 provider: 'Master Super Admin'
@@ -2407,8 +2419,9 @@
             if (!plantProfile.isConfigured || !plantProfile.name) {
                 plantProfile.isConfigured = true;
                 plantProfile.name = 'DBN RO Master Console';
-                plantProfile.contact1Name = 'Bhavesh Dabhi';
-                plantProfile.contact1Phone = '+91 ' + MASTER_SUPER_ADMIN_PHONE;
+                plantProfile.contact1Name = 'Master Admin';
+                plantProfile.contact1Phone = '';
+                plantProfile.email = OFFICIAL_SUPPORT_GMAIL;
                 plantProfile.syncCode = plantProfile.syncCode || 'dbn-master-console';
                 window.saveLocalOnly();
             }
@@ -2537,11 +2550,12 @@
         function updateAccountProfileUI() {
             if (!currentUserAccount) return;
             const u = currentUserAccount;
+            const maskedPhone = normalizeTenDigitPhone(u.phone) === MASTER_SUPER_ADMIN_PHONE ? `+91 ${MASKED_MASTER_PHONE}` : (u.phone || '');
             document.getElementById('header-user-name').textContent = u.name || 'Account';
             document.getElementById('menu-account-name').textContent = u.name || 'User Account';
-            document.getElementById('menu-account-sub').textContent = u.email || u.phone || u.provider || 'Active';
+            document.getElementById('menu-account-sub').textContent = u.email || maskedPhone || u.provider || 'Active';
             document.getElementById('prof-display-name').textContent = u.name || 'User Account';
-            document.getElementById('prof-contact-info').textContent = [u.email, u.phone].filter(Boolean).join(' • ') || u.provider;
+            document.getElementById('prof-contact-info').textContent = [u.email, maskedPhone].filter(Boolean).join(' • ') || u.provider;
             document.getElementById('prof-uid-text').textContent = `Account ID: ${u.uid}`;
             document.getElementById('prof-auth-badge').textContent = u.provider || 'Verified';
             const img = document.getElementById('prof-avatar-img'), init = document.getElementById('prof-avatar-initial');
@@ -2550,7 +2564,7 @@
             document.getElementById('prof-edit-name').value = u.name || '';
             document.getElementById('prof-edit-method').value = u.provider || 'Account';
             document.getElementById('prof-edit-email').value = u.email || '';
-            document.getElementById('prof-edit-phone').value = u.phone || '';
+            document.getElementById('prof-edit-phone').value = maskedPhone;
             document.getElementById('prof-connected-plant').textContent = plantProfile.name ? `${plantProfile.name} (Sync ID: ${plantProfile.syncCode})` : 'No RO Plant linked yet';
         }
         function saveUserProfileChanges(e) {
@@ -2723,7 +2737,7 @@
             if (isDemoMode && ['billing', 'billhistory', 'hisab', 'settings', 'superadmin'].includes(tabName)) { blockIfDemoBilling('Main Billing & Hisab'); return; }
             if (tabName === 'superadmin' && !isCurrentUserSuperAdmin()) { showToast('Access Denied: Master Super Admin Only!', 'error'); return; }
             if (['settings', 'hisab'].includes(tabName) && !isAdminMode) { showToast('Owner Admin PIN જરૂરી છે!', 'error'); handleRoleToggle(); return; }
-            ['daily', 'history', 'billhistory', 'cashsale', 'customerlist', 'customers', 'billing', 'payments', 'expenses', 'hisab', 'settings', 'profile', 'about', 'privacy', 'superadmin'].forEach(t => {
+            ['daily', 'history', 'billhistory', 'cashsale', 'customerlist', 'customers', 'billing', 'payments', 'expenses', 'hisab', 'settings', 'profile', 'about', 'privacy', 'community', 'superadmin'].forEach(t => {
                 document.getElementById(`view-${t}`)?.classList.toggle('hidden', t !== tabName);
             });
             if (tabName === 'daily') { renderDailyEntryBoard(); renderTodayEntriesTable(); }
@@ -2738,7 +2752,178 @@
             else if (tabName === 'hisab') renderOwnerHisab();
             else if (tabName === 'settings') loadSettingsForm();
             else if (tabName === 'profile') updateAccountProfileUI();
+            else if (tabName === 'community') { renderCommunityPosts(); refreshCommunityPostsFromCloud(); }
             else if (tabName === 'superadmin') renderSuperAdminPanel();
+        }
+
+        // Community Reviews, Suggestions & Complaint Tracker
+        function toggleCommunityRatingVisibility() {
+            const type = document.getElementById('comm-post-type')?.value || 'COMPLAINT';
+            const rWrap = document.getElementById('comm-rating-wrap');
+            const tWrap = document.getElementById('comm-title-wrap');
+            if (rWrap) rWrap.classList.toggle('hidden', type !== 'REVIEW');
+            if (tWrap) {
+                tWrap.classList.toggle('sm:col-span-2', type !== 'REVIEW');
+                tWrap.classList.toggle('sm:col-span-1', type === 'REVIEW');
+            }
+        }
+
+        function setCommunityFilter(filter) {
+            currentCommunityFilter = filter;
+            ['ALL', 'MY', 'COMPLAINT', 'REVIEW'].forEach(f => {
+                const btn = document.getElementById(`comm-filter-${f}`);
+                if (btn) {
+                    btn.className = f === filter
+                        ? 'px-3.5 py-1.5 rounded-xl text-xs font-extrabold bg-sky-700 text-white'
+                        : 'px-3.5 py-1.5 rounded-xl text-xs font-bold bg-slate-100 text-slate-700';
+                }
+            });
+            renderCommunityPosts();
+        }
+
+        function saveCommunityPostsLocal() {
+            try { localStorage.setItem(COMMUNITY_POSTS_CACHE_KEY, JSON.stringify(communityPostsList)); } catch (e) {}
+        }
+
+        async function submitCommunityPost(e) {
+            e.preventDefault();
+            const type = document.getElementById('comm-post-type')?.value || 'COMPLAINT';
+            const rating = parseInt(document.getElementById('comm-post-rating')?.value || '5', 10);
+            const title = (document.getElementById('comm-post-title')?.value || '').trim();
+            const message = (document.getElementById('comm-post-message')?.value || '').trim();
+            if (!title || !message) return;
+
+            const authorKey = getAccountStorageKey();
+            const authorPhone = normalizeTenDigitPhone(currentUserAccount?.phone || plantProfile?.contact1Phone || '');
+            const safeAuthorPhone = authorPhone === MASTER_SUPER_ADMIN_PHONE ? MASKED_MASTER_PHONE : authorPhone;
+
+            const postObj = {
+                id: 'post_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+                type,
+                rating: type === 'REVIEW' ? rating : 0,
+                title,
+                message,
+                authorKey,
+                authorName: plantProfile?.name || currentUserAccount?.name || 'RO Plant User',
+                authorEmail: currentUserAccount?.email || plantProfile?.email || '',
+                authorPhone: safeAuthorPhone,
+                syncCode: plantProfile?.syncCode || '',
+                status: type === 'COMPLAINT' ? 'IN_PROCESS' : 'PUBLISHED',
+                adminReply: '',
+                createdAt: Date.now(),
+                updatedAt: Date.now()
+            };
+
+            communityPostsList.unshift(postObj);
+            saveCommunityPostsLocal();
+            if (typeof window.pushCommunityPostCloud === 'function') {
+                await window.pushCommunityPostCloud(postObj);
+            }
+
+            document.getElementById('comm-post-title').value = '';
+            document.getElementById('comm-post-message').value = '';
+            renderCommunityPosts();
+            showToast(type === 'COMPLAINT'
+                ? '🛠️ તમારી Complaint નોંધાઈ ગઈ છે! હાલ સ્ટેટસ: ⏳ In Process'
+                : '⭐ તમારો રિવ્યુ / પોસ્ટ સફળતાપૂર્વક સેવ થઈ ગયો!');
+        }
+
+        async function updateComplaintStatusByMaster(postId, newStatus) {
+            if (!isCurrentUserSuperAdmin()) return;
+            const idx = communityPostsList.findIndex(p => p.id === postId);
+            if (idx === -1) return;
+            const replyInput = document.getElementById(`admin-reply-${postId}`);
+            const replyText = replyInput ? replyInput.value.trim() : (communityPostsList[idx].adminReply || '');
+            communityPostsList[idx].status = newStatus;
+            communityPostsList[idx].adminReply = replyText;
+            communityPostsList[idx].updatedAt = Date.now();
+            saveCommunityPostsLocal();
+            if (typeof window.pushCommunityPostCloud === 'function') {
+                await window.pushCommunityPostCloud(communityPostsList[idx]);
+            }
+            renderCommunityPosts();
+            showToast(newStatus === 'DONE' ? '✅ Complaint ને DONE માર્ક કરી દીધી!' : '⏳ Status અપડેટ થઈ ગયું.');
+        }
+
+        function renderCommunityPosts() {
+            const container = document.getElementById('community-posts-list');
+            if (!container) return;
+            const myKey = getAccountStorageKey();
+            const isMaster = isCurrentUserSuperAdmin();
+
+            const sorted = [...communityPostsList].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+            const filtered = sorted.filter(p => {
+                if (currentCommunityFilter === 'MY') return p.authorKey === myKey;
+                if (currentCommunityFilter === 'COMPLAINT') return p.type === 'COMPLAINT';
+                if (currentCommunityFilter === 'REVIEW') return p.type === 'REVIEW';
+                return true;
+            });
+
+            if (!filtered.length) {
+                container.innerHTML = `<div class="text-center py-8 text-xs text-slate-400 bg-slate-50 rounded-2xl border border-slate-200">હજુ સુધી કોઈ પોસ્ટ કે ફરિયાદ નથી. ઉપરથી નવી પોસ્ટ અથવા ફરિયાદ ઉમેરો.</div>`;
+                return;
+            }
+
+            container.innerHTML = '';
+            filtered.forEach(p => {
+                const isMine = p.authorKey === myKey;
+                const dateStr = p.createdAt ? new Date(p.createdAt).toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' }) : '';
+                const typeBadge = p.type === 'COMPLAINT'
+                    ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-rose-100 text-rose-800">🛠️ Complaint</span>`
+                    : (p.type === 'REVIEW'
+                        ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-100 text-amber-900">⭐ Review (${'★'.repeat(p.rating || 5)})</span>`
+                        : `<span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-sky-100 text-sky-800">💡 Suggestion</span>`);
+
+                let statusBadge = '';
+                if (p.type === 'COMPLAINT') {
+                    statusBadge = p.status === 'DONE'
+                        ? `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-emerald-100 text-emerald-800 border border-emerald-300">✅ Done (Solved)</span>`
+                        : `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 border border-amber-300">⏳ In Process (કામ ચાલુ છે)</span>`;
+                }
+
+                const ownerContactHint = isMaster ? ` • Sync: ${p.syncCode || '-'} • ${[p.authorEmail, p.authorPhone].filter(Boolean).join(' / ')}` : '';
+                const adminControlHtml = isMaster ? `
+                    <div class="mt-3 pt-3 border-t border-purple-200 bg-purple-50/70 p-3 rounded-xl flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
+                        <input type="text" id="admin-reply-${p.id}" value="${(p.adminReply || '').replace(/"/g, '&quot;')}" placeholder="Admin Reply / Solution note લખો..." class="w-full px-3 py-1.5 rounded-lg border border-purple-300 bg-white text-xs">
+                        <div class="flex gap-1.5 shrink-0">
+                            <button type="button" onclick="updateComplaintStatusByMaster('${p.id}', 'IN_PROCESS')" class="px-3 py-1.5 rounded-lg bg-amber-500 text-white text-xs font-bold">⏳ In Process</button>
+                            <button type="button" onclick="updateComplaintStatusByMaster('${p.id}', 'DONE')" class="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-extrabold">✅ Mark Done</button>
+                        </div>
+                    </div>` : '';
+
+                const replyDisplayHtml = p.adminReply ? `
+                    <div class="mt-2.5 bg-emerald-50 border border-emerald-200 rounded-xl px-3 py-2 text-xs text-emerald-950">
+                        <strong>👑 Support Reply:</strong> ${p.adminReply}
+                    </div>` : '';
+
+                container.innerHTML += `
+                    <div class="bg-white border ${isMine ? 'border-sky-300' : 'border-slate-200'} rounded-2xl p-4 shadow-2xs">
+                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                            <div class="flex flex-wrap items-center gap-2">
+                                ${typeBadge}
+                                ${isMine ? `<span class="px-2 py-0.5 rounded text-[10px] font-bold bg-sky-100 text-sky-800">Your Post</span>` : ''}
+                                <span class="text-xs font-extrabold text-slate-800">${p.authorName || 'User'}</span>
+                                <span class="text-[11px] text-slate-400">• ${dateStr}${ownerContactHint}</span>
+                            </div>
+                            <div>${statusBadge}</div>
+                        </div>
+                        <h4 class="text-sm font-extrabold text-slate-900">${p.title}</h4>
+                        <p class="text-xs text-slate-600 mt-1 whitespace-pre-line">${p.message}</p>
+                        ${replyDisplayHtml}
+                        ${adminControlHtml}
+                    </div>`;
+            });
+        }
+
+        async function refreshCommunityPostsFromCloud() {
+            if (typeof window.fetchAllCommunityPostsCloud === 'function') {
+                const posts = await window.fetchAllCommunityPostsCloud();
+                if (Array.isArray(posts)) {
+                    communityPostsList = posts;
+                    saveCommunityPostsLocal();
+                    renderCommunityPosts();
+                }
+            }
         }
 
         function getCustomerLedger(customerId, upToMonth = null) {
@@ -3448,6 +3633,8 @@
             try {
                 const cachedUsers = localStorage.getItem(REGISTERED_USERS_CACHE_KEY);
                 if (cachedUsers) registeredUsersDirectory = JSON.parse(cachedUsers);
+                const cachedPosts = localStorage.getItem(COMMUNITY_POSTS_CACHE_KEY);
+                if (cachedPosts) communityPostsList = JSON.parse(cachedPosts);
             } catch (e) {}
             loadUserAccount(); loadLocalData();
             const today = getTodayStr(), curMonth = getCurrentMonthStr();
@@ -3661,30 +3848,39 @@
             } catch (e) {}
         };
 
-        window.reinitCloudSync = async function() {
-            if (window.isDemoMode) return;
+        window.pushCommunityPostCloud = async function(postObj) {
+            if (!db || !postObj?.id) return;
             try {
-                let app;
-                if (!getApps().length) { app = initializeApp(DEFAULT_FIREBASE_CONFIG); db = initializeFirestore(app, { experimentalForceLongPolling: true }); }
-                else { app = getApps()[0]; if (!db) db = getFirestore(app); }
+                await setDoc(doc(db, 'saas_community_posts', postObj.id), postObj, { merge: true });
+            } catch (e) {}
+        };
+
+        window.fetchAllCommunityPostsCloud = async function() {
+            if (!db) return communityPostsList;
+            try {
+                const snap = await getDocsFromServer(collection(db, 'saas_community_posts'));
+                const list = [];
+                snap.forEach(d => list.push(d.data()));
+                return list;
+            } catch (e) {
+                return communityPostsList;
+            }
+        };
+
+        window.reinitCloudSync = async function() {
+            if (!getApps().length) {
+                const app = initializeApp(DEFAULT_FIREBASE_CONFIG);
                 auth = getAuth(app);
-                if (!auth.currentUser) { try { await signInAnonymously(auth); } catch (e) {} }
                 try {
-                    const saSnap = await getDocFromServer(doc(db, 'saas_admin', 'global_config'));
-                    if (saSnap.exists()) {
-                        const d = saSnap.data();
-                        if (d.razorpayKeyId) superAdminConfig.razorpayKeyId = d.razorpayKeyId;
-                        if (typeof d.razorpayKeyLocked === 'boolean') superAdminConfig.razorpayKeyLocked = d.razorpayKeyLocked;
-                        superAdminConfig.vipNumbers = [...DEFAULT_VIP_FREE_LIST];
-                        if (Array.isArray(d.limitedFreeMembers)) {
-                            superAdminConfig.limitedFreeMembers = d.limitedFreeMembers.filter(m => m && m.phone && m.expiresAt);
-                        }
-                        localStorage.setItem(SUPER_ADMIN_CONFIG_KEY, JSON.stringify(superAdminConfig));
-                        updateSubscriptionUIAndGate();
-                    }
-                } catch (e) {}
-                await window.startFirebaseRoomListener(plantProfile?.syncCode || '');
-            } catch (err) { setSyncBadge(false, 'Offline Mode', `${err.code || err.message}`); }
+                    db = initializeFirestore(app, { experimentalForceLongPolling: true });
+                } catch (e) {
+                    db = getFirestore(app);
+                }
+                try { await signInAnonymously(auth); } catch (e) {}
+            }
+            if (!window.isDemoMode && currentUserAccount && plantProfile?.syncCode) {
+                window.startFirebaseRoomListener(plantProfile.syncCode);
+            }
         };
 
         window.reinitCloudSync();
