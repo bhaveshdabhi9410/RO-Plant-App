@@ -530,6 +530,19 @@
                     <button onclick="selectMenuTab('privacy')" id="tab-privacy" class="w-full text-left px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-50 flex items-center gap-3">
                         <span>🛡️</span><span>Privacy Policy, Terms & Refund Rules</span>
                     </button>
+
+                    <div class="my-1.5 border-t border-slate-100"></div>
+
+                    <button onclick="closeAppMenu(); downloadBackup();" class="w-full text-left px-4 py-2 text-xs font-bold text-emerald-800 hover:bg-emerald-50 flex items-center gap-3">
+                        <span>⬇️</span><span>Download Backup (.JSON)</span>
+                    </button>
+                    <label class="w-full text-left px-4 py-2 text-xs font-bold text-sky-800 hover:bg-sky-50 flex items-center gap-3 cursor-pointer">
+                        <span>⬆️</span><span>Restore Backup (.JSON)</span>
+                        <input type="file" accept=".json" onchange="closeAppMenu(); restoreBackup(event);" class="hidden">
+                    </label>
+
+                    <div class="my-1.5 border-t border-slate-100"></div>
+
                     <button onclick="closeAppMenu(); logoutUserAccount();" class="w-full text-left px-4 py-2 text-xs font-bold text-red-600 hover:bg-red-50 flex items-center gap-3">
                         <span>🚪</span><span>Logout Account</span>
                     </button>
@@ -890,7 +903,14 @@
                         <p class="text-xs text-slate-500">દરેક ગ્રાહકનો Customer No, ભાવ, GST વિગત અને બાકી હિસાબ.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <input type="text" id="customer-search" onkeyup="renderCustomersTable()" placeholder="🔍 Cust No, Name, Mobile..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm w-full sm:w-60">
+                        <input type="text" id="customer-search" onkeyup="renderCustomersTable()" placeholder="🔍 Cust No, Name, Mobile..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm w-full sm:w-56">
+                        <button type="button" onclick="downloadCustomerExcelForm()" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">
+                            📥 Download Excel (.CSV)
+                        </button>
+                        <label class="px-3.5 py-2 rounded-xl bg-sky-50 hover:bg-sky-100 text-sky-800 border border-sky-200 text-xs font-bold cursor-pointer transition">
+                            📤 Upload Excel (.CSV)
+                            <input type="file" accept=".csv" onchange="importCustomerExcelForm(event)" class="hidden">
+                        </label>
                         <button onclick="switchTab('customers')" class="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold shadow transition">
                             + Add New Customer
                         </button>
@@ -1740,6 +1760,29 @@
             return '';
         }
         window.getAccountCloudLookupId = getAccountCloudLookupId;
+
+        function getAllAccountLookupIds(userObj = currentUserAccount, profileObj = plantProfile) {
+            const ids = new Set();
+            const addEmail = (em) => {
+                const clean = (em || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
+                if (clean) ids.add('acct_email_' + clean);
+            };
+            const addPhone = (ph) => {
+                const clean = normalizeTenDigitPhone(ph || '');
+                if (clean.length === 10) ids.add('acct_phone_' + clean);
+            };
+            if (userObj) {
+                addEmail(userObj.email);
+                addPhone(userObj.phone);
+            }
+            if (profileObj) {
+                addEmail(profileObj.email);
+                addPhone(profileObj.contact1Phone);
+                addPhone(profileObj.contact2Phone);
+            }
+            return Array.from(ids);
+        }
+        window.getAllAccountLookupIds = getAllAccountLookupIds;
 
         function normalizeTenDigitPhone(p) {
             const d = (p || '').replace(/\D/g, '');
@@ -2697,12 +2740,36 @@
             setVal('prof-edit-phone', maskedPhone);
             setText('prof-connected-plant', plantProfile.name ? `${plantProfile.name} (Sync ID: ${plantProfile.syncCode})` : 'No RO Plant linked yet');
         }
-        function saveUserProfileChanges(e) {
+        async function saveUserProfileChanges(e) {
             e.preventDefault(); if (!currentUserAccount) return;
-            currentUserAccount.name = document.getElementById('prof-edit-name').value.trim() || currentUserAccount.name;
-            currentUserAccount.email = document.getElementById('prof-edit-email').value.trim();
-            currentUserAccount.phone = document.getElementById('prof-edit-phone').value.trim();
-            saveUserAccount(currentUserAccount); showToast('✅ Profile અપડેટ થઈ ગઈ!');
+            const prevStorageKey = getAccountStorageKey(currentUserAccount);
+            const newName = document.getElementById('prof-edit-name').value.trim() || currentUserAccount.name;
+            const newEmail = document.getElementById('prof-edit-email').value.trim().toLowerCase();
+            const rawPhoneInput = document.getElementById('prof-edit-phone').value.trim();
+
+            currentUserAccount.name = newName;
+            currentUserAccount.email = newEmail;
+            if (rawPhoneInput && !rawPhoneInput.includes('xxxxxx')) {
+                const digits = normalizeTenDigitPhone(rawPhoneInput);
+                currentUserAccount.phone = digits.length === 10 ? `+91 ${digits}` : rawPhoneInput;
+            }
+
+            if (newEmail && !plantProfile.email) plantProfile.email = newEmail;
+            if (currentUserAccount.phone && !plantProfile.contact1Phone) {
+                plantProfile.contact1Phone = currentUserAccount.phone;
+            }
+
+            saveUserAccount(currentUserAccount);
+            const newStorageKey = getAccountStorageKey(currentUserAccount);
+            if (prevStorageKey !== newStorageKey) {
+                try { localStorage.removeItem(prevStorageKey); } catch (err) {}
+            }
+            plantProfile.ownerAccountKey = newStorageKey;
+            persistData();
+            if (plantProfile.isConfigured && typeof window.registerUserPlantInCloud === 'function') {
+                await window.registerUserPlantInCloud(currentUserAccount, plantProfile);
+            }
+            showToast('✅ Profile સેવ થઈ ગઈ અને Mobile + Gmail બંને એક જ પ્લાન સાથે Link થઈ ગયા!');
         }
         function logoutUserAccount() {
             if (isDemoMode) { exitDemoMode(); return; }
@@ -2867,6 +2934,26 @@
             if (isDemoMode && ['billing', 'billhistory', 'hisab', 'settings', 'superadmin'].includes(tabName)) { blockIfDemoBilling('Main Billing & Hisab'); return; }
             if (tabName === 'superadmin' && !isCurrentUserSuperAdmin()) { showToast('Access Denied: Master Super Admin Only!', 'error'); return; }
             if (['settings', 'hisab'].includes(tabName) && !isAdminMode) { showToast('Owner Admin PIN જરૂરી છે!', 'error'); handleRoleToggle(); return; }
+            const TAB_SUBTITLES = {
+                daily: '📝 Daily Entry (રોજની એન્ટ્રી)',
+                history: '📜 All Supply History (બધી એન્ટ્રી)',
+                billhistory: '🗂️ All Monthly Bills & PDF (બધા બિલ)',
+                billing: '🧾 Generate Monthly Bill (A4 GST / Non-GST)',
+                cashsale: '💵 Plant Cash Sale (રોકડ વેચાણ)',
+                customerlist: '📋 All Customers List (ગ્રાહક યાદી)',
+                customers: '➕ Add / Edit Customer (નવો ગ્રાહક)',
+                payments: '💰 Payment Jama (પેમેન્ટ જમા)',
+                expenses: '🛠️ Plant Kharcho / Maintenance',
+                hisab: '📊 Owner Hisab & Profit (હિસાબ)',
+                settings: '⚙️ Plant Profile, Logo, PIN & Sync',
+                profile: '👤 My Account Profile (એકાઉન્ટ)',
+                community: '💬 Community, Reviews & Help Center',
+                about: 'ℹ️ About App & Contact Us',
+                privacy: '🛡️ Privacy Policy, Terms & Refund Rules',
+                superadmin: '👑 Master Super Admin Control'
+            };
+            const subEl = document.getElementById('current-view-subtitle');
+            if (subEl && TAB_SUBTITLES[tabName]) subEl.textContent = TAB_SUBTITLES[tabName];
             ['daily', 'history', 'billhistory', 'cashsale', 'customerlist', 'customers', 'billing', 'payments', 'expenses', 'hisab', 'settings', 'profile', 'about', 'privacy', 'community', 'superadmin'].forEach(t => {
                 document.getElementById(`view-${t}`)?.classList.toggle('hidden', t !== tabName);
             });
@@ -3410,28 +3497,35 @@
             document.getElementById('bh-stat-payable').textContent = `₹${filtered.reduce((sum, r) => sum + r.net, 0).toFixed(2)}`;
             tbody.innerHTML = !filtered.length ? `<tr><td colspan="7" class="py-8 text-center text-slate-400">કોઈ બિલ નથી.</td></tr>` : '';
             filtered.forEach(r => {
-                tbody.innerHTML += `<tr><td class="py-3 px-4 font-mono font-extrabold text-indigo-800">${r.cust.custNo}</td><td class="py-3 px-4 font-bold text-sky-900">${r.monthLabel}</td><td class="py-3 px-4 font-bold">${r.cust.name}<p class="text-[11px] text-slate-500 font-normal">📞 ${r.cust.phone}</p></td><td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${r.isGst ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100'}">${r.isGst ? 'GST 18%' : 'Non-GST'}</span></td><td class="py-3 px-4 text-right font-bold">₹${r.curTot.toFixed(2)}</td><td class="py-3 px-4 text-right font-bold text-amber-700">₹${r.net.toFixed(2)}</td><td class="py-3 px-4 text-right"><button onclick="openBillPdfFromHistory('${r.cust.id}', '${r.monthStr}')" class="px-3 py-1.5 rounded-xl bg-indigo-700 text-white text-xs font-bold">📄 View PDF</button></td></tr>`;
+                tbody.innerHTML += `<tr>
+                    <td class="py-3 px-4 font-mono font-extrabold text-indigo-800">${r.cust.custNo}</td>
+                    <td class="py-3 px-4 font-bold text-sky-900">${r.monthLabel}</td>
+                    <td class="py-3 px-4 font-bold">${r.cust.name}<p class="text-[11px] text-slate-500 font-normal">📞 ${r.cust.phone}</p></td>
+                    <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${r.isGst ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100'}">${r.isGst ? 'GST 18%' : 'Non-GST'}</span></td>
+                    <td class="py-3 px-4 text-right font-bold">₹${r.curTot.toFixed(2)}</td>
+                    <td class="py-3 px-4 text-right font-bold text-amber-700">₹${r.net.toFixed(2)}</td>
+                    <td class="py-3 px-4 text-right">
+                        <div class="inline-flex flex-wrap justify-end gap-1.5">
+                            <button onclick="openBillPdfFromHistory('${r.cust.id}', '${r.monthStr}')" class="px-2.5 py-1.5 rounded-lg bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold">📄 View A4</button>
+                            <button onclick="printBillFromHistory('${r.cust.id}', '${r.monthStr}')" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-900 text-white text-xs font-bold">🖨️ Print</button>
+                            <button onclick="sendBillWhatsAppFromHistory('${r.cust.id}', '${r.monthStr}')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold">📲 WP</button>
+                            <button onclick="sendBillEmailFromHistory('${r.cust.id}', '${r.monthStr}')" class="px-2.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold">✉️ Email</button>
+                        </div>
+                    </td>
+                </tr>`;
             });
         }
         function openBillPdfFromHistory(cid, m) { if (blockIfDemoBilling('Monthly Bill PDF')) return; switchTab('billing'); document.getElementById('bill-customer-select').value = cid; document.getElementById('bill-month-select').value = m; generateMonthlyBill(); }
-
-        function sendDailyWhatsApp(cid) {
-            const c = customers.find(x => x.id === cid); if (!c) return;
-            const d = (isAdminMode || isDemoMode) ? (document.getElementById('entry-date')?.value || getTodayStr()) : getTodayStr();
-            const list = entries.filter(e => e.customerId === cid && e.date === d); if (!list.length) return;
-            let lines = [], tot = 0;
-            list.forEach(e => { const sub = e.qty * e.rate; tot += sub; lines.push(`• ${e.type}: *${e.qty}* x ₹${e.rate} = *₹${sub.toFixed(2)}*`); });
-            if (c.gstType === 'GST') tot *= 1.18;
-            const msg = `*💧 ${plantProfile.name || 'RO Mineral Water'}*\nCust No: *${c.custNo || ''}*\nDate: *${formatDisplayDate(d)}*\nCustomer: *${c.name}*\n\n${lines.join('\n')}\n\nToday Total: *₹${tot.toFixed(2)}*\nPending Balance: *₹${getCustomerLedger(cid).netBalance.toFixed(2)}*`;
-            window.open(`https://wa.me/${cleanPhoneForWhatsApp(c.phone)}?text=${encodeURIComponent(msg)}`, '_blank');
-        }
-
+        function printBillFromHistory(cid, m) { if (blockIfDemoBilling('Print A4 Bill')) return; openBillPdfFromHistory(cid, m); setTimeout(() => printA4Invoice(), 300); }
+        function sendBillWhatsAppFromHistory(cid, m) { if (blockIfDemoBilling('WhatsApp Bill')) return; openBillPdfFromHistory(cid, m); sendMonthlyBillWhatsApp(); }
+        function sendBillEmailFromHistory(cid, m) { if (blockIfDemoBilling('Email Bill')) return; openBillPdfFromHistory(cid, m); sendMonthlyBillEmail(); }
         function filterBillCustomerDropdown() {
+            const b = document.getElementById('bill-customer-select');
+            if (!b) return;
             const q = (document.getElementById('bill-quick-search')?.value || '').trim();
-            const b = document.getElementById('bill-customer-select'); if (!b) return;
             const prev = b.value;
             const list = customers.filter(c => customerMatchesQuery(c, q));
-            b.innerHTML = `<option value="">-- ગ્રાહક પસંદ કરો --</option>` + list.map(c => `<option value="${c.id}">[${c.custNo || ''}] ${c.name} (${c.phone})</option>`).join('');
+            b.innerHTML = `<option value="">-- ગ્રાહક પસંદ કરો (${list.length}) --</option>` + list.map(c => `<option value="${c.id}">[${c.custNo || ''}] ${c.name} (${c.phone})</option>`).join('');
             if (list.some(c => c.id === prev)) b.value = prev;
         }
 
@@ -3923,12 +4017,13 @@
 
         window.registerUserPlantInCloud = async function(userObj, profileObj) {
             if (!db || !userObj || !profileObj?.syncCode) return;
-            const lookupId = window.getAccountCloudLookupId(userObj);
-            if (!lookupId) return;
+            const lookupIds = window.getAllAccountLookupIds(userObj, profileObj);
+            if (!lookupIds.length) return;
             try {
                 const sub = profileObj.subscription || {};
                 const record = {
-                    accountLookupId: lookupId,
+                    accountLookupId: lookupIds[0],
+                    linkedLookupIds: lookupIds,
                     syncCode: profileObj.syncCode,
                     plantName: profileObj.name || '',
                     ownerName: profileObj.contact1Name || userObj.name || '',
@@ -3941,21 +4036,25 @@
                     createdAt: sub.startedAt || Date.now(),
                     updatedAt: Date.now()
                 };
-                await setDoc(doc(db, 'saas_account_links', lookupId), record, { merge: true });
+                for (const id of lookupIds) {
+                    await setDoc(doc(db, 'saas_account_links', id), { ...record, accountLookupId: id }, { merge: true });
+                }
                 await setDoc(doc(db, 'saas_registered_users', profileObj.syncCode), record, { merge: true });
             } catch (e) {}
         };
 
         window.lookupCloudAccountPlant = async function(userObj) {
             if (!db || !userObj) return '';
-            const lookupId = window.getAccountCloudLookupId(userObj);
-            if (!lookupId) return '';
-            try {
-                const snap = await getDocFromServer(doc(db, 'saas_account_links', lookupId));
-                if (snap.exists() && snap.data()?.syncCode) {
-                    return snap.data().syncCode;
-                }
-            } catch (e) {}
+            const lookupIds = window.getAllAccountLookupIds(userObj, null);
+            if (!lookupIds.length) return '';
+            for (const id of lookupIds) {
+                try {
+                    const snap = await getDocFromServer(doc(db, 'saas_account_links', id));
+                    if (snap.exists() && snap.data()?.syncCode) {
+                        return snap.data().syncCode;
+                    }
+                } catch (e) {}
+            }
             return '';
         };
 
