@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ro-plant-saas-v1';
+const CACHE_NAME = 'ro-plant-saas-v2';
 
 self.addEventListener('install', (event) => {
   self.skipWaiting();
