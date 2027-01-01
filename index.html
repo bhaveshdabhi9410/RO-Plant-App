@@ -23,11 +23,15 @@
             background-color: #f0f7ff;
             color: #0f172a;
         }
+        @page {
+            size: A4 portrait;
+            margin: 10mm;
+        }
         @media print {
             body * { visibility: hidden; }
             #printable-invoice, #printable-invoice * { visibility: visible; }
             #printable-invoice {
-                position: absolute; left: 0; top: 0; width: 100%; margin: 0; padding: 16px;
+                position: absolute; left: 0; top: 0; width: 210mm; min-height: 277mm; margin: 0; padding: 10mm;
                 box-shadow: none !important; border: none !important; background: #ffffff !important;
             }
             .no-print { display: none !important; }
@@ -50,6 +54,32 @@
         </div>
     </div>
 
+    <!-- Forgot Password Modal -->
+    <div id="forgot-password-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
+            <div class="flex items-center justify-between mb-3">
+                <h3 class="text-lg font-extrabold text-slate-900">🔑 Forgot Password</h3>
+                <button type="button" onclick="closeForgotPasswordModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
+            </div>
+            <p class="text-xs text-slate-600 mb-4">તમારું Gmail ID નાખો — અમે Reset Link મોકલીશું અથવા OTP/Security થી નવો Password સેટ કરી શકશો.</p>
+            <form onsubmit="handleForgotPasswordSubmit(event)" class="space-y-3">
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1">Registered Gmail ID *</label>
+                    <input type="email" id="fp-email" required placeholder="yourname@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:ring-2 focus:ring-sky-600 focus:outline-none">
+                </div>
+                <div id="fp-local-reset-box" class="hidden space-y-2.5 bg-amber-50 p-3 rounded-xl border border-amber-200">
+                    <p class="text-[11px] font-bold text-amber-900">Direct Local Reset (જો Email Link ના મળે તો):</p>
+                    <input type="text" id="fp-otp-input" placeholder="6-Digit Reset Code" class="w-full px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs font-mono font-bold">
+                    <input type="password" id="fp-new-pass" minlength="6" placeholder="New Password (min 6 chars)" class="w-full px-3 py-2 rounded-lg border border-amber-300 bg-white text-xs">
+                </div>
+                <div class="flex justify-end gap-2 pt-1">
+                    <button type="button" onclick="closeForgotPasswordModal()" class="px-4 py-2 rounded-xl bg-slate-100 text-slate-700 text-xs font-bold">Cancel</button>
+                    <button type="submit" id="fp-submit-btn" class="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold">Send Reset Link / Code</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- Admin PIN Modal -->
     <div id="admin-pin-modal" class="fixed inset-0 bg-slate-950/75 backdrop-blur-xs z-50 hidden items-center justify-center p-4">
         <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
@@ -57,7 +87,7 @@
                 <h3 class="text-lg font-extrabold text-slate-900">🔐 Owner Admin Unlock</h3>
                 <button type="button" onclick="closeAdminModal()" class="text-slate-400 hover:text-slate-700 text-lg font-bold">✕</button>
             </div>
-            <p class="text-xs text-slate-600 mb-4">માલિક (Owner) મોડ ખોલવા માટે તમારો 4-અંકનો Admin PIN નાખો (Default PIN: <strong>1234</strong>).</p>
+            <p class="text-xs text-slate-600 mb-4">માલિક (Owner) મોડ ખોલવા માટે તમારો Admin PIN નાખો (Default PIN: <strong>1234</strong>).</p>
             <form onsubmit="submitAdminPin(event)" class="space-y-4">
                 <input type="password" id="admin-pin-input" maxlength="8" inputmode="numeric" required placeholder="••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center text-2xl tracking-widest font-extrabold focus:ring-2 focus:ring-sky-600 focus:outline-none">
                 <div class="flex justify-end gap-2">
@@ -155,7 +185,10 @@
                         <input type="email" id="auth-gmail-email" required placeholder="e.g., yourname@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
                     </div>
                     <div>
-                        <label class="block text-xs font-bold text-slate-700 mb-1">Password (ઓછામાં ઓછા 6 અક્ષર) *</label>
+                        <div class="flex items-center justify-between mb-1">
+                            <label class="block text-xs font-bold text-slate-700">Password (ઓછામાં ઓછા 6 અક્ષર) *</label>
+                            <button type="button" onclick="openForgotPasswordModal()" class="text-[11px] font-extrabold text-sky-700 hover:underline">Forgot Password?</button>
+                        </div>
                         <input type="password" id="auth-gmail-pass" minlength="6" required placeholder="••••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
                     </div>
                     <button type="submit" id="gmail-submit-btn" class="w-full py-2.5 px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-sm shadow transition">
@@ -401,7 +434,7 @@
     <div id="demo-mode-banner" class="hidden bg-amber-400 text-slate-950 px-4 py-2 text-xs font-bold shadow-xs no-print">
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
             <div class="flex items-center gap-2 text-center sm:text-left">
-                <span>🎭 <strong>DEMO CUSTOMER MODE ACTIVE:</strong> તમે Demo Customers ઉમેરીને એપ ચેક કરી શકો છો. (Main Billing, PDF અને Owner Hisab લોક રાખવામાં આવ્યા છે)</span>
+                <span>🎭 <strong>DEMO CUSTOMER MODE ACTIVE:</strong> તમે Demo Customers ઉમેરીને એપ ચેક કરી શકો છો.</span>
             </div>
             <button type="button" onclick="exitDemoMode()" class="shrink-0 px-3.5 py-1 rounded-lg bg-slate-950 text-white hover:bg-slate-800 text-xs font-extrabold transition">
                 Exit Demo & Create Real Account →
@@ -487,14 +520,14 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 pb-4">
                     <div>
                         <h2 class="text-lg font-bold text-slate-800">Daily Water Supply Entry (રોજની પાણી સપ્લાય એન્ટ્રી)</h2>
-                        <p class="text-xs text-slate-500">દરેક ગ્રાહક સામે 20L જાર અથવા છૂટક લિટર નાખીને Save કરો અને સીધો WhatsApp SMS મોકલો.</p>
+                        <p class="text-xs text-slate-500">Customer No, Name, Company અથવા Mobile થી શોધીને 20L જાર કે લિટરની એન્ટ્રી કરો.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-3">
                         <div class="flex items-center gap-2 bg-sky-50 px-3 py-2 rounded-xl border border-sky-200">
                             <label for="entry-date" class="text-xs font-semibold text-sky-900">📅 Date:</label>
                             <input type="date" id="entry-date" onchange="renderDailyEntryBoard(); renderTodayEntriesTable();" class="bg-transparent text-sm font-bold text-sky-950 focus:outline-none">
                         </div>
-                        <input type="text" id="daily-search-input" onkeyup="renderDailyEntryBoard()" placeholder="🔍 ગ્રાહક શોધો..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
+                        <input type="text" id="daily-search-input" onkeyup="renderDailyEntryBoard()" placeholder="🔍 Cust No, Name, Mobile..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm focus:ring-2 focus:ring-sky-500 focus:outline-none">
                     </div>
                 </div>
 
@@ -517,7 +550,7 @@
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase bg-slate-50">
-                                <th class="py-3 px-4 rounded-tl-xl">Customer</th>
+                                <th class="py-3 px-4 rounded-tl-xl">Cust No & Name</th>
                                 <th class="py-3 px-4">Type</th>
                                 <th class="py-3 px-4">Qty / Litre</th>
                                 <th class="py-3 px-4">Rate (₹)</th>
@@ -537,7 +570,7 @@
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
                     <div>
                         <h2 class="text-lg font-extrabold text-slate-900">📜 All Supply History & Report Download (બધી એન્ટ્રી)</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">ગમે તે તારીખની જૂની એન્ટ્રી જુઓ, Edit કરો અથવા 7 દિવસ / 15 દિવસ / કસ્ટમ તારીખનો Excel રિપોર્ટ ડાઉનલોડ કરો.</p>
+                        <p class="text-xs text-slate-500 mt-0.5">ગમે તે તારીખની જૂની એન્ટ્રી જુઓ, Edit કરો અથવા 7/15 દિવસ/કસ્ટમ રિપોર્ટ ડાઉનલોડ કરો.</p>
                     </div>
                     <button type="button" onclick="downloadHistoryReportCSV()" class="self-start lg:self-auto px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-extrabold shadow transition">
                         📥 Download Filtered Report (.CSV)
@@ -547,26 +580,26 @@
                 <div class="bg-sky-50/70 border border-sky-200/80 rounded-2xl p-4 mb-5 space-y-4">
                     <div class="flex flex-wrap items-center gap-2">
                         <span class="text-xs font-bold text-slate-700 mr-1">Quick Filter:</span>
-                        <button type="button" id="hist-preset-ALL" onclick="setHistoryPreset('ALL')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-sky-700 text-white shadow-sm transition">All Entries (બધી)</button>
-                        <button type="button" id="hist-preset-7D" onclick="setHistoryPreset('7D')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-100 transition">Last 7 Days (૭ દિવસ)</button>
-                        <button type="button" id="hist-preset-15D" onclick="setHistoryPreset('15D')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-100 transition">Last 15 Days (૧૫ દિવસ)</button>
-                        <button type="button" id="hist-preset-MONTH" onclick="setHistoryPreset('MONTH')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-100 transition">This Month (આ મહિનો)</button>
+                        <button type="button" id="hist-preset-ALL" onclick="setHistoryPreset('ALL')" class="px-3.5 py-2 rounded-xl text-xs font-extrabold bg-sky-700 text-white shadow-sm transition">All Entries</button>
+                        <button type="button" id="hist-preset-7D" onclick="setHistoryPreset('7D')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-100 transition">Last 7 Days</button>
+                        <button type="button" id="hist-preset-15D" onclick="setHistoryPreset('15D')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-100 transition">Last 15 Days</button>
+                        <button type="button" id="hist-preset-MONTH" onclick="setHistoryPreset('MONTH')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-100 transition">This Month</button>
                         <button type="button" id="hist-preset-CUSTOM" onclick="setHistoryPreset('CUSTOM')" class="px-3.5 py-2 rounded-xl text-xs font-bold bg-white text-slate-700 border border-slate-200 hover:bg-sky-100 transition">Custom Dates</button>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-700 mb-1">From Date (કઈ તારીખથી)</label>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">From Date</label>
                             <input type="date" id="hist-from-date" onchange="onCustomHistoryDateChange()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-800">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-700 mb-1">To Date (કઈ તારીખ સુધી)</label>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">To Date</label>
                             <input type="date" id="hist-to-date" onchange="onCustomHistoryDateChange()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-800">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-slate-700 mb-1">Filter by Customer</label>
                             <select id="hist-customer-filter" onchange="renderAllHistoryTable()" class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-800">
-                                <option value="">All Customers (બધા ગ્રાહકો)</option>
+                                <option value="">All Customers</option>
                             </select>
                         </div>
                     </div>
@@ -596,7 +629,7 @@
                         <thead>
                             <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase bg-slate-50">
                                 <th class="py-3 px-4 rounded-tl-xl">Date</th>
-                                <th class="py-3 px-4">Customer</th>
+                                <th class="py-3 px-4">Cust No & Name</th>
                                 <th class="py-3 px-4">Type</th>
                                 <th class="py-3 px-4">Qty / Litre</th>
                                 <th class="py-3 px-4">Rate (₹)</th>
@@ -615,30 +648,38 @@
             <div class="bg-white rounded-2xl p-6 shadow-xs border border-slate-200/80">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
                     <div>
-                        <h2 class="text-lg font-extrabold text-slate-900">🗂️ All Monthly Bills History & PDF (બધા મહિનાના બિલ)</h2>
-                        <p class="text-xs text-slate-500 mt-0.5">દરેક મહિનાના બધા ગ્રાહકોના બનેલા માસિક બિલની યાદી જુઓ અને ગમે ત્યારે બિલની PDF ડાઉનલોડ કરો.</p>
+                        <h2 class="text-lg font-extrabold text-slate-900">🗂️ All Monthly Bills History & PDF (GST & Non-GST)</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">મહિનો, GST/Non-GST, અને Search Box માં Customer No, Name, Company અથવા Mobile થી બિલ શોધો.</p>
                     </div>
                     <button type="button" onclick="switchTab('billing')" class="self-start lg:self-auto px-4 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold shadow transition">
                         + Create / Custom Bill
                     </button>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-indigo-50/60 border border-indigo-200/80 rounded-2xl p-4 mb-5">
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-indigo-50/60 border border-indigo-200/80 rounded-2xl p-4 mb-5">
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Filter by Month (મહિનો પસંદ કરો)</label>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Select Month (મહિનો)</label>
                         <select id="bh-month-filter" onchange="renderAllMonthlyBillsHistory()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-800">
-                            <option value="ALL">All Months (બધા મહિના)</option>
+                            <option value="ALL">All Months</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Filter by Customer (ગ્રાહક)</label>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Bill Type (GST / Non-GST)</label>
+                        <select id="bh-type-filter" onchange="renderAllMonthlyBillsHistory()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-800">
+                            <option value="ALL">All Bills (GST & Non-GST)</option>
+                            <option value="GST">GST Bills Only (18%)</option>
+                            <option value="NON_GST">Non-GST Bills Only</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Filter by Customer</label>
                         <select id="bh-customer-filter" onchange="renderAllMonthlyBillsHistory()" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-bold text-slate-800">
-                            <option value="">All Customers (બધા ગ્રાહકો)</option>
+                            <option value="">All Customers</option>
                         </select>
                     </div>
                     <div>
-                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Search Bill / Customer</label>
-                        <input type="text" id="bh-search-input" onkeyup="renderAllMonthlyBillsHistory()" placeholder="🔍 નામ કે મહિનો લખો..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold">
+                        <label class="block text-[11px] font-bold text-slate-700 mb-1">Search (Cust No, Name, Company, Mobile)</label>
+                        <input type="text" id="bh-search-input" onkeyup="renderAllMonthlyBillsHistory()" placeholder="🔍 e.g. C-001, Patel, 98250..." class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs font-semibold">
                     </div>
                 </div>
 
@@ -665,10 +706,10 @@
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase bg-slate-50">
-                                <th class="py-3 px-4 rounded-tl-xl">Billing Month</th>
-                                <th class="py-3 px-4">Invoice No</th>
+                                <th class="py-3 px-4 rounded-tl-xl">Cust No</th>
+                                <th class="py-3 px-4">Month</th>
                                 <th class="py-3 px-4">Customer / Company</th>
-                                <th class="py-3 px-4">Supply Summary</th>
+                                <th class="py-3 px-4">Type</th>
                                 <th class="py-3 px-4 text-right">Month Bill (₹)</th>
                                 <th class="py-3 px-4 text-right">Net Payable (₹)</th>
                                 <th class="py-3 px-4 text-right rounded-tr-xl">PDF / Bill</th>
@@ -686,7 +727,6 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
                     <div>
                         <h2 class="text-lg font-bold text-slate-800">💵 Plant Direct Cash Sale Register (રોકડ વેચાણ રજિસ્ટર)</h2>
-                        <p class="text-xs text-slate-500">પ્લાન્ટ પર રોકડા પૈસા લઈને વેચેલા 20L જાર અને છૂટક પાણીનો સંપૂર્ણ હિસાબ.</p>
                     </div>
                     <div class="flex items-center gap-3">
                         <div class="bg-emerald-50 border border-emerald-200 px-4 py-2 rounded-xl text-right">
@@ -701,50 +741,20 @@
                 </div>
 
                 <form onsubmit="saveFullCashSale(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-6 gap-4 items-end bg-slate-50 p-4 rounded-2xl border border-slate-200/80 mb-6">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Date *</label>
-                        <input type="date" id="full-cash-date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Water Type *</label>
-                        <select id="full-cash-type" onchange="calcFullCashAmount()" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold">
-                            <option value="JAR">🚰 20L Jar</option>
-                            <option value="LITRE">💧 Chhutak Litre</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Quantity / Litre *</label>
-                        <input type="number" step="0.5" min="0.5" id="full-cash-qty" oninput="calcFullCashAmount()" required placeholder="e.g., 10" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-bold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Rate (₹) *</label>
-                        <input type="number" step="0.5" min="0" id="full-cash-rate" oninput="calcFullCashAmount()" value="20" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-bold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Cash Received (₹) *</label>
-                        <input type="number" step="1" min="1" id="full-cash-amount" required placeholder="₹0" class="w-full px-3 py-2.5 rounded-xl border border-emerald-400 bg-white text-sm font-extrabold text-emerald-700">
-                    </div>
-                    <div>
-                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow transition">
-                            + Save Cash Sale
-                        </button>
-                    </div>
-                    <div class="sm:col-span-2 lg:col-span-6">
-                        <input type="text" id="full-cash-note" placeholder="Optional Note (e.g., Walk-in customer / Function order)" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-xs">
-                    </div>
+                    <div><label class="block text-xs font-semibold mb-1">Date *</label><input type="date" id="full-cash-date" required class="w-full px-3 py-2.5 rounded-xl border bg-white text-sm font-semibold"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Type *</label><select id="full-cash-type" onchange="calcFullCashAmount()" class="w-full px-3 py-2.5 rounded-xl border bg-white text-sm font-semibold"><option value="JAR">🚰 20L Jar</option><option value="LITRE">💧 Litre</option></select></div>
+                    <div><label class="block text-xs font-semibold mb-1">Qty *</label><input type="number" step="0.5" min="0.5" id="full-cash-qty" oninput="calcFullCashAmount()" required class="w-full px-3 py-2.5 rounded-xl border bg-white text-sm font-bold"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Rate (₹) *</label><input type="number" step="0.5" min="0" id="full-cash-rate" oninput="calcFullCashAmount()" value="20" required class="w-full px-3 py-2.5 rounded-xl border bg-white text-sm font-bold"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Cash (₹) *</label><input type="number" step="1" min="1" id="full-cash-amount" required class="w-full px-3 py-2.5 rounded-xl border border-emerald-400 bg-white text-sm font-extrabold text-emerald-700"></div>
+                    <div><button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow">+ Save Cash</button></div>
+                    <div class="sm:col-span-2 lg:col-span-6"><input type="text" id="full-cash-note" placeholder="Optional Note" class="w-full px-3.5 py-2 rounded-xl border bg-white text-xs"></div>
                 </form>
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase bg-slate-50">
-                                <th class="py-3 px-4 rounded-tl-xl">Date</th>
-                                <th class="py-3 px-4">Type</th>
-                                <th class="py-3 px-4">Qty / Litre</th>
-                                <th class="py-3 px-4">Rate (₹)</th>
-                                <th class="py-3 px-4">Note</th>
-                                <th class="py-3 px-4">Cash Amount (₹)</th>
-                                <th class="py-3 px-4 text-right rounded-tr-xl">Action</th>
+                                <th class="py-3 px-4">Date</th><th class="py-3 px-4">Type</th><th class="py-3 px-4">Qty</th><th class="py-3 px-4">Rate</th><th class="py-3 px-4">Note</th><th class="py-3 px-4">Amount</th><th class="py-3 px-4 text-right">Action</th>
                             </tr>
                         </thead>
                         <tbody id="cash-sales-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -759,10 +769,10 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
                     <div>
                         <h2 class="text-lg font-bold text-slate-800">All Customers List (બધા ગ્રાહકોની યાદી)</h2>
-                        <p class="text-xs text-slate-500">દરેક ગ્રાહકનો ભાવ, GST વિગત અને બાકી હિસાબ.</p>
+                        <p class="text-xs text-slate-500">દરેક ગ્રાહકનો Customer No, ભાવ, GST વિગત અને બાકી હિસાબ.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
-                        <input type="text" id="customer-search" onkeyup="renderCustomersTable()" placeholder="🔍 નામ, મોબાઈલ કે GST શોધો..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm w-full sm:w-56">
+                        <input type="text" id="customer-search" onkeyup="renderCustomersTable()" placeholder="🔍 Cust No, Name, Mobile..." class="px-3.5 py-2 rounded-xl border border-slate-200 text-sm w-full sm:w-60">
                         <button onclick="switchTab('customers')" class="px-4 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold shadow transition">
                             + Add New Customer
                         </button>
@@ -772,11 +782,12 @@
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase bg-slate-50">
-                                <th class="py-3 px-4 rounded-tl-xl">Company / Customer</th>
+                                <th class="py-3 px-4 rounded-tl-xl">Cust No</th>
+                                <th class="py-3 px-4">Company / Customer</th>
                                 <th class="py-3 px-4">Mobile & Email</th>
-                                <th class="py-3 px-4">Billing Type & GSTIN</th>
+                                <th class="py-3 px-4">Billing Type</th>
                                 <th class="py-3 px-4">Rates (₹)</th>
-                                <th class="py-3 px-4">Pending Balance</th>
+                                <th class="py-3 px-4">Pending</th>
                                 <th class="py-3 px-4 text-right rounded-tr-xl">Actions</th>
                             </tr>
                         </thead>
@@ -792,7 +803,7 @@
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
                     <div>
                         <h2 id="customer-form-title" class="text-lg font-bold text-slate-800">Add New Customer / Company (નવો ગ્રાહક ઉમેરો)</h2>
-                        <p class="text-xs text-slate-500">દરેક ગ્રાહકનો અલગ ભાવ (Rate), GST નંબર, Email અને WhatsApp નંબર સેટ કરો.</p>
+                        <p class="text-xs text-slate-500">Customer No ઓટોમેટિક બનશે. Excel Form ડાઉનલોડ કરશો તો બધા હાલના ગ્રાહકો પણ તેમાં આવશે, અને Upload કરશો તો નવા ઉમેરાશે (Duplicate નહીં થાય).</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" onclick="downloadCustomerExcelForm()" class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 text-xs font-bold transition">
@@ -808,9 +819,13 @@
                     </div>
                 </div>
 
-                <form id="customer-form" onsubmit="saveCustomer(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <form id="customer-form" onsubmit="saveCustomer(event)" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
                     <input type="hidden" id="cust-id">
                     <div>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Customer No (ગ્રાહક નંબર)</label>
+                        <input type="text" id="cust-number" placeholder="Auto (e.g. C-001)" class="w-full px-3.5 py-2.5 rounded-xl border border-sky-200 bg-sky-50/50 text-sm font-mono font-bold text-sky-900">
+                    </div>
+                    <div class="lg:col-span-2">
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Customer / Company Name (નામ) *</label>
                         <input type="text" id="cust-name" required placeholder="e.g., Shree Krishna Industries" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
                     </div>
@@ -840,28 +855,28 @@
                     <div>
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Supply Type *</label>
                         <select id="cust-supply-type" onchange="updateRateVisibility()" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
-                            <option value="JAR">20L Water Jar (20 લિટર જાર)</option>
-                            <option value="LITRE">Chhutak Litre (છૂટક લિટર)</option>
-                            <option value="BOTH">Both (જાર અને લિટર બંને)</option>
+                            <option value="JAR">20L Water Jar</option>
+                            <option value="LITRE">Chhutak Litre</option>
+                            <option value="BOTH">Both (Jar & Litre)</option>
                         </select>
                     </div>
                     <div id="rate-jar-wrapper">
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Rate per 20L Jar (₹ ભાવ / જાર)</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Rate per 20L Jar (₹)</label>
                         <input type="number" step="0.01" id="cust-rate-jar" value="25" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
                     </div>
                     <div id="rate-litre-wrapper" class="hidden">
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Rate per Litre (₹ ભાવ / લિટર)</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Rate per Litre (₹)</label>
                         <input type="number" step="0.01" id="cust-rate-litre" value="2" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
                     </div>
                     <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Opening Pending Balance (₹ જૂની બાકી)</label>
+                        <label class="block text-xs font-semibold text-slate-700 mb-1">Opening Pending Balance (₹)</label>
                         <input type="number" step="0.01" id="cust-opening-bal" value="0" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
                     </div>
-                    <div class="md:col-span-2 lg:col-span-3">
+                    <div class="md:col-span-2 lg:col-span-4">
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Delivery Address (સરનામું)</label>
                         <input type="text" id="cust-address" placeholder="Shop/Office No, Area, City..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
                     </div>
-                    <div class="md:col-span-2 lg:col-span-3 flex items-center justify-end gap-3 pt-2">
+                    <div class="md:col-span-2 lg:col-span-4 flex items-center justify-end gap-3 pt-2">
                         <button type="button" onclick="resetCustomerForm()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium text-sm">Clear Form</button>
                         <button type="submit" id="save-customer-btn" class="px-6 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-semibold text-sm shadow-md">💾 Save Customer (સેવ કરો)</button>
                     </div>
@@ -869,17 +884,21 @@
             </div>
         </section>
 
-        <!-- TAB 7: MONTHLY BILL -->
+        <!-- TAB 7: MONTHLY BILL (A4 + DIRECT BLUETOOTH/WIFI PRINT) -->
         <section id="view-billing" class="hidden space-y-6">
             <div class="bg-white rounded-2xl p-6 shadow-xs border border-slate-200/80 no-print">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
                     <div>
-                        <h2 class="text-lg font-bold text-slate-800">Generate Monthly Bill (માસિક બિલ બનાવો અને PDF ડાઉનલોડ કરો)</h2>
-                        <p class="text-xs text-slate-500">ગ્રાહક અને મહિનો પસંદ કરો અથવા બધા મહિનાના બિલની યાદી જુઓ.</p>
+                        <h2 class="text-lg font-bold text-slate-800">Generate Monthly Bill (A4 Size • GST & Non-GST)</h2>
+                        <p class="text-xs text-slate-500">Customer No, Name, Company કે Mobile થી શોધીને A4 બિલ, PDF અથવા Direct Print કરો.</p>
                     </div>
                     <button onclick="switchTab('billhistory')" class="px-3.5 py-2 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-bold shadow transition">
                         🗂️ View All Monthly Bills History
                     </button>
+                </div>
+
+                <div class="mb-3">
+                    <input type="text" id="bill-quick-search" onkeyup="filterBillCustomerDropdown()" placeholder="🔍 Quick Search Customer by Cust No, Name, Company, Mobile..." class="w-full px-3.5 py-2 rounded-xl border border-sky-200 bg-sky-50/40 text-xs font-bold focus:outline-none">
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end">
@@ -906,15 +925,17 @@
                 </div>
 
                 <div id="bill-actions-bar" class="hidden flex-wrap items-center gap-3 mt-5 pt-4 border-t border-slate-100">
-                    <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow">📄 Download PDF / Print Bill</button>
+                    <button onclick="printA4Invoice()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm shadow">🖨️ Print / Save A4 PDF</button>
+                    <button onclick="directPrinterPrint()" class="px-5 py-2.5 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white font-bold text-sm shadow">📡 Direct Print (Wi-Fi / Bluetooth)</button>
                     <button onclick="sendMonthlyBillWhatsApp()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow">📲 Send on WhatsApp</button>
                     <button onclick="sendMonthlyBillEmail()" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-semibold text-sm shadow">✉️ Send via Email</button>
-                    <button onclick="downloadBillAsImage()" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm shadow">🖼️ Download Image (PNG)</button>
+                    <button onclick="downloadBillAsImage()" class="px-5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-sm shadow">🖼️ Download A4 PNG</button>
                 </div>
             </div>
 
-            <div id="bill-preview-wrapper" class="hidden">
-                <div id="printable-invoice" class="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200 max-w-4xl mx-auto">
+            <!-- A4 Printable Invoice -->
+            <div id="bill-preview-wrapper" class="hidden overflow-x-auto">
+                <div id="printable-invoice" class="bg-white rounded-2xl p-6 sm:p-8 shadow-md border border-slate-200 mx-auto" style="width: 210mm; min-height: 277mm; max-width: 100%;">
                     <div class="flex flex-col sm:flex-row justify-between items-start gap-4 border-b-2 border-sky-700 pb-5">
                         <div class="flex items-start gap-4">
                             <img id="inv-plant-logo" src="" alt="Plant Logo" class="hidden w-16 h-16 object-contain rounded-xl border border-slate-200 p-1 bg-white">
@@ -927,13 +948,15 @@
                                 <p id="inv-plant-gst" class="text-xs font-bold text-slate-800 mt-1"></p>
                             </div>
                         </div>
-                        <div class="sm:text-right bg-slate-50 p-3.5 rounded-xl border border-slate-200 w-full sm:w-auto">
-                            <p class="text-xs text-slate-500 uppercase font-semibold">Invoice No.</p>
-                            <p id="inv-number" class="text-base font-bold text-slate-900">INV-001</p>
+                        <div class="sm:text-right bg-slate-50 p-3.5 rounded-xl border border-slate-200 w-full sm:w-auto shrink-0">
+                            <p class="text-xs text-slate-500 uppercase font-semibold">Customer No.</p>
+                            <p id="inv-cust-no-badge" class="text-base font-extrabold text-indigo-800 font-mono">C-001</p>
+                            <p class="text-xs text-slate-500 uppercase font-semibold mt-2">Invoice No.</p>
+                            <p id="inv-number" class="text-sm font-bold text-slate-900">INV-001</p>
                             <p class="text-xs text-slate-500 uppercase font-semibold mt-2">Bill Date</p>
-                            <p id="inv-date" class="text-sm font-semibold text-slate-800"></p>
+                            <p id="inv-date" class="text-xs font-semibold text-slate-800"></p>
                             <p class="text-xs text-slate-500 uppercase font-semibold mt-2">Billing Month</p>
-                            <p id="inv-month" class="text-sm font-bold text-sky-700"></p>
+                            <p id="inv-month" class="text-xs font-bold text-sky-700"></p>
                         </div>
                     </div>
 
@@ -947,6 +970,8 @@
                             <p id="inv-cust-email" class="text-xs text-slate-600"></p>
                         </div>
                         <div class="sm:text-right flex flex-col justify-center">
+                            <p class="text-xs font-bold text-slate-500 uppercase">Customer Code</p>
+                            <p id="inv-cust-no-right" class="text-sm font-mono font-extrabold text-sky-900 mb-2"></p>
                             <div id="inv-cust-gst-box">
                                 <p class="text-xs font-bold text-slate-500 uppercase">Customer GSTIN</p>
                                 <p id="inv-cust-gst" class="text-sm font-extrabold text-slate-800"></p>
@@ -998,7 +1023,7 @@
                     </div>
 
                     <div class="mt-6 pt-3 border-t border-slate-100 flex items-center justify-between text-[10px] text-slate-400">
-                        <span>Computer Generated Invoice</span>
+                        <span>Computer Generated A4 Invoice</span>
                         <span>Software Developed by Bhavesh Dabhi</span>
                     </div>
                 </div>
@@ -1014,28 +1039,11 @@
                         <label class="block text-xs font-semibold text-slate-700 mb-1">Select Customer *</label>
                         <select id="pay-customer-select" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"></select>
                     </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Payment Date *</label>
-                        <input type="date" id="pay-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Amount Received (₹) *</label>
-                        <input type="number" step="0.01" min="1" id="pay-amount" required placeholder="1500" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-emerald-700">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Payment Mode</label>
-                        <select id="pay-mode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white">
-                            <option value="UPI / GPay / PhonePe">UPI / GPay / PhonePe</option>
-                            <option value="Cash">Cash (રોકડ)</option>
-                            <option value="Bank Transfer">Bank Transfer</option>
-                        </select>
-                    </div>
-                    <div class="md:col-span-4">
-                        <input type="text" id="pay-note" placeholder="Note / Reference No" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm">
-                    </div>
-                    <div>
-                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm">✅ Jama Payment</button>
-                    </div>
+                    <div><label class="block text-xs font-semibold text-slate-700 mb-1">Date *</label><input type="date" id="pay-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></div>
+                    <div><label class="block text-xs font-semibold text-slate-700 mb-1">Amount (₹) *</label><input type="number" step="0.01" min="1" id="pay-amount" required placeholder="1500" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm font-bold text-emerald-700"></div>
+                    <div><label class="block text-xs font-semibold text-slate-700 mb-1">Mode</label><select id="pay-mode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm bg-white"><option value="UPI / GPay / PhonePe">UPI / GPay / PhonePe</option><option value="Cash">Cash (રોકડ)</option><option value="Bank Transfer">Bank Transfer</option></select></div>
+                    <div class="md:col-span-4"><input type="text" id="pay-note" placeholder="Note / Reference No" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 text-sm"></div>
+                    <div><button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm shadow-sm">✅ Jama Payment</button></div>
                 </form>
             </div>
 
@@ -1045,12 +1053,7 @@
                     <table class="w-full text-left border-collapse">
                         <thead>
                             <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase bg-slate-50">
-                                <th class="py-3 px-4">Date</th>
-                                <th class="py-3 px-4">Customer</th>
-                                <th class="py-3 px-4">Mode</th>
-                                <th class="py-3 px-4">Note</th>
-                                <th class="py-3 px-4">Amount (₹)</th>
-                                <th class="py-3 px-4 text-right">Action</th>
+                                <th class="py-3 px-4">Date</th><th class="py-3 px-4">Cust No & Name</th><th class="py-3 px-4">Mode</th><th class="py-3 px-4">Note</th><th class="py-3 px-4">Amount (₹)</th><th class="py-3 px-4 text-right">Action</th>
                             </tr>
                         </thead>
                         <tbody id="payments-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
@@ -1063,9 +1066,7 @@
         <section id="view-expenses" class="hidden space-y-6">
             <div class="bg-white rounded-2xl p-6 shadow-xs border border-slate-200/80">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 border-b border-slate-100 pb-4">
-                    <div>
-                        <h2 class="text-lg font-bold text-slate-800">🛠️ Plant Maintenance & Expenses (પ્લાન્ટ ખર્ચ)</h2>
-                    </div>
+                    <h2 class="text-lg font-bold text-slate-800">🛠️ Plant Maintenance & Expenses (પ્લાન્ટ ખર્ચ)</h2>
                     <div class="flex items-center gap-3">
                         <div class="bg-rose-50 border border-rose-200 px-4 py-2 rounded-xl text-right">
                             <p class="text-[10px] font-bold uppercase text-rose-700">This Month Kharcho</p>
@@ -1079,37 +1080,12 @@
                 </div>
 
                 <form onsubmit="saveExpense(event)" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 items-end bg-amber-50/50 p-4 rounded-2xl border border-amber-200/80 mb-6">
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Date *</label>
-                        <input type="date" id="exp-date" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Category *</label>
-                        <select id="exp-category" required class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm font-semibold">
-                            <option value="Delivery Partner Salary (પગાર)">👷 Delivery Partner Salary</option>
-                            <option value="Vehicle Diesel / Petrol">⛽ Vehicle Diesel / Petrol</option>
-                            <option value="RO Filter / Membrane">🧪 RO Filter / Membrane</option>
-                            <option value="Electricity Bill">⚡ Electricity Bill</option>
-                            <option value="Other Plant Expense">🧾 Other Plant Expense</option>
-                        </select>
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Amount (₹) *</label>
-                        <input type="number" step="0.5" min="1" id="exp-amount" required placeholder="500" class="w-full px-3.5 py-2.5 rounded-xl border border-rose-300 bg-white text-sm font-extrabold text-rose-700">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-semibold text-slate-700 mb-1">Mode</label>
-                        <select id="exp-mode" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm">
-                            <option value="Cash (રોકડ)">Cash (રોકડ)</option>
-                            <option value="UPI / Online">UPI / Online</option>
-                        </select>
-                    </div>
-                    <div>
-                        <button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-bold text-sm shadow-sm">+ Add Kharcho</button>
-                    </div>
-                    <div class="sm:col-span-2 lg:col-span-5">
-                        <input type="text" id="exp-note" placeholder="Details / Note" class="w-full px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm">
-                    </div>
+                    <div><label class="block text-xs font-semibold mb-1">Date *</label><input type="date" id="exp-date" required class="w-full px-3.5 py-2.5 rounded-xl border bg-white text-sm font-semibold"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Category *</label><select id="exp-category" required class="w-full px-3.5 py-2.5 rounded-xl border bg-white text-sm font-semibold"><option value="Delivery Partner Salary (પગાર)">👷 Delivery Partner Salary</option><option value="Vehicle Diesel / Petrol">⛽ Vehicle Diesel / Petrol</option><option value="RO Filter / Membrane">🧪 RO Filter / Membrane</option><option value="Electricity Bill">⚡ Electricity Bill</option><option value="Other Plant Expense">🧾 Other Plant Expense</option></select></div>
+                    <div><label class="block text-xs font-semibold mb-1">Amount (₹) *</label><input type="number" step="0.5" min="1" id="exp-amount" required class="w-full px-3.5 py-2.5 rounded-xl border border-rose-300 bg-white text-sm font-extrabold text-rose-700"></div>
+                    <div><label class="block text-xs font-semibold mb-1">Mode</label><select id="exp-mode" class="w-full px-3.5 py-2.5 rounded-xl border bg-white text-sm"><option value="Cash (રોકડ)">Cash (રોકડ)</option><option value="UPI / Online">UPI / Online</option></select></div>
+                    <div><button type="submit" class="w-full py-2.5 px-4 rounded-xl bg-rose-600 text-white font-bold text-sm shadow-sm">+ Add Kharcho</button></div>
+                    <div class="sm:col-span-2 lg:col-span-5"><input type="text" id="exp-note" placeholder="Details / Note" class="w-full px-3.5 py-2 rounded-xl border bg-white text-sm"></div>
                 </form>
 
                 <div class="flex items-center justify-between mb-3">
@@ -1118,16 +1094,7 @@
                 </div>
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase bg-slate-50">
-                                <th class="py-3 px-4">Date</th>
-                                <th class="py-3 px-4">Category</th>
-                                <th class="py-3 px-4">Note</th>
-                                <th class="py-3 px-4">Mode</th>
-                                <th class="py-3 px-4">Amount (₹)</th>
-                                <th class="py-3 px-4 text-right">Action</th>
-                            </tr>
-                        </thead>
+                        <thead><tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase bg-slate-50"><th class="py-3 px-4">Date</th><th class="py-3 px-4">Category</th><th class="py-3 px-4">Note</th><th class="py-3 px-4">Mode</th><th class="py-3 px-4">Amount (₹)</th><th class="py-3 px-4 text-right">Action</th></tr></thead>
                         <tbody id="expenses-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
                     </table>
                 </div>
@@ -1138,9 +1105,7 @@
         <section id="view-hisab" class="hidden space-y-6">
             <div class="bg-white rounded-2xl p-6 shadow-xs border border-slate-200/80">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-5">
-                    <div>
-                        <h2 class="text-lg font-extrabold text-slate-900">👑 Owner Hisab & Net Profit Report</h2>
-                    </div>
+                    <h2 class="text-lg font-extrabold text-slate-900">👑 Owner Hisab & Net Profit Report</h2>
                     <div class="flex flex-wrap items-center gap-2">
                         <button type="button" id="hisab-mode-month" onclick="setHisabMode('MONTH')" class="px-3.5 py-1.5 rounded-lg text-xs font-extrabold bg-sky-700 text-white">📅 Month-Wise</button>
                         <button type="button" id="hisab-mode-day" onclick="setHisabMode('DAY')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-700">📆 Day-Wise</button>
@@ -1150,49 +1115,19 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
-                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
-                        <p class="text-[11px] font-bold uppercase text-emerald-800">1. Total Aavak (Cash + Jama)</p>
-                        <p id="hisab-period-income" class="text-2xl font-extrabold text-emerald-700 mt-1">₹0.00</p>
-                        <p id="hisab-income-breakdown" class="text-[11px] text-emerald-800/80 mt-1"></p>
-                    </div>
-                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4">
-                        <p class="text-[11px] font-bold uppercase text-amber-900">2. Total Market Pending</p>
-                        <p id="hisab-period-pending" class="text-2xl font-extrabold text-amber-700 mt-1">₹0.00</p>
-                    </div>
-                    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4">
-                        <p class="text-[11px] font-bold uppercase text-rose-800">3. Maintenance & Kharcho</p>
-                        <p id="hisab-period-expense" class="text-2xl font-extrabold text-rose-700 mt-1">₹0.00</p>
-                    </div>
-                    <div class="bg-sky-900 text-white rounded-2xl p-4">
-                        <p class="text-[11px] font-bold uppercase text-sky-200">4. Period Net Profit</p>
-                        <p id="hisab-period-net-profit" class="text-2xl font-extrabold mt-1">₹0.00</p>
-                    </div>
+                    <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4"><p class="text-[11px] font-bold uppercase text-emerald-800">1. Total Aavak</p><p id="hisab-period-income" class="text-2xl font-extrabold text-emerald-700 mt-1">₹0.00</p><p id="hisab-income-breakdown" class="text-[11px] text-emerald-800/80 mt-1"></p></div>
+                    <div class="bg-amber-50 border border-amber-200 rounded-2xl p-4"><p class="text-[11px] font-bold uppercase text-amber-900">2. Total Market Pending</p><p id="hisab-period-pending" class="text-2xl font-extrabold text-amber-700 mt-1">₹0.00</p></div>
+                    <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4"><p class="text-[11px] font-bold uppercase text-rose-800">3. Maintenance & Kharcho</p><p id="hisab-period-expense" class="text-2xl font-extrabold text-rose-700 mt-1">₹0.00</p></div>
+                    <div class="bg-sky-900 text-white rounded-2xl p-4"><p class="text-[11px] font-bold uppercase text-sky-200">4. Period Net Profit</p><p id="hisab-period-net-profit" class="text-2xl font-extrabold mt-1">₹0.00</p></div>
                     <div class="sm:col-span-2 bg-emerald-900 text-white rounded-2xl p-4 flex items-center justify-between">
-                        <div>
-                            <p class="text-[11px] font-bold uppercase text-emerald-200">5. All-Time Total Profit</p>
-                            <p id="hisab-alltime-profit" class="text-3xl font-extrabold mt-1">₹0.00</p>
-                        </div>
-                        <div class="text-xs text-emerald-100 space-y-0.5">
-                            <p id="hisab-alltime-in"></p>
-                            <p id="hisab-alltime-exp"></p>
-                            <p id="hisab-alltime-baki" class="text-amber-300 font-bold"></p>
-                        </div>
+                        <div><p class="text-[11px] font-bold uppercase text-emerald-200">5. All-Time Total Profit</p><p id="hisab-alltime-profit" class="text-3xl font-extrabold mt-1">₹0.00</p></div>
+                        <div class="text-xs text-emerald-100 space-y-0.5"><p id="hisab-alltime-in"></p><p id="hisab-alltime-exp"></p><p id="hisab-alltime-baki" class="text-amber-300 font-bold"></p></div>
                     </div>
                 </div>
 
                 <div class="overflow-x-auto">
                     <table class="w-full text-left border-collapse">
-                        <thead>
-                            <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase bg-slate-50">
-                                <th class="py-3 px-3">Date</th>
-                                <th class="py-3 px-3 text-right">Billed</th>
-                                <th class="py-3 px-3 text-right">Cash</th>
-                                <th class="py-3 px-3 text-right">Jama</th>
-                                <th class="py-3 px-3 text-right">Total Aavak</th>
-                                <th class="py-3 px-3 text-right">Kharcho</th>
-                                <th class="py-3 px-3 text-right">Net Profit</th>
-                            </tr>
-                        </thead>
+                        <thead><tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase bg-slate-50"><th class="py-3 px-3">Date</th><th class="py-3 px-3 text-right">Billed</th><th class="py-3 px-3 text-right">Cash</th><th class="py-3 px-3 text-right">Jama</th><th class="py-3 px-3 text-right">Total Aavak</th><th class="py-3 px-3 text-right">Kharcho</th><th class="py-3 px-3 text-right">Net Profit</th></tr></thead>
                         <tbody id="hisab-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
                     </table>
                 </div>
@@ -1203,14 +1138,8 @@
         <section id="view-settings" class="hidden space-y-6">
             <div class="bg-gradient-to-br from-sky-900 via-teal-900 to-emerald-900 text-white rounded-2xl p-6 shadow-md">
                 <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
-                    <div>
-                        <h2 class="text-xl font-bold">Multi-Device Live Sync (PC + Mobile)</h2>
-                        <p id="cloud-sync-diagnostic" class="text-xs font-mono text-amber-200 mt-1">Status: Ready</p>
-                    </div>
-                    <div class="flex gap-2">
-                        <input type="text" id="sync-room-code" placeholder="ganga-ro-01" class="px-3.5 py-2 rounded-xl bg-white text-slate-900 font-mono font-bold text-sm">
-                        <button type="button" onclick="connectLiveSync()" class="px-5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm">Sync Now</button>
-                    </div>
+                    <div><h2 class="text-xl font-bold">Multi-Device Live Sync (PC + Mobile)</h2><p id="cloud-sync-diagnostic" class="text-xs font-mono text-amber-200 mt-1">Status: Ready</p></div>
+                    <div class="flex gap-2"><input type="text" id="sync-room-code" placeholder="ganga-ro-01" class="px-3.5 py-2 rounded-xl bg-white text-slate-900 font-mono font-bold text-sm"><button type="button" onclick="connectLiveSync()" class="px-5 py-2 rounded-xl bg-emerald-500 text-slate-950 font-bold text-sm">Sync Now</button></div>
                 </div>
             </div>
 
@@ -1223,26 +1152,12 @@
                     </div>
                     <div class="md:col-span-2 grid grid-cols-1 sm:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-2xl border">
                         <div class="flex items-center gap-4">
-                            <div class="w-16 h-16 rounded-xl border bg-white flex items-center justify-center overflow-hidden">
-                                <img id="preview-logo" src="" class="hidden w-full h-full object-contain">
-                                <span id="placeholder-logo" class="text-[10px] text-slate-400">No Logo</span>
-                            </div>
-                            <div>
-                                <p class="text-xs font-bold mb-1">1. Plant Logo</p>
-                                <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-sky-700 text-white text-xs font-semibold">Upload Logo<input type="file" accept="image/*" onchange="handleBrandImageUpload(event, 'logo')" class="hidden"></label>
-                                <button type="button" onclick="clearBrandImage('logo')" class="px-2 py-1.5 rounded-lg bg-slate-200 text-xs">Remove</button>
-                            </div>
+                            <div class="w-16 h-16 rounded-xl border bg-white flex items-center justify-center overflow-hidden"><img id="preview-logo" src="" class="hidden w-full h-full object-contain"><span id="placeholder-logo" class="text-[10px] text-slate-400">No Logo</span></div>
+                            <div><p class="text-xs font-bold mb-1">1. Plant Logo</p><label class="cursor-pointer px-3 py-1.5 rounded-lg bg-sky-700 text-white text-xs font-semibold">Upload Logo<input type="file" accept="image/*" onchange="handleBrandImageUpload(event, 'logo')" class="hidden"></label><button type="button" onclick="clearBrandImage('logo')" class="px-2 py-1.5 rounded-lg bg-slate-200 text-xs">Remove</button></div>
                         </div>
                         <div class="flex items-center gap-4">
-                            <div class="w-16 h-16 rounded-xl border bg-white flex items-center justify-center overflow-hidden">
-                                <img id="preview-qr" src="" class="hidden w-full h-full object-contain">
-                                <span id="placeholder-qr" class="text-[10px] text-slate-400">No QR</span>
-                            </div>
-                            <div>
-                                <p class="text-xs font-bold mb-1">2. UPI QR Code</p>
-                                <label class="cursor-pointer px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold">Upload QR<input type="file" accept="image/*" onchange="handleBrandImageUpload(event, 'qr')" class="hidden"></label>
-                                <button type="button" onclick="clearBrandImage('qr')" class="px-2 py-1.5 rounded-lg bg-slate-200 text-xs">Remove</button>
-                            </div>
+                            <div class="w-16 h-16 rounded-xl border bg-white flex items-center justify-center overflow-hidden"><img id="preview-qr" src="" class="hidden w-full h-full object-contain"><span id="placeholder-qr" class="text-[10px] text-slate-400">No QR</span></div>
+                            <div><p class="text-xs font-bold mb-1">2. UPI QR Code</p><label class="cursor-pointer px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold">Upload QR<input type="file" accept="image/*" onchange="handleBrandImageUpload(event, 'qr')" class="hidden"></label><button type="button" onclick="clearBrandImage('qr')" class="px-2 py-1.5 rounded-lg bg-slate-200 text-xs">Remove</button></div>
                         </div>
                     </div>
                     <div><label class="block text-xs font-semibold mb-1">Plant Name *</label><input type="text" id="set-plant-name" required class="w-full px-3.5 py-2.5 rounded-xl border text-sm font-bold"></div>
@@ -1267,9 +1182,9 @@
             </div>
         </section>
 
-        <!-- TAB 12: PROFILE -->
+        <!-- TAB 12: PROFILE (WITH CHANGE PASSWORD & FORGOT PASSWORD) -->
         <section id="view-profile" class="hidden space-y-6">
-            <div class="bg-white rounded-2xl p-6 shadow-xs border max-w-3xl mx-auto">
+            <div class="bg-white rounded-2xl p-6 shadow-xs border max-w-3xl mx-auto space-y-6">
                 <div class="flex items-center justify-between border-b pb-4">
                     <div class="flex items-center gap-4">
                         <div class="w-16 h-16 rounded-2xl bg-sky-700 text-white flex items-center justify-center text-2xl font-extrabold overflow-hidden">
@@ -1285,7 +1200,8 @@
                     </div>
                     <button onclick="logoutUserAccount()" class="px-4 py-2 rounded-xl bg-red-50 text-red-700 text-xs font-bold border border-red-200">🚪 Logout</button>
                 </div>
-                <form onsubmit="saveUserProfileChanges(event)" class="mt-4 grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <form onsubmit="saveUserProfileChanges(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div><label class="block text-xs font-bold mb-1">Full Name</label><input type="text" id="prof-edit-name" required class="w-full px-3.5 py-2 rounded-xl border text-sm"></div>
                     <div><label class="block text-xs font-bold mb-1">Login Method</label><input type="text" id="prof-edit-method" disabled class="w-full px-3.5 py-2 rounded-xl border bg-slate-50 text-sm"></div>
                     <div><label class="block text-xs font-bold mb-1">Email</label><input type="email" id="prof-edit-email" class="w-full px-3.5 py-2 rounded-xl border text-sm"></div>
@@ -1299,6 +1215,24 @@
                         <button type="submit" class="px-6 py-2 rounded-xl bg-sky-700 text-white text-sm font-bold">Save Profile</button>
                     </div>
                 </form>
+
+                <!-- Change Password & Forgot Password Card -->
+                <div class="border-t pt-5 space-y-3">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-sm font-extrabold text-slate-900">🔐 Change / Reset Password</h3>
+                            <p class="text-xs text-slate-500">એકાઉન્ટનો Password બદલો અથવા ભૂલી ગયા હોવ તો Reset કરો.</p>
+                        </div>
+                        <button type="button" onclick="openForgotPasswordModal()" class="px-3.5 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-900 text-xs font-extrabold">
+                            🔑 Forgot Password
+                        </button>
+                    </div>
+                    <form onsubmit="changeAccountPassword(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end bg-slate-50 p-4 rounded-2xl border">
+                        <div><label class="block text-[11px] font-bold mb-1">Current Password</label><input type="password" id="cp-old-pass" placeholder="••••••" class="w-full px-3 py-2 rounded-xl border bg-white text-sm"></div>
+                        <div><label class="block text-[11px] font-bold mb-1">New Password *</label><input type="password" id="cp-new-pass" minlength="6" required placeholder="min 6 chars" class="w-full px-3 py-2 rounded-xl border bg-white text-sm"></div>
+                        <button type="submit" class="py-2 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white text-xs font-extrabold shadow">Update Password</button>
+                    </form>
+                </div>
             </div>
         </section>
 
@@ -1324,7 +1258,7 @@
                     <h2 class="text-xl font-extrabold">🛡️ Privacy Policy & Terms</h2>
                     <button onclick="closePrivacyOrBack()" class="px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">← Back</button>
                 </div>
-                <p class="text-sm text-slate-600">Each RO Plant operates on an isolated cloud workspace identified by its unique Plant Sync ID. Your business data is encrypted and never shared with any third party. Developed by Bhavesh Dabhi.</p>
+                <p class="text-sm text-slate-600">Each RO Plant operates on an isolated cloud workspace identified by its unique Plant Sync ID. Developed by Bhavesh Dabhi.</p>
             </div>
         </section>
 
@@ -1351,13 +1285,102 @@
         const STORAGE_KEY = 'ro_plant_whitelabel_saas_v1';
         const USER_AUTH_KEY = 'ro_plant_saas_user_auth_v1';
         let isAdminMode = false, isDemoMode = false, returnedToAuthFromPrivacy = false;
-        let currentUserAccount = null, generatedDemoOtp = '';
+        let currentUserAccount = null, generatedDemoOtp = '', generatedResetOtp = '';
         let customers = [], entries = [], payments = [], cashSales = [], expenses = [];
         let plantProfile = {
             isConfigured: false, name: '', tagline: 'Pure & Hygienic RO Drinking Water', gst: '', email: '',
             contact1Name: '', contact1Phone: '', contact2Name: '', contact2Phone: '', contact: '', address: '',
             bankName: '', bankAc: '', bankIfsc: '', upi1: '', upi2: '', bank: '', logoData: '', qrData: '', syncCode: '', adminPin: '1234'
         };
+
+        function getCustomerNumber(cust, index = 0) {
+            if (cust && cust.custNo) return cust.custNo;
+            return `C-${String(index + 1).padStart(3, '0')}`;
+        }
+
+        function ensureAllCustomerNumbers() {
+            customers.forEach((c, idx) => {
+                if (!c.custNo) c.custNo = `C-${String(idx + 1).padStart(3, '0')}`;
+            });
+        }
+
+        function getNextCustomerNumber() {
+            let maxNum = 0;
+            customers.forEach(c => {
+                const m = (c.custNo || '').match(/(\d+)$/);
+                if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
+            });
+            return `C-${String(maxNum + 1).padStart(3, '0')}`;
+        }
+
+        function customerMatchesQuery(cust, q) {
+            if (!q) return true;
+            const hay = [
+                cust.custNo || '',
+                cust.name || '',
+                cust.contact || '',
+                cust.phone || '',
+                cust.email || '',
+                cust.gstin || '',
+                cust.address || ''
+            ].join(' ').toLowerCase();
+            return hay.includes(q.toLowerCase());
+        }
+
+        // Password Reset & Change
+        function openForgotPasswordModal() {
+            const m = document.getElementById('forgot-password-modal');
+            const preEmail = document.getElementById('auth-gmail-email')?.value || currentUserAccount?.email || '';
+            document.getElementById('fp-email').value = preEmail;
+            document.getElementById('fp-local-reset-box').classList.add('hidden');
+            document.getElementById('fp-submit-btn').textContent = 'Send Reset Link / Code';
+            m.classList.remove('hidden'); m.classList.add('flex');
+        }
+        function closeForgotPasswordModal() {
+            const m = document.getElementById('forgot-password-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+        async function handleForgotPasswordSubmit(e) {
+            e.preventDefault();
+            const email = (document.getElementById('fp-email').value || '').trim().toLowerCase();
+            if (!email) return;
+            const box = document.getElementById('fp-local-reset-box');
+            const btn = document.getElementById('fp-submit-btn');
+
+            if (box.classList.contains('hidden')) {
+                if (typeof window.firebaseSendResetEmail === 'function') {
+                    const sent = await window.firebaseSendResetEmail(email);
+                    if (sent) showToast(`📧 ${email} પર Reset Link મોકલી છે!`);
+                }
+                generatedResetOtp = String(Math.floor(100000 + Math.random() * 900000));
+                box.classList.remove('hidden');
+                document.getElementById('fp-otp-input').value = generatedResetOtp;
+                btn.textContent = '✅ Save New Password';
+                showToast(`🔑 Reset Code: ${generatedResetOtp}`, 'info');
+            } else {
+                const otp = document.getElementById('fp-otp-input').value.trim();
+                const newPass = document.getElementById('fp-new-pass').value.trim();
+                if (otp !== generatedResetOtp) { showToast('❌ ખોટો Reset Code!', 'error'); return; }
+                if (newPass.length < 6) { showToast('Password ઓછામાં ઓછા 6 અક્ષરનો રાખો!', 'error'); return; }
+                try { localStorage.setItem('ro_local_pass_' + email, newPass); } catch (err) {}
+                closeForgotPasswordModal();
+                showToast('✅ નવો Password સેટ થઈ ગયો! હવે Login કરો.');
+            }
+        }
+        async function changeAccountPassword(e) {
+            e.preventDefault();
+            const newPass = document.getElementById('cp-new-pass').value.trim();
+            if (newPass.length < 6) { showToast('Password ઓછામાં ઓછા 6 અક્ષરનો રાખો!', 'error'); return; }
+            if (typeof window.firebaseUpdateUserPassword === 'function') {
+                const ok = await window.firebaseUpdateUserPassword(newPass);
+                if (ok) { document.getElementById('cp-old-pass').value = ''; document.getElementById('cp-new-pass').value = ''; showToast('✅ Password બદલાઈ ગયો!'); return; }
+            }
+            if (currentUserAccount?.email) {
+                try { localStorage.setItem('ro_local_pass_' + currentUserAccount.email.toLowerCase(), newPass); } catch (err) {}
+            }
+            document.getElementById('cp-old-pass').value = ''; document.getElementById('cp-new-pass').value = '';
+            showToast('✅ Password અપડેટ થઈ ગયો!');
+        }
 
         function directLoginWithOldBackup(event) {
             const file = event.target.files[0]; if (!file) return;
@@ -1371,6 +1394,7 @@
                     if (Array.isArray(parsed.payments)) payments = parsed.payments;
                     if (Array.isArray(parsed.cashSales)) cashSales = parsed.cashSales;
                     if (Array.isArray(parsed.expenses)) expenses = parsed.expenses;
+                    ensureAllCustomerNumbers();
                     if (parsed.plantProfile) {
                         plantProfile = { ...plantProfile, ...parsed.plantProfile, isConfigured: true, name: parsed.plantProfile.name || 'Restored RO Plant', syncCode: sanitizeRoomCode(parsed.plantProfile.syncCode || 'restored-plant-' + Math.floor(100 + Math.random() * 900)) };
                     } else {
@@ -1390,8 +1414,8 @@
             return {
                 plantProfile: { isConfigured: true, name: 'Demo RO Mineral Water Plant', tagline: 'Trial Mode • Pure RO Drinking Water', gst: '24AABCD1234E1Z5', email: 'demo@roplant.in', contact1Name: 'Demo Owner', contact1Phone: '+91 98250 00000', address: 'Demo Industrial Estate, Gujarat', bankName: 'SBI', bankAc: '000012345678', bankIfsc: 'SBIN0000123', upi1: 'demoplant@upi', syncCode: 'demo-trial-mode', adminPin: '1234' },
                 customers: [
-                    { id: 'demo_cust_1', name: 'Demo Customer - Shreeji Traders', contact: 'Rameshbhai', phone: '9825011111', email: 'shreeji@demo.com', gstType: 'GST', gstin: '24AABCS1234F1Z1', supplyType: 'JAR', rateJar: 25, rateLitre: 0, openingBal: 250, address: 'Main Market Road' },
-                    { id: 'demo_cust_2', name: 'Demo Customer - Patel Hospital', contact: 'Dr. Patel', phone: '9825022222', email: 'hospital@demo.com', gstType: 'NON_GST', gstin: '', supplyType: 'BOTH', rateJar: 20, rateLitre: 2, openingBal: 0, address: 'Station Road' }
+                    { id: 'demo_cust_1', custNo: 'C-001', name: 'Demo Customer - Shreeji Traders', contact: 'Rameshbhai', phone: '9825011111', email: 'shreeji@demo.com', gstType: 'GST', gstin: '24AABCS1234F1Z1', supplyType: 'JAR', rateJar: 25, rateLitre: 0, openingBal: 250, address: 'Main Market Road' },
+                    { id: 'demo_cust_2', custNo: 'C-002', name: 'Demo Customer - Patel Hospital', contact: 'Dr. Patel', phone: '9825022222', email: 'hospital@demo.com', gstType: 'NON_GST', gstin: '', supplyType: 'BOTH', rateJar: 20, rateLitre: 2, openingBal: 0, address: 'Station Road' }
                 ],
                 entries: [
                     { id: 'demo_ent_1', customerId: 'demo_cust_1', date: `${curMonth}-02`, type: 'JAR', qty: 10, rate: 25 },
@@ -1420,9 +1444,7 @@
             else if (!plantProfile.isConfigured || !plantProfile.name || !plantProfile.syncCode) openSetupWizard();
             else { switchTab('daily'); if (typeof window.reinitCloudSync === 'function') window.reinitCloudSync(); }
         }
-
         function toggleDemoModeFromMenu() { if (isDemoMode) exitDemoMode(); else enterDemoMode(); }
-
         function updateDemoModeUI() {
             const banner = document.getElementById('demo-mode-banner'), menuLabel = document.getElementById('menu-demo-toggle-label'), syncBadge = document.getElementById('live-sync-badge');
             if (isDemoMode) {
@@ -1438,13 +1460,11 @@
                 if (menuLabel) menuLabel.textContent = 'Try Demo Customer Mode';
             }
         }
-
         function blockIfDemoBilling(label = 'Main Billing') {
             if (!isDemoMode) return false;
             showConfirm(`🔒 ${label} Locked`, `Demo Mode માં ${label} બંધ છે. Real Account ખોલવું છે?`, () => exitDemoMode());
             return true;
         }
-
         function toggleMobileLoginSection() { document.getElementById('mobile-login-section')?.classList.toggle('hidden'); }
         function loadUserAccount() { try { const r = localStorage.getItem(USER_AUTH_KEY); currentUserAccount = r ? JSON.parse(r) : null; } catch (e) { currentUserAccount = null; } }
         function saveUserAccount(u) { currentUserAccount = u; if (!isDemoMode) { try { localStorage.setItem(USER_AUTH_KEY, JSON.stringify(u)); } catch (e) {} } updateAccountProfileUI(); }
@@ -1483,8 +1503,11 @@
             if (typeof window.firebaseEmailPasswordAuth === 'function') {
                 const res = await window.firebaseEmailPasswordAuth(email, password, name);
                 if (res && res.success) { if (btn) btn.textContent = '✅ Create Account / Login with Gmail'; onUserAuthenticated(res.user); return; }
-                else if (res && res.errorCode === 'auth/wrong-password') { if (btn) btn.textContent = '✅ Create Account / Login with Gmail'; showToast('❌ ખોટો Password!', 'error'); return; }
+                else if (res && res.errorCode === 'auth/wrong-password') { if (btn) btn.textContent = '✅ Create Account / Login with Gmail'; showToast('❌ ખોટો Password! Forgot Password વાપરો.', 'error'); return; }
             }
+            const savedLocalPass = localStorage.getItem('ro_local_pass_' + email);
+            if (savedLocalPass && savedLocalPass !== password) { if (btn) btn.textContent = '✅ Create Account / Login with Gmail'; showToast('❌ ખોટો Password!', 'error'); return; }
+            if (!savedLocalPass) localStorage.setItem('ro_local_pass_' + email, password);
             if (btn) btn.textContent = '✅ Create Account / Login with Gmail';
             onUserAuthenticated({ uid: 'gmail_' + email.replace(/[^a-z0-9]/g, '_'), name, email, phone: '', photoURL: '', provider: 'Gmail Account' });
         }
@@ -1502,7 +1525,6 @@
             otpBox.classList.remove('hidden'); hintEl.textContent = `OTP: ${generatedDemoOtp}`;
             document.getElementById('auth-otp-input').value = generatedDemoOtp;
         }
-
         async function verifyMobileOtpAndLogin() {
             const name = (document.getElementById('auth-mobile-name')?.value || '').trim() || 'RO Plant User';
             const phoneDigits = (document.getElementById('auth-mobile-number')?.value || '').replace(/\D/g, '');
@@ -1535,7 +1557,6 @@
             document.getElementById('prof-edit-phone').value = u.phone || '';
             document.getElementById('prof-connected-plant').textContent = plantProfile.name ? `${plantProfile.name} (Sync ID: ${plantProfile.syncCode})` : 'No RO Plant linked yet';
         }
-
         function saveUserProfileChanges(e) {
             e.preventDefault(); if (!currentUserAccount) return;
             currentUserAccount.name = document.getElementById('prof-edit-name').value.trim() || currentUserAccount.name;
@@ -1543,7 +1564,6 @@
             currentUserAccount.phone = document.getElementById('prof-edit-phone').value.trim();
             saveUserAccount(currentUserAccount); showToast('✅ Profile અપડેટ થઈ ગઈ!');
         }
-
         function logoutUserAccount() {
             if (isDemoMode) { exitDemoMode(); return; }
             showConfirm('Logout Account?', 'શું તમે Logout કરવા માંગો છો?', () => {
@@ -1573,12 +1593,9 @@
             m.classList.remove('hidden'); m.classList.add('flex');
         }
         function closeSetupWizard() { const m = document.getElementById('setup-wizard-modal'); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } }
-
         function completeFirstTimeSetup(e) {
             e.preventDefault();
-            const pName = document.getElementById('wiz-plant-name').value.trim();
-            const cleanCode = sanitizeRoomCode(document.getElementById('wiz-sync-code').value);
-            const pin = document.getElementById('wiz-admin-pin').value.trim() || '1234';
+            const pName = document.getElementById('wiz-plant-name').value.trim(), cleanCode = sanitizeRoomCode(document.getElementById('wiz-sync-code').value), pin = document.getElementById('wiz-admin-pin').value.trim() || '1234';
             if (!pName || !cleanCode) return;
             if (isDemoMode) { isDemoMode = false; customers = []; entries = []; payments = []; cashSales = []; expenses = []; updateDemoModeUI(); }
             plantProfile.isConfigured = true; plantProfile.name = pName;
@@ -1593,7 +1610,6 @@
             if (typeof window.startFirebaseRoomListener === 'function') window.startFirebaseRoomListener(cleanCode);
             showToast(`🎉 ${pName} તૈયાર થઈ ગયું છે!`);
         }
-
         function restoreBackupFromWizard(event) { directLoginWithOldBackup(event); }
         function getFormattedPlantContacts() {
             const p = [];
@@ -1623,37 +1639,21 @@
         function handleRoleToggle() {
             if (isDemoMode) { blockIfDemoBilling('Owner Admin Mode'); return; }
             if (isAdminMode) { isAdminMode = false; applyRoleUI(); showToast('🔒 Delivery Mode ચાલુ.', 'info'); }
-            else {
-                const m = document.getElementById('admin-pin-modal'), i = document.getElementById('admin-pin-input');
-                if (i) i.value = '';
-                if (m) { m.classList.remove('hidden'); m.classList.add('flex'); setTimeout(() => i?.focus(), 100); }
-            }
+            else { const m = document.getElementById('admin-pin-modal'), i = document.getElementById('admin-pin-input'); if (i) i.value = ''; if (m) { m.classList.remove('hidden'); m.classList.add('flex'); setTimeout(() => i?.focus(), 100); } }
         }
         function closeAdminModal() { const m = document.getElementById('admin-pin-modal'); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } }
         function submitAdminPin(e) {
             e.preventDefault();
-            if (document.getElementById('admin-pin-input').value.trim() === (plantProfile.adminPin || '1234').trim()) {
-                isAdminMode = true; closeAdminModal(); applyRoleUI(); showToast('🔓 Owner Admin Mode ખૂલી ગયું!');
-            } else showToast('❌ ખોટો Admin PIN!', 'error');
+            if (document.getElementById('admin-pin-input').value.trim() === (plantProfile.adminPin || '1234').trim()) { isAdminMode = true; closeAdminModal(); applyRoleUI(); showToast('🔓 Owner Admin Mode ખૂલી ગયું!'); }
+            else showToast('❌ ખોટો Admin PIN!', 'error');
         }
 
         function applyRoleUI() {
-            const btn = document.getElementById('role-toggle-btn'), icon = document.getElementById('role-icon'), lbl = document.getElementById('role-label');
-            const adminEls = document.querySelectorAll('.admin-only-el');
-            if (isDemoMode) {
-                btn.className = 'flex items-center gap-1.5 bg-amber-300 text-slate-950 px-2.5 py-2 rounded-xl font-extrabold text-xs shadow';
-                icon.textContent = '🎭'; lbl.textContent = 'Demo Trial'; adminEls.forEach(el => el.classList.add('hidden'));
-            } else if (isAdminMode) {
-                btn.className = 'flex items-center gap-1.5 bg-emerald-400 text-slate-950 px-2.5 py-2 rounded-xl font-extrabold text-xs shadow';
-                icon.textContent = '👑'; lbl.textContent = 'Admin (Lock)'; adminEls.forEach(el => el.classList.remove('hidden'));
-            } else {
-                btn.className = 'flex items-center gap-1.5 bg-amber-500 text-slate-950 px-2.5 py-2 rounded-xl font-extrabold text-xs shadow';
-                icon.textContent = '🚚'; lbl.textContent = 'Delivery Mode'; adminEls.forEach(el => el.classList.add('hidden'));
-            }
-            ['entry-date', 'pay-date', 'full-cash-date', 'exp-date'].forEach(id => {
-                const el = document.getElementById(id);
-                if (el) { el.disabled = (!isAdminMode && !isDemoMode); if (el.disabled) el.value = getTodayStr(); }
-            });
+            const btn = document.getElementById('role-toggle-btn'), icon = document.getElementById('role-icon'), lbl = document.getElementById('role-label'), adminEls = document.querySelectorAll('.admin-only-el');
+            if (isDemoMode) { btn.className = 'flex items-center gap-1.5 bg-amber-300 text-slate-950 px-2.5 py-2 rounded-xl font-extrabold text-xs shadow'; icon.textContent = '🎭'; lbl.textContent = 'Demo Trial'; adminEls.forEach(el => el.classList.add('hidden')); }
+            else if (isAdminMode) { btn.className = 'flex items-center gap-1.5 bg-emerald-400 text-slate-950 px-2.5 py-2 rounded-xl font-extrabold text-xs shadow'; icon.textContent = '👑'; lbl.textContent = 'Admin (Lock)'; adminEls.forEach(el => el.classList.remove('hidden')); }
+            else { btn.className = 'flex items-center gap-1.5 bg-amber-500 text-slate-950 px-2.5 py-2 rounded-xl font-extrabold text-xs shadow'; icon.textContent = '🚚'; lbl.textContent = 'Delivery Mode'; adminEls.forEach(el => el.classList.add('hidden')); }
+            ['entry-date', 'pay-date', 'full-cash-date', 'exp-date'].forEach(id => { const el = document.getElementById(id); if (el) { el.disabled = (!isAdminMode && !isDemoMode); if (el.disabled) el.value = getTodayStr(); } });
             window.refreshAllViews();
         }
 
@@ -1668,6 +1668,7 @@
                     if (Array.isArray(p.cashSales)) cashSales = p.cashSales;
                     if (Array.isArray(p.expenses)) expenses = p.expenses;
                     if (p.plantProfile) plantProfile = { ...plantProfile, ...p.plantProfile };
+                    ensureAllCustomerNumbers();
                 }
             } catch (e) {}
         }
@@ -1679,13 +1680,11 @@
             const t = document.createElement('div');
             const bg = { success: 'bg-emerald-600 text-white', error: 'bg-red-600 text-white', info: 'bg-sky-700 text-white' };
             t.className = `${bg[type] || bg.success} px-4 py-3 rounded-xl shadow-lg text-sm font-medium pointer-events-auto transition-all duration-300`;
-            t.textContent = msg; c.appendChild(t);
-            setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 3000);
+            t.textContent = msg; c.appendChild(t); setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 3000);
         }
         function showConfirm(title, message, onConfirm) {
             const m = document.getElementById('confirm-modal');
-            document.getElementById('confirm-title').textContent = title;
-            document.getElementById('confirm-message').textContent = message;
+            document.getElementById('confirm-title').textContent = title; document.getElementById('confirm-message').textContent = message;
             m.classList.remove('hidden'); m.classList.add('flex');
             const clean = () => { m.classList.add('hidden'); m.classList.remove('flex'); };
             document.getElementById('confirm-cancel-btn').onclick = clean;
@@ -1709,6 +1708,7 @@
             else if (tabName === 'billhistory') { populateBillHistoryFilters(); renderAllMonthlyBillsHistory(); }
             else if (tabName === 'cashsale') renderCashSalesTable();
             else if (tabName === 'customerlist') renderCustomersTable();
+            else if (tabName === 'customers') { if (!document.getElementById('cust-id').value) document.getElementById('cust-number').value = getNextCustomerNumber(); }
             else if (tabName === 'billing') { populateCustomerSelects(); generateMonthlyBill(); }
             else if (tabName === 'payments') { populateCustomerSelects(); renderPaymentsTable(); }
             else if (tabName === 'expenses') renderExpensesTable();
@@ -1801,17 +1801,27 @@
             const phone = document.getElementById('cust-phone').value.trim();
             if (!name || !phone) return;
             if (isDemoMode && !name.toLowerCase().includes('demo')) name = `Demo - ${name}`;
-            const data = { name, contact: document.getElementById('cust-contact').value.trim(), phone, email: document.getElementById('cust-email').value.trim(), gstType: document.getElementById('cust-gst-type').value, gstin: document.getElementById('cust-gstin').value.trim().toUpperCase(), supplyType: document.getElementById('cust-supply-type').value, rateJar: parseFloat(document.getElementById('cust-rate-jar').value) || 0, rateLitre: parseFloat(document.getElementById('cust-rate-litre').value) || 0, openingBal: parseFloat(document.getElementById('cust-opening-bal').value) || 0, address: document.getElementById('cust-address').value.trim() };
-            if (id) { const idx = customers.findIndex(c => c.id === id); if (idx !== -1) customers[idx] = { ...customers[idx], ...data }; showToast('ગ્રાહક અપડેટ થઈ ગયો!'); }
-            else { customers.push({ id: (isDemoMode ? 'demo_cust_' : 'cust_') + Date.now(), ...data }); showToast('નવો ગ્રાહક ઉમેરાઈ ગયો!'); }
+            const custNo = (document.getElementById('cust-number').value || '').trim() || (id ? customers.find(c => c.id === id)?.custNo : '') || getNextCustomerNumber();
+
+            const data = {
+                custNo, name, contact: document.getElementById('cust-contact').value.trim(), phone,
+                email: document.getElementById('cust-email').value.trim(), gstType: document.getElementById('cust-gst-type').value,
+                gstin: document.getElementById('cust-gstin').value.trim().toUpperCase(), supplyType: document.getElementById('cust-supply-type').value,
+                rateJar: parseFloat(document.getElementById('cust-rate-jar').value) || 0, rateLitre: parseFloat(document.getElementById('cust-rate-litre').value) || 0,
+                openingBal: parseFloat(document.getElementById('cust-opening-bal').value) || 0, address: document.getElementById('cust-address').value.trim()
+            };
+            if (id) { const idx = customers.findIndex(c => c.id === id); if (idx !== -1) customers[idx] = { ...customers[idx], ...data }; showToast(`ગ્રાહક (${custNo}) અપડેટ થઈ ગયો!`); }
+            else { customers.push({ id: (isDemoMode ? 'demo_cust_' : 'cust_') + Date.now(), ...data }); showToast(`નવો ગ્રાહક (${custNo}) ઉમેરાઈ ગયો!`); }
             persistData(); resetCustomerForm(); window.refreshAllViews();
         }
         function editCustomer(id) {
             if (!isAdminMode && !isDemoMode) { handleRoleToggle(); return; }
             const c = customers.find(x => x.id === id); if (!c) return;
-            document.getElementById('cust-id').value = c.id; document.getElementById('cust-name').value = c.name; document.getElementById('cust-contact').value = c.contact || ''; document.getElementById('cust-phone').value = c.phone; document.getElementById('cust-email').value = c.email || ''; document.getElementById('cust-gst-type').value = c.gstType; document.getElementById('cust-gstin').value = c.gstin || ''; document.getElementById('cust-supply-type').value = c.supplyType; document.getElementById('cust-rate-jar').value = c.rateJar; document.getElementById('cust-rate-litre').value = c.rateLitre; document.getElementById('cust-opening-bal').value = c.openingBal || 0; document.getElementById('cust-address').value = c.address || '';
+            document.getElementById('cust-id').value = c.id;
+            document.getElementById('cust-number').value = c.custNo || '';
+            document.getElementById('cust-name').value = c.name; document.getElementById('cust-contact').value = c.contact || ''; document.getElementById('cust-phone').value = c.phone; document.getElementById('cust-email').value = c.email || ''; document.getElementById('cust-gst-type').value = c.gstType; document.getElementById('cust-gstin').value = c.gstin || ''; document.getElementById('cust-supply-type').value = c.supplyType; document.getElementById('cust-rate-jar').value = c.rateJar; document.getElementById('cust-rate-litre').value = c.rateLitre; document.getElementById('cust-opening-bal').value = c.openingBal || 0; document.getElementById('cust-address').value = c.address || '';
             toggleGstInput(); updateRateVisibility();
-            document.getElementById('customer-form-title').textContent = `Edit: ${c.name}`;
+            document.getElementById('customer-form-title').textContent = `Edit: ${c.name} (${c.custNo || ''})`;
             document.getElementById('save-customer-btn').textContent = '✅ Update Customer';
             switchTab('customers');
         }
@@ -1820,61 +1830,100 @@
             showConfirm('Delete Customer?', 'ગ્રાહક ડિલીટ કરવો છે?', () => { customers = customers.filter(c => c.id !== id); persistData(); window.refreshAllViews(); });
         }
         function resetCustomerForm() {
-            document.getElementById('customer-form').reset(); document.getElementById('cust-id').value = ''; document.getElementById('cust-rate-jar').value = '25'; document.getElementById('cust-rate-litre').value = '2'; document.getElementById('cust-opening-bal').value = '0';
+            document.getElementById('customer-form').reset(); document.getElementById('cust-id').value = '';
+            document.getElementById('cust-number').value = getNextCustomerNumber();
+            document.getElementById('cust-rate-jar').value = '25'; document.getElementById('cust-rate-litre').value = '2'; document.getElementById('cust-opening-bal').value = '0';
             toggleGstInput(); updateRateVisibility();
             document.getElementById('customer-form-title').textContent = 'Add New Customer / Company (નવો ગ્રાહક ઉમેરો)';
             document.getElementById('save-customer-btn').textContent = '💾 Save Customer (સેવ કરો)';
         }
+
+        // Export ALL existing customers in CSV Form
         function downloadCustomerExcelForm() {
-            const csv = '\uFEFF"Sr No","Company / Customer Name*","Contact Person","WhatsApp Mobile*","Email ID","Billing Type (GST/NON_GST)","GSTIN","Supply Type (JAR/LITRE/BOTH)","Rate Jar","Rate Litre","Opening Bal","Address"\n"1","Shree Krishna Industries","Rameshbhai","9825012345","accounts@krishna.com","GST","24AABCU9603R1ZM","JAR","25","0","0","GIDC Ahmedabad"';
-            const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `${sanitizeFilePrefix(plantProfile.name)}_Customer_Form.csv`; a.click();
+            ensureAllCustomerNumbers();
+            const headers = ['Customer No', 'Company / Customer Name*', 'Contact Person', 'WhatsApp Mobile*', 'Email ID', 'Billing Type (GST/NON_GST)', 'GSTIN', 'Supply Type (JAR/LITRE/BOTH)', 'Rate Jar', 'Rate Litre', 'Opening Bal', 'Address'];
+            const rows = customers.map(c => [
+                c.custNo || '', c.name || '', c.contact || '', c.phone || '', c.email || '',
+                c.gstType || 'NON_GST', c.gstin || '', c.supplyType || 'JAR',
+                c.rateJar || 0, c.rateLitre || 0, c.openingBal || 0, c.address || ''
+            ]);
+            const csv = '\uFEFF' + [headers, ...rows].map(r => r.map(v => `"${String(v).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' }));
+            a.download = `${sanitizeFilePrefix(plantProfile.name)}_Customers_${getTodayStr()}.csv`;
+            a.click();
+            showToast(`📥 ${customers.length} ગ્રાહકોનું Excel Form ડાઉનલોડ થયું!`);
         }
+
+        // Import CSV with Duplicate Prevention
         function importCustomerExcelForm(event) {
             const file = event.target.files[0]; if (!file) return;
             const reader = new FileReader();
             reader.onload = function(e) {
                 const lines = e.target.result.replace(/^\uFEFF/, '').split(/\r?\n/).filter(l => l.trim());
-                let count = 0;
+                let added = 0, skipped = 0;
                 for (let i = 1; i < lines.length; i++) {
-                    const cols = lines[i].split(',').map(s => s.replace(/^"|"$/g, '').trim());
-                    if (cols[1] && cols[3]) {
-                        customers.push({ id: 'cust_' + Date.now() + '_' + i, name: cols[1], contact: cols[2] || '', phone: cols[3], email: cols[4] || '', gstType: (cols[5] || '').toUpperCase() === 'GST' ? 'GST' : 'NON_GST', gstin: (cols[6] || '').toUpperCase(), supplyType: ['JAR', 'LITRE', 'BOTH'].includes((cols[7] || '').toUpperCase()) ? cols[7].toUpperCase() : 'JAR', rateJar: parseFloat(cols[8]) || 25, rateLitre: parseFloat(cols[9]) || 2, openingBal: parseFloat(cols[10]) || 0, address: cols[11] || '' });
-                        count++;
-                    }
+                    const cols = lines[i].match(/(".*?"|[^",\s]+)(?=\s*,|\s*$)/g)?.map(s => s.replace(/^"|"$/g, '').replace(/""/g, '"').trim()) || lines[i].split(',').map(s => s.replace(/^"|"$/g, '').trim());
+                    const custNo = cols[0] || '';
+                    const name = cols[1] || '';
+                    const phone = (cols[3] || '').replace(/\D/g, '') || cols[3] || '';
+                    if (!name || !phone) continue;
+
+                    const isDuplicate = customers.some(existing =>
+                        (custNo && existing.custNo && existing.custNo.toLowerCase() === custNo.toLowerCase()) ||
+                        (existing.phone.replace(/\D/g, '') === phone.replace(/\D/g, '') && existing.name.toLowerCase() === name.toLowerCase())
+                    );
+                    if (isDuplicate) { skipped++; continue; }
+
+                    customers.push({
+                        id: 'cust_' + Date.now() + '_' + i,
+                        custNo: custNo || getNextCustomerNumber(),
+                        name, contact: cols[2] || '', phone: cols[3], email: cols[4] || '',
+                        gstType: (cols[5] || '').toUpperCase() === 'GST' ? 'GST' : 'NON_GST',
+                        gstin: (cols[6] || '').toUpperCase(),
+                        supplyType: ['JAR', 'LITRE', 'BOTH'].includes((cols[7] || '').toUpperCase()) ? cols[7].toUpperCase() : 'JAR',
+                        rateJar: parseFloat(cols[8]) || 25, rateLitre: parseFloat(cols[9]) || 2,
+                        openingBal: parseFloat(cols[10]) || 0, address: cols[11] || ''
+                    });
+                    added++;
                 }
-                if (count > 0) { persistData(); window.refreshAllViews(); showToast(`✅ ${count} ગ્રાહકો ઉમેરાઈ ગયા!`); }
+                if (added > 0) { persistData(); window.refreshAllViews(); }
+                showToast(`✅ ${added} નવા ગ્રાહકો ઉમેરાયા (${skipped} Duplicate skipped).`);
             };
             reader.readAsText(file); event.target.value = '';
         }
+
         function renderCustomersTable() {
             const tbody = document.getElementById('customers-table-body'); if (!tbody) return;
-            const search = (document.getElementById('customer-search')?.value || '').toLowerCase();
-            const filtered = customers.filter(c => c.name.toLowerCase().includes(search) || (c.phone || '').includes(search));
-            tbody.innerHTML = filtered.length === 0 ? `<tr><td colspan="6" class="py-8 text-center text-slate-400">કોઈ ગ્રાહક મળ્યો નથી.</td></tr>` : '';
+            ensureAllCustomerNumbers();
+            const search = (document.getElementById('customer-search')?.value || '').trim();
+            const filtered = customers.filter(c => customerMatchesQuery(c, search));
+            tbody.innerHTML = filtered.length === 0 ? `<tr><td colspan="7" class="py-8 text-center text-slate-400">કોઈ ગ્રાહક મળ્યો નથી.</td></tr>` : '';
             filtered.forEach(c => {
                 const l = getCustomerLedger(c.id);
                 const rate = c.supplyType === 'JAR' ? `Jar: ₹${c.rateJar}` : c.supplyType === 'LITRE' ? `Litre: ₹${c.rateLitre}` : `Jar: ₹${c.rateJar} | L: ₹${c.rateLitre}`;
-                tbody.innerHTML += `<tr><td class="py-3 px-4 font-bold">${c.name}</td><td class="py-3 px-4">📞 ${c.phone}</td><td class="py-3 px-4">${c.gstType}</td><td class="py-3 px-4 text-xs">${rate}</td><td class="py-3 px-4 font-bold ${l.netBalance > 0 ? 'text-amber-700' : 'text-emerald-700'}">₹${l.netBalance.toFixed(2)}</td><td class="py-3 px-4 text-right space-x-2">${(isAdminMode || isDemoMode) ? `<button onclick="editCustomer('${c.id}')" class="px-2 py-1 rounded bg-sky-100 text-sky-800 text-xs font-bold">Edit</button><button onclick="deleteCustomer('${c.id}')" class="px-2 py-1 rounded bg-red-100 text-red-700 text-xs font-bold">Delete</button>` : '🔒'}</td></tr>`;
+                tbody.innerHTML += `<tr><td class="py-3 px-4 font-mono font-extrabold text-indigo-800">${c.custNo}</td><td class="py-3 px-4 font-bold">${c.name}<p class="text-[11px] text-slate-500 font-normal">${c.address || ''}</p></td><td class="py-3 px-4">📞 ${c.phone}</td><td class="py-3 px-4">${c.gstType}</td><td class="py-3 px-4 text-xs">${rate}</td><td class="py-3 px-4 font-bold ${l.netBalance > 0 ? 'text-amber-700' : 'text-emerald-700'}">₹${l.netBalance.toFixed(2)}</td><td class="py-3 px-4 text-right space-x-2">${(isAdminMode || isDemoMode) ? `<button onclick="editCustomer('${c.id}')" class="px-2 py-1 rounded bg-sky-100 text-sky-800 text-xs font-bold">Edit</button><button onclick="deleteCustomer('${c.id}')" class="px-2 py-1 rounded bg-red-100 text-red-700 text-xs font-bold">Delete</button>` : '🔒'}</td></tr>`;
             });
         }
 
         function renderDailyEntryBoard() {
             const grid = document.getElementById('daily-entry-grid'), banner = document.getElementById('no-customers-banner');
             const dateStr = (isAdminMode || isDemoMode) ? (document.getElementById('entry-date')?.value || getTodayStr()) : getTodayStr();
-            const search = (document.getElementById('daily-search-input')?.value || '').toLowerCase();
+            const search = (document.getElementById('daily-search-input')?.value || '').trim();
             if (!grid || !banner) return;
+            ensureAllCustomerNumbers();
             if (!customers.length) { banner.classList.remove('hidden'); grid.innerHTML = ''; return; }
             banner.classList.add('hidden'); grid.innerHTML = '';
-            customers.filter(c => c.name.toLowerCase().includes(search) || (c.phone || '').includes(search)).forEach(c => {
+            customers.filter(c => customerMatchesQuery(c, search)).forEach(c => {
                 const dayE = entries.filter(e => e.customerId === c.id && e.date === dateStr);
                 const tJar = dayE.filter(e => e.type === 'JAR').reduce((s, e) => s + (parseFloat(e.qty) || 0), 0);
                 const tLit = dayE.filter(e => e.type === 'LITRE').reduce((s, e) => s + (parseFloat(e.qty) || 0), 0);
                 grid.innerHTML += `
                     <div class="bg-slate-50/70 rounded-2xl p-4 border border-slate-200 flex flex-col justify-between gap-3">
                         <div>
-                            <div class="flex justify-between items-start">
-                                <div><h3 class="font-bold text-slate-900">${c.name}</h3><p class="text-xs text-slate-500">📞 ${c.phone}</p></div>
-                                <span class="text-xs font-bold px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800">${tJar ? tJar + ' Jar ' : ''}${tLit ? tLit + ' L' : ''}${!tJar && !tLit ? '0 Entry' : ''}</span>
+                            <div class="flex justify-between items-start gap-2">
+                                <div><span class="text-[11px] font-mono font-extrabold bg-indigo-100 text-indigo-800 px-2 py-0.5 rounded">${c.custNo}</span><h3 class="font-bold text-slate-900 mt-1">${c.name}</h3><p class="text-xs text-slate-500">📞 ${c.phone}</p></div>
+                                <span class="text-xs font-bold px-2 py-1 rounded-lg bg-emerald-100 text-emerald-800 shrink-0">${tJar ? tJar + ' Jar ' : ''}${tLit ? tLit + ' L' : ''}${!tJar && !tLit ? '0 Entry' : ''}</span>
                             </div>
                             <div class="mt-3 space-y-2">
                                 ${(c.supplyType === 'JAR' || c.supplyType === 'BOTH') ? `<div class="flex items-center justify-between bg-white p-2 rounded-xl border"><div><p class="text-xs font-bold">🚰 20L Jar</p><p class="text-[11px] text-slate-500">₹${c.rateJar}/Jar</p></div><div class="flex gap-1"><input type="number" id="input-jar-${c.id}" placeholder="Qty" class="w-16 px-2 py-1 rounded-lg border text-center font-bold text-sm"><button onclick="addDailyEntry('${c.id}', 'JAR')" class="px-3 py-1 rounded-lg bg-sky-700 text-white text-xs font-bold">+ Add</button></div></div>` : ''}
@@ -1895,7 +1944,7 @@
             const el = document.getElementById(type === 'JAR' ? `input-jar-${customerId}` : `input-litre-${customerId}`);
             const qty = parseFloat(el.value); if (!qty || qty <= 0) return;
             entries.push({ id: 'ent_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5), customerId, date: dateStr, type, qty, rate: type === 'JAR' ? (parseFloat(cust.rateJar) || 0) : (parseFloat(cust.rateLitre) || 0) });
-            el.value = ''; persistData(); window.refreshAllViews(); showToast(`${cust.name}: ${qty} ${type} સેવ થઈ!`);
+            el.value = ''; persistData(); window.refreshAllViews(); showToast(`${cust.custNo} ${cust.name}: ${qty} ${type} સેવ થઈ!`);
         }
 
         function deleteEntry(id) {
@@ -1906,7 +1955,7 @@
         function openEditEntryModal(id) {
             const ent = entries.find(e => e.id === id); if (!ent) return;
             const cs = document.getElementById('edit-ent-customer');
-            cs.innerHTML = customers.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            cs.innerHTML = customers.map(c => `<option value="${c.id}">[${c.custNo || ''}] ${c.name}</option>`).join('');
             cs.value = ent.customerId; cs.disabled = !(isAdminMode || isDemoMode);
             const de = document.getElementById('edit-ent-date'); de.value = ent.date; de.disabled = !(isAdminMode || isDemoMode);
             document.getElementById('edit-ent-id').value = ent.id; document.getElementById('edit-ent-type').value = ent.type; document.getElementById('edit-ent-qty').value = ent.qty; document.getElementById('edit-ent-rate').value = ent.rate;
@@ -1938,7 +1987,7 @@
             tbody.innerHTML = !list.length ? `<tr><td colspan="6" class="py-6 text-center text-slate-400">કોઈ એન્ટ્રી નથી.</td></tr>` : '';
             list.forEach(e => {
                 const c = customers.find(x => x.id === e.customerId);
-                tbody.innerHTML += `<tr><td class="py-3 px-4 font-semibold">${c ? c.name : 'Unknown'}</td><td class="py-3 px-4">${e.type}</td><td class="py-3 px-4 font-bold">${e.qty}</td><td class="py-3 px-4">₹${e.rate}</td><td class="py-3 px-4 font-bold">₹${(e.qty * e.rate).toFixed(2)}</td><td class="py-3 px-4 text-right space-x-2"><button onclick="openEditEntryModal('${e.id}')" class="px-2 py-1 rounded bg-sky-100 text-sky-800 text-xs font-bold">Edit</button><button onclick="sendDailyWhatsApp('${e.customerId}')" class="text-xs font-bold text-emerald-700">WhatsApp</button>${(isAdminMode || isDemoMode) ? `<button onclick="deleteEntry('${e.id}')" class="text-xs font-bold text-red-600">Delete</button>` : ''}</td></tr>`;
+                tbody.innerHTML += `<tr><td class="py-3 px-4 font-semibold"><span class="font-mono text-xs text-indigo-800 mr-1">${c?.custNo || ''}</span>${c ? c.name : 'Unknown'}</td><td class="py-3 px-4">${e.type}</td><td class="py-3 px-4 font-bold">${e.qty}</td><td class="py-3 px-4">₹${e.rate}</td><td class="py-3 px-4 font-bold">₹${(e.qty * e.rate).toFixed(2)}</td><td class="py-3 px-4 text-right space-x-2"><button onclick="openEditEntryModal('${e.id}')" class="px-2 py-1 rounded bg-sky-100 text-sky-800 text-xs font-bold">Edit</button><button onclick="sendDailyWhatsApp('${e.customerId}')" class="text-xs font-bold text-emerald-700">WhatsApp</button>${(isAdminMode || isDemoMode) ? `<button onclick="deleteEntry('${e.id}')" class="text-xs font-bold text-red-600">Delete</button>` : ''}</td></tr>`;
             });
         }
 
@@ -1969,12 +2018,12 @@
             tbody.innerHTML = !list.length ? `<tr><td colspan="7" class="py-8 text-center text-slate-400">કોઈ એન્ટ્રી નથી.</td></tr>` : '';
             list.forEach(e => {
                 const c = customers.find(x => x.id === e.customerId);
-                tbody.innerHTML += `<tr><td class="py-3 px-4">${formatDisplayDate(e.date)}</td><td class="py-3 px-4 font-bold">${c ? c.name : ''}</td><td class="py-3 px-4">${e.type}</td><td class="py-3 px-4 font-bold">${e.qty}</td><td class="py-3 px-4">₹${e.rate}</td><td class="py-3 px-4 font-bold text-emerald-700">₹${getEntryBilledAmount(e).toFixed(2)}</td><td class="py-3 px-4 text-right space-x-2"><button onclick="openEditEntryModal('${e.id}')" class="px-2 py-1 rounded bg-sky-100 text-sky-800 text-xs font-bold">Edit</button>${(isAdminMode || isDemoMode) ? `<button onclick="deleteEntry('${e.id}')" class="px-2 py-1 rounded bg-red-100 text-red-700 text-xs font-bold">Delete</button>` : ''}</td></tr>`;
+                tbody.innerHTML += `<tr><td class="py-3 px-4">${formatDisplayDate(e.date)}</td><td class="py-3 px-4 font-bold"><span class="font-mono text-xs text-indigo-800 mr-1">${c?.custNo || ''}</span>${c ? c.name : ''}</td><td class="py-3 px-4">${e.type}</td><td class="py-3 px-4 font-bold">${e.qty}</td><td class="py-3 px-4">₹${e.rate}</td><td class="py-3 px-4 font-bold text-emerald-700">₹${getEntryBilledAmount(e).toFixed(2)}</td><td class="py-3 px-4 text-right space-x-2"><button onclick="openEditEntryModal('${e.id}')" class="px-2 py-1 rounded bg-sky-100 text-sky-800 text-xs font-bold">Edit</button>${(isAdminMode || isDemoMode) ? `<button onclick="deleteEntry('${e.id}')" class="px-2 py-1 rounded bg-red-100 text-red-700 text-xs font-bold">Delete</button>` : ''}</td></tr>`;
             });
         }
         function downloadHistoryReportCSV() {
             const list = getFilteredHistoryEntries(); if (!list.length) return;
-            const csv = '\uFEFF"Date","Customer","Type","Qty","Rate","Total"\n' + list.map(e => { const c = customers.find(x => x.id === e.customerId); return `"${formatDisplayDate(e.date)}","${c ? c.name : ''}","${e.type}","${e.qty}","${e.rate}","${getEntryBilledAmount(e).toFixed(2)}"`; }).join('\n');
+            const csv = '\uFEFF"Date","Cust No","Customer","Type","Qty","Rate","Total"\n' + list.map(e => { const c = customers.find(x => x.id === e.customerId); return `"${formatDisplayDate(e.date)}","${c?.custNo || ''}","${c ? c.name : ''}","${e.type}","${e.qty}","${e.rate}","${getEntryBilledAmount(e).toFixed(2)}"`; }).join('\n');
             const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `${sanitizeFilePrefix(plantProfile.name)}_History.csv`; a.click();
         }
 
@@ -1983,35 +2032,46 @@
             const set = new Set([getCurrentMonthStr()]);
             entries.forEach(e => set.add(e.date.slice(0, 7))); payments.forEach(p => set.add(p.date.slice(0, 7)));
             const sorted = Array.from(set).sort((a, b) => b.localeCompare(a));
-            if (ms) ms.innerHTML = `<option value="ALL">All Months (${sorted.length})</option>` + sorted.map(m => `<option value="${m}">${formatMonthName(m)}</option>`).join('');
-            if (cs) cs.innerHTML = `<option value="">All Customers</option>` + customers.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+            if (ms) { const pv = ms.value; ms.innerHTML = `<option value="ALL">All Months (${sorted.length})</option>` + sorted.map(m => `<option value="${m}">${formatMonthName(m)}</option>`).join(''); if (pv) ms.value = pv; }
+            if (cs) { const pv = cs.value; cs.innerHTML = `<option value="">All Customers</option>` + customers.map(c => `<option value="${c.id}">[${c.custNo || ''}] ${c.name}</option>`).join(''); if (pv) cs.value = pv; }
         }
         function renderAllMonthlyBillsHistory() {
             const tbody = document.getElementById('all-bill-history-body'); if (!tbody) return;
-            const fm = document.getElementById('bh-month-filter')?.value || 'ALL', fc = document.getElementById('bh-customer-filter')?.value || '', s = (document.getElementById('bh-search-input')?.value || '').toLowerCase();
+            ensureAllCustomerNumbers();
+            const fm = document.getElementById('bh-month-filter')?.value || 'ALL';
+            const fType = document.getElementById('bh-type-filter')?.value || 'ALL';
+            const fc = document.getElementById('bh-customer-filter')?.value || '';
+            const s = (document.getElementById('bh-search-input')?.value || '').trim().toLowerCase();
+
             const set = new Set([getCurrentMonthStr()]);
             entries.forEach(e => set.add(e.date.slice(0, 7))); payments.forEach(p => set.add(p.date.slice(0, 7)));
-            const records = [], prefix = sanitizeFilePrefix(plantProfile.name || 'RO').slice(0, 4).toUpperCase();
+            const records = [];
             Array.from(set).sort((a, b) => b.localeCompare(a)).forEach(monthStr => {
                 const [y, m] = monthStr.split('-').map(Number), prevD = new Date(y, m - 2, 1), prevM = `${m === 1 ? y - 1 : y}-${String(prevD.getMonth() + 1).padStart(2, '0')}`;
                 customers.forEach(cust => {
                     const mE = entries.filter(e => e.customerId === cust.id && e.date.startsWith(monthStr)), mP = payments.filter(p => p.customerId === cust.id && p.date.startsWith(monthStr));
                     const prevBal = getCustomerLedger(cust.id, prevM).netBalance;
                     if (!mE.length && !mP.length && Math.abs(prevBal) < 0.01) return;
-                    let jQ = 0, jA = 0, lQ = 0, lA = 0;
-                    mE.forEach(e => { const q = parseFloat(e.qty) || 0, r = parseFloat(e.rate) || 0; if (e.type === 'JAR') { jQ += q; jA += q * r; } else { lQ += q; lA += q * r; } });
-                    const curTot = (jA + lA) * (cust.gstType === 'GST' ? 1.18 : 1), paid = mP.reduce((sum, p) => sum + (parseFloat(p.amount) || 0), 0);
-                    records.push({ monthStr, monthLabel: formatMonthName(monthStr), invNum: `${prefix}-${monthStr.replace('-', '')}-${cust.id.slice(-4).toUpperCase()}`, cust, jQ, lQ, curTot, paid, net: prevBal + curTot - paid });
+                    let jA = 0, lA = 0;
+                    mE.forEach(e => { const q = parseFloat(e.qty) || 0, r = parseFloat(e.rate) || 0; if (e.type === 'JAR') jA += q * r; else lA += q * r; });
+                    const isGst = cust.gstType === 'GST';
+                    const curTot = (jA + lA) * (isGst ? 1.18 : 1), paid = mP.reduce((sum, p) => sum + (parseFloat(p.amount) || 0), 0);
+                    records.push({ monthStr, monthLabel: formatMonthName(monthStr), cust, isGst, curTot, paid, net: prevBal + curTot - paid });
                 });
             });
-            const filtered = records.filter(r => (fm === 'ALL' || r.monthStr === fm) && (!fc || r.cust.id === fc) && (!s || r.cust.name.toLowerCase().includes(s)));
+            const filtered = records.filter(r =>
+                (fm === 'ALL' || r.monthStr === fm) &&
+                (fType === 'ALL' || (fType === 'GST' ? r.isGst : !r.isGst)) &&
+                (!fc || r.cust.id === fc) &&
+                (!s || customerMatchesQuery(r.cust, s) || r.monthLabel.toLowerCase().includes(s))
+            );
             document.getElementById('bh-stat-count').textContent = filtered.length;
             document.getElementById('bh-stat-billed').textContent = `₹${filtered.reduce((sum, r) => sum + r.curTot, 0).toFixed(2)}`;
             document.getElementById('bh-stat-paid').textContent = `₹${filtered.reduce((sum, r) => sum + r.paid, 0).toFixed(2)}`;
             document.getElementById('bh-stat-payable').textContent = `₹${filtered.reduce((sum, r) => sum + r.net, 0).toFixed(2)}`;
             tbody.innerHTML = !filtered.length ? `<tr><td colspan="7" class="py-8 text-center text-slate-400">કોઈ બિલ નથી.</td></tr>` : '';
             filtered.forEach(r => {
-                tbody.innerHTML += `<tr><td class="py-3 px-4 font-bold text-sky-900">${r.monthLabel}</td><td class="py-3 px-4 font-mono text-xs">${r.invNum}</td><td class="py-3 px-4 font-bold">${r.cust.name}</td><td class="py-3 px-4 text-xs">${r.jQ} Jars, ${r.lQ} L</td><td class="py-3 px-4 text-right font-bold">₹${r.curTot.toFixed(2)}</td><td class="py-3 px-4 text-right font-bold text-amber-700">₹${r.net.toFixed(2)}</td><td class="py-3 px-4 text-right"><button onclick="openBillPdfFromHistory('${r.cust.id}', '${r.monthStr}')" class="px-3 py-1.5 rounded-xl bg-indigo-700 text-white text-xs font-bold">📄 View PDF</button></td></tr>`;
+                tbody.innerHTML += `<tr><td class="py-3 px-4 font-mono font-extrabold text-indigo-800">${r.cust.custNo}</td><td class="py-3 px-4 font-bold text-sky-900">${r.monthLabel}</td><td class="py-3 px-4 font-bold">${r.cust.name}<p class="text-[11px] text-slate-500 font-normal">📞 ${r.cust.phone}</p></td><td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-xs font-bold ${r.isGst ? 'bg-indigo-100 text-indigo-800' : 'bg-slate-100'}">${r.isGst ? 'GST 18%' : 'Non-GST'}</span></td><td class="py-3 px-4 text-right font-bold">₹${r.curTot.toFixed(2)}</td><td class="py-3 px-4 text-right font-bold text-amber-700">₹${r.net.toFixed(2)}</td><td class="py-3 px-4 text-right"><button onclick="openBillPdfFromHistory('${r.cust.id}', '${r.monthStr}')" class="px-3 py-1.5 rounded-xl bg-indigo-700 text-white text-xs font-bold">📄 View PDF</button></td></tr>`;
             });
         }
         function openBillPdfFromHistory(cid, m) { if (blockIfDemoBilling('Monthly Bill PDF')) return; switchTab('billing'); document.getElementById('bill-customer-select').value = cid; document.getElementById('bill-month-select').value = m; generateMonthlyBill(); }
@@ -2023,15 +2083,25 @@
             let lines = [], tot = 0;
             list.forEach(e => { const sub = e.qty * e.rate; tot += sub; lines.push(`• ${e.type}: *${e.qty}* x ₹${e.rate} = *₹${sub.toFixed(2)}*`); });
             if (c.gstType === 'GST') tot *= 1.18;
-            const msg = `*💧 ${plantProfile.name || 'RO Mineral Water'}*\nDate: *${formatDisplayDate(d)}*\nCustomer: *${c.name}*\n\n${lines.join('\n')}\n\nToday Total: *₹${tot.toFixed(2)}*\nPending Balance: *₹${getCustomerLedger(cid).netBalance.toFixed(2)}*`;
+            const msg = `*💧 ${plantProfile.name || 'RO Mineral Water'}*\nCust No: *${c.custNo || ''}*\nDate: *${formatDisplayDate(d)}*\nCustomer: *${c.name}*\n\n${lines.join('\n')}\n\nToday Total: *₹${tot.toFixed(2)}*\nPending Balance: *₹${getCustomerLedger(cid).netBalance.toFixed(2)}*`;
             window.open(`https://wa.me/${cleanPhoneForWhatsApp(c.phone)}?text=${encodeURIComponent(msg)}`, '_blank');
         }
 
+        function filterBillCustomerDropdown() {
+            const q = (document.getElementById('bill-quick-search')?.value || '').trim();
+            const b = document.getElementById('bill-customer-select'); if (!b) return;
+            const prev = b.value;
+            const list = customers.filter(c => customerMatchesQuery(c, q));
+            b.innerHTML = `<option value="">-- ગ્રાહક પસંદ કરો --</option>` + list.map(c => `<option value="${c.id}">[${c.custNo || ''}] ${c.name} (${c.phone})</option>`).join('');
+            if (list.some(c => c.id === prev)) b.value = prev;
+        }
+
         function populateCustomerSelects() {
-            const b = document.getElementById('bill-customer-select'), p = document.getElementById('pay-customer-select'), h = document.getElementById('hist-customer-filter');
-            if (b) { const v = b.value; b.innerHTML = `<option value="">-- ગ્રાહક પસંદ કરો --</option>` + customers.map(c => `<option value="${c.id}">${c.name}</option>`).join(''); b.value = v; }
-            if (p) { const v = p.value; p.innerHTML = `<option value="">-- ગ્રાહક પસંદ કરો --</option>` + customers.map(c => `<option value="${c.id}">${c.name}</option>`).join(''); p.value = v; }
-            if (h) { const v = h.value; h.innerHTML = `<option value="">All Customers</option>` + customers.map(c => `<option value="${c.id}">${c.name}</option>`).join(''); h.value = v; }
+            ensureAllCustomerNumbers();
+            filterBillCustomerDropdown();
+            const p = document.getElementById('pay-customer-select'), h = document.getElementById('hist-customer-filter');
+            if (p) { const v = p.value; p.innerHTML = `<option value="">-- ગ્રાહક પસંદ કરો --</option>` + customers.map(c => `<option value="${c.id}">[${c.custNo || ''}] ${c.name}</option>`).join(''); p.value = v; }
+            if (h) { const v = h.value; h.innerHTML = `<option value="">All Customers</option>` + customers.map(c => `<option value="${c.id}">[${c.custNo || ''}] ${c.name}</option>`).join(''); h.value = v; }
         }
 
         let currentBillSummary = null;
@@ -2058,6 +2128,8 @@
             document.getElementById('inv-plant-gst').textContent = isGst && plantProfile.gst ? `GSTIN: ${plantProfile.gst}` : '';
 
             const invNum = `${sanitizeFilePrefix(pName).slice(0, 4).toUpperCase()}-${mStr.replace('-', '')}-${cust.id.slice(-4).toUpperCase()}`;
+            document.getElementById('inv-cust-no-badge').textContent = cust.custNo || 'C-001';
+            document.getElementById('inv-cust-no-right').textContent = cust.custNo || 'C-001';
             document.getElementById('inv-number').textContent = invNum;
             document.getElementById('inv-date').textContent = formatDisplayDate(document.getElementById('bill-date-input').value || getTodayStr());
             document.getElementById('inv-month').textContent = formatMonthName(mStr);
@@ -2104,18 +2176,45 @@
             pw.classList.remove('hidden'); ab.classList.remove('hidden'); ab.classList.add('flex');
         }
 
+        function printA4Invoice() { window.print(); }
+
+        async function directPrinterPrint() {
+            const el = document.getElementById('printable-invoice');
+            if (!el) return;
+            if (navigator.bluetooth && currentBillSummary) {
+                try {
+                    const device = await navigator.bluetooth.requestDevice({
+                        acceptAllDevices: true,
+                        optionalServices: ['000018f0-0000-1000-8000-00805f9b34fb']
+                    });
+                    const server = await device.gatt.connect();
+                    const service = await server.getPrimaryService('000018f0-0000-1000-8000-00805f9b34fb');
+                    const chars = await service.getCharacteristics();
+                    const b = currentBillSummary;
+                    const text = `${plantProfile.name || 'RO Plant'}\nCust No: ${b.cust.custNo}\nBill: ${b.cust.name}\nMonth: ${b.monthLabel}\nNet Payable: Rs.${b.net.toFixed(2)}\n\n\n`;
+                    if (chars[0]) await chars[0].writeValue(new TextEncoder().encode(text));
+                    showToast(`📡 ${device.name || 'Printer'} પર Direct Print મોકલ્યું!`);
+                    return;
+                } catch (err) {
+                    // Fallback to A4 Wi-Fi / System Print dialog
+                }
+            }
+            showToast('🖨️ Wi-Fi / System A4 Print Dialog ખોલી રહ્યા છીએ...', 'info');
+            window.print();
+        }
+
         function sendMonthlyBillWhatsApp() {
             if (!currentBillSummary) return; const b = currentBillSummary;
-            const msg = `*🧾 ${b.isGst ? 'GST INVOICE' : 'MONTHLY BILL'} - ${plantProfile.name || 'RO Plant'}*\nMonth: *${b.monthLabel}*\nCustomer: *${b.cust.name}*\nCurrent Bill: *₹${b.curTot.toFixed(2)}*\nPrevious Pending: ₹${b.prevBal.toFixed(2)}\nPaid: - ₹${b.paid.toFixed(2)}\n*Net Payable: ₹${b.net.toFixed(2)}*`;
+            const msg = `*🧾 ${b.isGst ? 'GST INVOICE' : 'MONTHLY BILL'} - ${plantProfile.name || 'RO Plant'}*\nCust No: *${b.cust.custNo}*\nMonth: *${b.monthLabel}*\nCustomer: *${b.cust.name}*\nCurrent Bill: *₹${b.curTot.toFixed(2)}*\nPrevious Pending: ₹${b.prevBal.toFixed(2)}\nPaid: - ₹${b.paid.toFixed(2)}\n*Net Payable: ₹${b.net.toFixed(2)}*`;
             window.open(`https://wa.me/${cleanPhoneForWhatsApp(b.cust.phone)}?text=${encodeURIComponent(msg)}`, '_blank');
         }
         function sendMonthlyBillEmail() {
             if (!currentBillSummary) return; const b = currentBillSummary;
-            window.open(`mailto:${encodeURIComponent(b.cust.email || '')}?subject=${encodeURIComponent(`Water Bill - ${b.monthLabel}`)}&body=${encodeURIComponent(`Net Payable: ₹${b.net.toFixed(2)}`)}`, '_blank');
+            window.open(`mailto:${encodeURIComponent(b.cust.email || '')}?subject=${encodeURIComponent(`Water Bill (${b.cust.custNo}) - ${b.monthLabel}`)}&body=${encodeURIComponent(`Net Payable: ₹${b.net.toFixed(2)}`)}`, '_blank');
         }
         function downloadBillAsImage() {
             const el = document.getElementById('printable-invoice'); if (!el || typeof html2canvas === 'undefined') return;
-            html2canvas(el, { scale: 2, backgroundColor: '#ffffff' }).then(c => { const a = document.createElement('a'); a.download = `${currentBillSummary?.invNum || 'Bill'}.png`; a.href = c.toDataURL('image/png'); a.click(); });
+            html2canvas(el, { scale: 2, backgroundColor: '#ffffff' }).then(c => { const a = document.createElement('a'); a.download = `${currentBillSummary?.cust?.custNo || ''}_${currentBillSummary?.invNum || 'Bill'}_A4.png`; a.href = c.toDataURL('image/png'); a.click(); });
         }
 
         function savePayment(e) {
@@ -2136,7 +2235,7 @@
             tb.innerHTML = !sorted.length ? `<tr><td colspan="6" class="py-6 text-center text-slate-400">કોઈ પેમેન્ટ નથી.</td></tr>` : '';
             sorted.forEach(p => {
                 const c = customers.find(x => x.id === p.customerId);
-                tb.innerHTML += `<tr><td class="py-3 px-4">${formatDisplayDate(p.date)}</td><td class="py-3 px-4 font-bold">${c ? c.name : ''}</td><td class="py-3 px-4 text-xs">${p.mode}</td><td class="py-3 px-4 text-xs">${p.note || '-'}</td><td class="py-3 px-4 font-bold text-emerald-700">₹${(parseFloat(p.amount) || 0).toFixed(2)}</td><td class="py-3 px-4 text-right">${(isAdminMode || isDemoMode) ? `<button onclick="deletePayment('${p.id}')" class="text-xs text-red-600 font-bold">Delete</button>` : '🔒'}</td></tr>`;
+                tb.innerHTML += `<tr><td class="py-3 px-4">${formatDisplayDate(p.date)}</td><td class="py-3 px-4 font-bold"><span class="font-mono text-xs text-indigo-800 mr-1">${c?.custNo || ''}</span>${c ? c.name : ''}</td><td class="py-3 px-4 text-xs">${p.mode}</td><td class="py-3 px-4 text-xs">${p.note || '-'}</td><td class="py-3 px-4 font-bold text-emerald-700">₹${(parseFloat(p.amount) || 0).toFixed(2)}</td><td class="py-3 px-4 text-right">${(isAdminMode || isDemoMode) ? `<button onclick="deletePayment('${p.id}')" class="text-xs text-red-600 font-bold">Delete</button>` : '🔒'}</td></tr>`;
             });
         }
 
@@ -2230,8 +2329,7 @@
                     canvas.width = w; canvas.height = h; canvas.getContext('2d').drawImage(img, 0, 0, w, h);
                     if (type === 'logo') plantProfile.logoData = canvas.toDataURL('image/png', 0.85);
                     else plantProfile.qrData = canvas.toDataURL('image/png', 0.85);
-                    persistData(); window.refreshAllViews(); loadSettingsForm();
-                    showToast('📷 Image Uploaded!');
+                    persistData(); window.refreshAllViews(); loadSettingsForm(); showToast('📷 Image Uploaded!');
                 };
                 img.src = e.target.result;
             };
@@ -2294,7 +2392,7 @@
 
         function exportCSV() {
             if (!isAdminMode) return;
-            const csv = '\uFEFF"Date","Customer","Type","Qty","Rate","Total"\n' + entries.map(e => { const c = customers.find(x => x.id === e.customerId); return `"${e.date}","${c ? c.name : ''}","${e.type}","${e.qty}","${e.rate}","${getEntryBilledAmount(e).toFixed(2)}"`; }).join('\n');
+            const csv = '\uFEFF"Date","Cust No","Customer","Type","Qty","Rate","Total"\n' + entries.map(e => { const c = customers.find(x => x.id === e.customerId); return `"${e.date}","${c?.custNo || ''}","${c ? c.name : ''}","${e.type}","${e.qty}","${e.rate}","${getEntryBilledAmount(e).toFixed(2)}"`; }).join('\n');
             const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `${sanitizeFilePrefix(plantProfile.name)}_Report.csv`; a.click();
         }
         function downloadBackup() {
@@ -2325,6 +2423,7 @@
             const today = getTodayStr(), curMonth = getCurrentMonthStr();
             ['entry-date', 'pay-date', 'full-cash-date', 'exp-date', 'bill-date-input', 'hisab-day-input'].forEach(id => { const el = document.getElementById(id); if (el) el.value = today; });
             ['exp-filter-month', 'bill-month-select', 'hisab-month-input'].forEach(id => { const el = document.getElementById(id); if (el) el.value = curMonth; });
+            document.getElementById('cust-number').value = getNextCustomerNumber();
             applyRoleUI(); switchTab('daily');
             if (!currentUserAccount) openAuthScreen();
             else if (!plantProfile.isConfigured || !plantProfile.name || !plantProfile.syncCode) openSetupWizard();
@@ -2334,7 +2433,7 @@
     <!-- Firebase Authentication & Isolated Cloud Sync -->
     <script type="module">
         import { initializeApp, getApps } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, updateProfile, RecaptchaVerifier, signInWithPhoneNumber, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getAuth, signInAnonymously, GoogleAuthProvider, signInWithPopup, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, updatePassword, updateProfile, RecaptchaVerifier, signInWithPhoneNumber, signOut } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
         import { initializeFirestore, getFirestore, doc, setDoc, getDocFromServer, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const DEFAULT_FIREBASE_CONFIG = {
@@ -2349,6 +2448,15 @@
 
         let db = null, auth = null, activeUnsubscribe = null, isApplyingRemote = false, confirmationResultObj = null;
         window.hasRealPhoneConfirmation = false;
+
+        window.firebaseSendResetEmail = async function(email) {
+            if (!auth) return false;
+            try { await sendPasswordResetEmail(auth, email); return true; } catch (e) { return false; }
+        };
+        window.firebaseUpdateUserPassword = async function(newPass) {
+            if (!auth?.currentUser) return false;
+            try { await updatePassword(auth.currentUser, newPass); return true; } catch (e) { return false; }
+        };
 
         window.firebaseEmailPasswordAuth = async function(email, password, displayName) {
             if (!auth) return { success: false };
@@ -2414,6 +2522,7 @@
                 if (Array.isArray(p.payments)) payments = p.payments;
                 if (Array.isArray(p.cashSales)) cashSales = p.cashSales;
                 if (Array.isArray(p.expenses)) expenses = p.expenses;
+                ensureAllCustomerNumbers();
                 if (p.plantProfile) plantProfile = { ...plantProfile, ...p.plantProfile, syncCode: cleanRoom, isConfigured: true };
                 window.saveLocalOnly(); window.refreshAllViews();
             } finally { isApplyingRemote = false; }
