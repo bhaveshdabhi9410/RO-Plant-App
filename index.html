@@ -1,3 +1,4 @@
+```html
 <!DOCTYPE html>
 <html lang="gu">
 <head>
@@ -36,6 +37,16 @@
                 box-shadow: none !important; border: none !important; background: #ffffff !important;
             }
             .no-print { display: none !important; }
+        }
+        .paid-only-locked-view form input,
+        .paid-only-locked-view form select,
+        .paid-only-locked-view form textarea,
+        .paid-only-locked-view form button,
+        .paid-only-locked-view table button,
+        .paid-only-locked-view #bill-actions-bar button,
+        .paid-only-locked-view label input[type="file"] {
+            pointer-events: none !important;
+            opacity: 0.55 !important;
         }
     </style>
 </head>
@@ -258,16 +269,16 @@
         <div id="recaptcha-container"></div>
     </div>
 
-    <!-- Subscription Plans & Razorpay Paywall Modal -->
-    <div id="subscription-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+    <!-- Subscription Plans & Razorpay Modal (Dismissible so user can still use Daily Entry & Backup or view other tabs) -->
+    <div id="subscription-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 my-auto">
             <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
                 <div>
                     <span id="sub-modal-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 uppercase">Subscription & Plans</span>
                     <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">RO Plant SaaS Pro Plans (પ્લાન પસંદ કરો)</h2>
-                    <p id="sub-modal-status-text" class="text-xs text-slate-600 mt-0.5">7-Day Free Trial • ત્યારબાદ તમારી પસંદગીનો પ્લાન લઈને અનલિમિટેડ ઉપયોગ કરો.</p>
+                    <p id="sub-modal-status-text" class="text-xs text-slate-600 mt-0.5">7-Day Free Trial (એક નંબર પર ફક્ત 1 વાર) • ટ્રાયલ પૂરી થયા બાદ Daily Entry અને Backup ચાલુ રહેશે, બાકી બધી સર્વિસ Paid Only (View-Only) રહેશે.</p>
                 </div>
-                <button type="button" id="sub-modal-close-btn" onclick="closeSubscriptionModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">✕</button>
+                <button type="button" id="sub-modal-close-btn" onclick="closeSubscriptionModal()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold">✕ Close</button>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
@@ -341,10 +352,10 @@
             </div>
 
             <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
-                <span class="text-slate-600">🔒 100% Secure Payment via <strong>Razorpay (UPI / GPay / PhonePe / Card)</strong></span>
-                <div class="flex items-center gap-2">
-                    <button type="button" onclick="downloadBackup()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100">⬇️ Download Backup</button>
-                    <button type="button" onclick="closeSubscriptionModal(); enterDemoMode();" class="px-3 py-1.5 rounded-lg bg-amber-100 border border-amber-300 font-bold text-amber-900">🎭 Try Demo</button>
+                <span class="text-slate-600">🔒 Secure Payment via <strong>Razorpay</strong> • Daily Entry & Backup હંમેશા ચાલુ રહેશે.</span>
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="downloadBackup()" class="px-3 py-1.5 rounded-lg bg-emerald-50 border border-emerald-200 font-bold text-emerald-800 hover:bg-emerald-100">⬇️ Download Backup</button>
+                    <button type="button" onclick="closeSubscriptionModal()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100">Continue to Daily Entry →</button>
                 </div>
             </div>
         </div>
@@ -475,39 +486,50 @@
                         <span>👤</span><span>My Account Profile (એકાઉન્ટ)</span>
                     </button>
 
-                    <button onclick="selectMenuTab('daily')" id="tab-daily" class="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center gap-3">
-                        <span>📝</span><span>Daily Entry (રોજની એન્ટ્રી)</span>
+                    <button onclick="selectMenuTab('daily')" id="tab-daily" class="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center justify-between gap-2">
+                        <span class="flex items-center gap-3"><span>📝</span><span>Daily Entry (રોજની એન્ટ્રી)</span></span>
+                        <span class="paid-only-menu-free-tag hidden text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800">Active</span>
                     </button>
-                    <button onclick="selectMenuTab('history')" id="tab-history" class="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center gap-3">
-                        <span>📜</span><span>All Supply History (બધી એન્ટ્રી)</span>
+                    <button onclick="selectMenuTab('history')" id="tab-history" class="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center justify-between gap-2">
+                        <span class="flex items-center gap-3"><span>📜</span><span>All Supply History</span></span>
+                        <span class="paid-only-menu-badge hidden text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">🔒 Paid Only</span>
                     </button>
-                    <button onclick="selectMenuTab('billhistory')" id="tab-billhistory" class="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center gap-3">
-                        <span>🗂️</span><span>All Monthly Bills & PDF (બધા બિલ)</span>
+                    <button onclick="selectMenuTab('billhistory')" id="tab-billhistory" class="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center justify-between gap-2">
+                        <span class="flex items-center gap-3"><span>🗂️</span><span>All Monthly Bills & PDF</span></span>
+                        <span class="paid-only-menu-badge hidden text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">🔒 Paid Only</span>
                     </button>
-                    <button onclick="selectMenuTab('billing')" id="tab-billing" class="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center gap-3">
-                        <span>🧾</span><span>Generate Monthly Bill (GST / Non-GST)</span>
+                    <button onclick="selectMenuTab('billing')" id="tab-billing" class="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center justify-between gap-2">
+                        <span class="flex items-center gap-3"><span>🧾</span><span>Generate Monthly Bill</span></span>
+                        <span class="paid-only-menu-badge hidden text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">🔒 Paid Only</span>
                     </button>
-                    <button onclick="selectMenuTab('cashsale')" id="tab-cashsale" class="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center gap-3">
-                        <span>💵</span><span>Plant Cash Sale (રોકડ વેચાણ)</span>
+                    <button onclick="selectMenuTab('cashsale')" id="tab-cashsale" class="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center justify-between gap-2">
+                        <span class="flex items-center gap-3"><span>💵</span><span>Plant Cash Sale</span></span>
+                        <span class="paid-only-menu-badge hidden text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">🔒 Paid Only</span>
                     </button>
-                    <button onclick="selectMenuTab('customerlist')" id="tab-customerlist" class="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center gap-3">
-                        <span>📋</span><span>All Customers List (ગ્રાહક યાદી)</span>
+                    <button onclick="selectMenuTab('customerlist')" id="tab-customerlist" class="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center justify-between gap-2">
+                        <span class="flex items-center gap-3"><span>📋</span><span>All Customers List</span></span>
+                        <span class="paid-only-menu-badge hidden text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">🔒 Paid Only</span>
                     </button>
-                    <button onclick="selectMenuTab('customers')" id="tab-customers" class="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center gap-3">
-                        <span>➕</span><span>Add / Edit Customer (નવો ગ્રાહક)</span>
+                    <button onclick="selectMenuTab('customers')" id="tab-customers" class="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center justify-between gap-2">
+                        <span class="flex items-center gap-3"><span>➕</span><span>Add / Edit Customer</span></span>
+                        <span class="paid-only-menu-badge hidden text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">🔒 Paid Only</span>
                     </button>
-                    <button onclick="selectMenuTab('payments')" id="tab-payments" class="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center gap-3">
-                        <span>💰</span><span>Payment Jama (પેમેન્ટ જમા)</span>
+                    <button onclick="selectMenuTab('payments')" id="tab-payments" class="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center justify-between gap-2">
+                        <span class="flex items-center gap-3"><span>💰</span><span>Payment Jama</span></span>
+                        <span class="paid-only-menu-badge hidden text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">🔒 Paid Only</span>
                     </button>
-                    <button onclick="selectMenuTab('expenses')" id="tab-expenses" class="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center gap-3">
-                        <span>🛠️</span><span>Plant Kharcho / Maintenance</span>
+                    <button onclick="selectMenuTab('expenses')" id="tab-expenses" class="w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center justify-between gap-2">
+                        <span class="flex items-center gap-3"><span>🛠️</span><span>Plant Kharcho</span></span>
+                        <span class="paid-only-menu-badge hidden text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">🔒 Paid Only</span>
                     </button>
 
-                    <button onclick="selectMenuTab('hisab')" id="tab-hisab" class="admin-only-el hidden w-full text-left px-4 py-2.5 text-sm font-bold text-amber-900 bg-amber-50/70 hover:bg-amber-100 flex items-center gap-3">
-                        <span>📊</span><span>Owner Hisab & Profit (હિસાબ)</span>
+                    <button onclick="selectMenuTab('hisab')" id="tab-hisab" class="admin-only-el hidden w-full text-left px-4 py-2.5 text-sm font-bold text-amber-900 bg-amber-50/70 hover:bg-amber-100 flex items-center justify-between gap-2">
+                        <span class="flex items-center gap-3"><span>📊</span><span>Owner Hisab & Profit</span></span>
+                        <span class="paid-only-menu-badge hidden text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-200 text-amber-950">🔒 Paid Only</span>
                     </button>
-                    <button onclick="selectMenuTab('settings')" id="tab-settings" class="admin-only-el hidden w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center gap-3">
-                        <span>⚙️</span><span>Plant Profile, Logo, PIN & Sync</span>
+                    <button onclick="selectMenuTab('settings')" id="tab-settings" class="admin-only-el hidden w-full text-left px-4 py-2.5 text-sm font-semibold hover:bg-sky-50 flex items-center justify-between gap-2">
+                        <span class="flex items-center gap-3"><span>⚙️</span><span>Plant Profile & PIN</span></span>
+                        <span class="paid-only-menu-badge hidden text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-amber-100 text-amber-900">🔒 Paid Only</span>
                     </button>
 
                     <button onclick="closeAppMenu(); openSubscriptionModal(false);" class="w-full text-left px-4 py-2.5 text-sm font-extrabold text-emerald-800 bg-emerald-50/80 hover:bg-emerald-100 flex items-center justify-between gap-2 border-y border-emerald-100">
@@ -557,6 +579,19 @@
             <span id="sub-banner-message">🎁 7-Day Free Trial Active</span>
             <button type="button" onclick="openSubscriptionModal(false)" class="px-3.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow">
                 💎 Upgrade Plan (₹49 / ₹249 / ₹549)
+            </button>
+        </div>
+    </div>
+
+    <!-- Paid-Only View Lock Banner (Shown on non-Daily tabs when trial/plan expired) -->
+    <div id="paid-only-view-banner" class="hidden bg-amber-100 border-b-2 border-amber-400 text-amber-950 px-4 py-3 text-xs no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+                <span class="px-2 py-0.5 rounded bg-amber-600 text-white font-extrabold text-[11px] uppercase">🔒 Paid Only (View Mode)</span>
+                <span class="font-bold">તમારો 7-Day Free Trial પૂરો થયો છે — હાલ ફક્ત <strong>Daily Entry</strong> અને <strong>Data Backup</strong> ચાલુ છે. આ સર્વિસ વાપરવા માટે Plan ખરીદો.</span>
+            </div>
+            <button type="button" onclick="openSubscriptionModal(false)" class="shrink-0 px-4 py-1.5 rounded-xl bg-sky-800 hover:bg-sky-900 text-white font-extrabold text-xs shadow">
+                💎 Unlock Paid Plan (₹49 / ₹249 / ₹549)
             </button>
         </div>
     </div>
@@ -1442,7 +1477,7 @@
 
                     <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-1.5">
                         <h3 class="text-sm font-extrabold text-sky-950">2. Subscription Plans & Payment Rules (પેમેન્ટના નિયમો)</h3>
-                        <p>• દરેક નવા યુઝરને શરૂઆતમાં <strong>7-Day Free Trial</strong> મળે છે, જેથી તમે એપના બધા ફીચર્સ ચકાસી શકો.</p>
+                        <p>• દરેક નવા યુઝર/મોબાઈલ નંબર પર શરૂઆતમાં <strong>ફક્ત એક જ વાર 7-Day Free Trial</strong> મળે છે, જેથી તમે એપના બધા ફીચર્સ ચકાસી શકો (ફરીથી તે જ નંબર કે Gmail પર બીજી વાર ફ્રી ટ્રાયલ નહીં મળે). ટ્રાયલ પૂરી થયા બાદ <strong>Daily Entry</strong> અને <strong>Data Backup</strong> ચાલુ રહેશે, જ્યારે બાકીની બધી સર્વિસ <strong>Paid Only (View-Only)</strong> રહેશે.</p>
                         <p>• ત્યારબાદ પ્લાન: <strong>1 Month (₹49)</strong>, <strong>6 Months (₹249)</strong>, અને <strong>12 Months (₹549 + પ્રથમ વખત પેમેન્ટ પર 1 મહિનો ફ્રી)</strong>.</p>
                         <p>• <strong>Payment Failed / Pending Issue Process:</strong> જો Razorpay દ્વારા પેમેન્ટ કપાઈ ગયું હોય પરંતુ એપમાં પ્લાન એક્ટિવ ન થયો હોય અથવા Payment Failed બતાવે, તો ગભરાશો નહીં — તમારા <strong>Payment Transaction ID / Screenshot</strong> અને તમારા <strong>Plant Sync ID</strong> સાથે અમારા Help Center Gmail (<strong class="font-mono text-sky-900">divyarajcsccybercafe@gmail.com</strong>) પર ઈમેલ કરો અથવા <strong>Community & Complaints</strong> માં ફરિયાદ નોંધાવો. વેરિફિકેશન બાદ તમારો પ્લાન એક્ટિવ કરી આપવામાં આવશે (અથવા બેંક નિયમ મુજબ 5–7 દિવસમાં રિફંડ થશે).</p>
                     </div>
@@ -1689,6 +1724,7 @@
         const SUPER_ADMIN_CONFIG_KEY = 'ro_plant_super_admin_cfg_v1';
         const REGISTERED_USERS_CACHE_KEY = 'ro_plant_registered_users_dir_v1';
         const COMMUNITY_POSTS_CACHE_KEY = 'ro_plant_community_posts_v1';
+        const TRIAL_CLAIMS_LOCAL_KEY = 'ro_plant_trial_claims_v1';
         const OFFICIAL_SUPPORT_GMAIL = 'divyarajcsccybercafe@gmail.com';
 
         const MASTER_SUPER_ADMIN_PHONE = '8488868383';
@@ -1715,6 +1751,7 @@
         let registeredUsersDirectory = [];
         let communityPostsList = [];
         let currentCommunityFilter = 'ALL';
+        let activeCurrentTab = 'daily';
         window.isDemoMode = false;
         let isAdminMode = false;
         let isKeyUnlockedForEdit = false;
@@ -1722,6 +1759,18 @@
         let currentUserAccount = null, generatedDemoOtp = '', generatedResetOtp = '', generatedKeyUnlockOtp = '';
         let customers = [], entries = [], payments = [], cashSales = [], expenses = [];
         let plantProfile = getBlankPlantProfile();
+
+        // Tabs that remain 100% active even when Trial/Plan expires
+        const FREE_FOREVER_TABS = ['daily', 'profile', 'community', 'about', 'privacy'];
+        // Tabs that switch to View-Only ("Paid Only") when Trial/Plan expires
+        const PAID_ONLY_VIEW_TABS = ['history', 'billhistory', 'billing', 'cashsale', 'customerlist', 'customers', 'payments', 'expenses', 'hisab', 'settings'];
+
+        function isViewOnlyPaidRestricted(tabName = activeCurrentTab) {
+            if (isDemoMode) return false;
+            const access = evaluateSubscriptionAccess();
+            if (access.allowed) return false;
+            return PAID_ONLY_VIEW_TABS.includes(tabName);
+        }
 
         function getBlankPlantProfile() {
             return {
@@ -1750,16 +1799,6 @@
             return STORAGE_KEY_PREFIX + (userObj.uid || 'default').replace(/[^a-zA-Z0-9_-]/g, '_');
         }
         window.getAccountStorageKey = getAccountStorageKey;
-
-        function getAccountCloudLookupId(userObj = currentUserAccount) {
-            if (!userObj) return '';
-            const cleanEmail = (userObj.email || '').trim().toLowerCase().replace(/[^a-z0-9]/g, '_');
-            if (cleanEmail) return 'acct_email_' + cleanEmail;
-            const cleanPhone = normalizeTenDigitPhone(userObj.phone || '');
-            if (cleanPhone.length === 10) return 'acct_phone_' + cleanPhone;
-            return '';
-        }
-        window.getAccountCloudLookupId = getAccountCloudLookupId;
 
         function getAllAccountLookupIds(userObj = currentUserAccount, profileObj = plantProfile) {
             const ids = new Set();
@@ -1841,21 +1880,69 @@
             return matches[0];
         }
 
-        function ensurePlantSubscriptionInitialized() {
-            if (isDemoMode) return;
+        function getLocalTrialClaimsMap() {
+            try { return JSON.parse(localStorage.getItem(TRIAL_CLAIMS_LOCAL_KEY) || '{}'); } catch (e) { return {}; }
+        }
+        function recordLocalTrialClaim(lookupIds, trialRecord) {
+            const map = getLocalTrialClaimsMap();
+            lookupIds.forEach(id => { map[id] = trialRecord; });
+            try { localStorage.setItem(TRIAL_CLAIMS_LOCAL_KEY, JSON.stringify(map)); } catch (e) {}
+        }
+
+        async function ensurePlantSubscriptionInitialized() {
+            if (isDemoMode || !currentUserAccount) return;
+            const lookupIds = getAllAccountLookupIds(currentUserAccount, plantProfile);
+            const now = Date.now();
+            const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
+
+            let existingClaim = null;
+            const localClaims = getLocalTrialClaimsMap();
+            for (const id of lookupIds) {
+                if (localClaims[id] && localClaims[id].expiresAt) {
+                    existingClaim = localClaims[id];
+                    break;
+                }
+            }
+            if (!existingClaim && typeof window.fetchTrialClaimCloud === 'function' && lookupIds.length) {
+                existingClaim = await window.fetchTrialClaimCloud(lookupIds);
+            }
+
             if (!plantProfile.subscription || !plantProfile.subscription.expiresAt) {
-                const now = Date.now();
-                const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
-                plantProfile.subscription = {
-                    status: 'trial',
-                    planId: 'FREE_TRIAL_7D',
-                    planName: '7-Day Free Trial',
-                    startedAt: now,
-                    expiresAt: now + sevenDaysMs,
-                    hasPaidBefore: false,
-                    paymentHistory: []
-                };
+                if (existingClaim && existingClaim.expiresAt) {
+                    plantProfile.subscription = {
+                        status: existingClaim.planStatus || 'trial',
+                        planId: existingClaim.planId || 'FREE_TRIAL_7D',
+                        planName: existingClaim.planName || '7-Day Free Trial (Used)',
+                        startedAt: existingClaim.startedAt || (existingClaim.expiresAt - sevenDaysMs),
+                        expiresAt: existingClaim.expiresAt,
+                        hasPaidBefore: !!existingClaim.hasPaidBefore,
+                        paymentHistory: existingClaim.paymentHistory || []
+                    };
+                } else {
+                    const newTrial = {
+                        status: 'trial',
+                        planId: 'FREE_TRIAL_7D',
+                        planName: '7-Day Free Trial',
+                        startedAt: now,
+                        expiresAt: now + sevenDaysMs,
+                        hasPaidBefore: false,
+                        paymentHistory: []
+                    };
+                    plantProfile.subscription = newTrial;
+                    if (lookupIds.length) {
+                        recordLocalTrialClaim(lookupIds, newTrial);
+                        if (typeof window.saveTrialClaimCloud === 'function') {
+                            window.saveTrialClaimCloud(lookupIds, newTrial);
+                        }
+                    }
+                }
                 window.saveLocalOnly();
+            } else if (existingClaim && existingClaim.expiresAt && plantProfile.subscription.status === 'trial') {
+                if (plantProfile.subscription.expiresAt > existingClaim.expiresAt) {
+                    plantProfile.subscription.expiresAt = existingClaim.expiresAt;
+                    plantProfile.subscription.startedAt = existingClaim.startedAt || plantProfile.subscription.startedAt;
+                    window.saveLocalOnly();
+                }
             }
         }
 
@@ -1878,8 +1965,10 @@
                 };
             }
 
-            ensurePlantSubscriptionInitialized();
-            const sub = plantProfile.subscription;
+            if (!plantProfile.subscription || !plantProfile.subscription.expiresAt) {
+                ensurePlantSubscriptionInitialized();
+            }
+            const sub = plantProfile.subscription || { expiresAt: 0, status: 'trial', planName: '7-Day Free Trial' };
             const msLeft = (sub.expiresAt || 0) - now;
             const daysLeft = Math.max(0, Math.ceil(msLeft / (24 * 60 * 60 * 1000)));
             return {
@@ -1899,13 +1988,24 @@
             const bannerMsg = document.getElementById('sub-banner-message');
             const menuPill = document.getElementById('menu-plan-status-pill');
             const bonusNote = document.getElementById('yearly-bonus-note');
+            const paidOnlyBadges = document.querySelectorAll('.paid-only-menu-badge');
+            const activeFreeTags = document.querySelectorAll('.paid-only-menu-free-tag');
 
             if (isDemoMode) {
                 banner?.classList.add('hidden');
+                paidOnlyBadges.forEach(b => b.classList.add('hidden'));
+                activeFreeTags.forEach(b => b.classList.add('hidden'));
+                applyPaidOnlyViewLockState();
                 return;
             }
 
             const access = evaluateSubscriptionAccess();
+            const isExpired = !access.allowed;
+
+            // Show "Paid Only" badges in 3-dot menu on all restricted services when expired
+            paidOnlyBadges.forEach(b => b.classList.toggle('hidden', !isExpired));
+            activeFreeTags.forEach(b => b.classList.toggle('hidden', !isExpired));
+
             if (bonusNote) {
                 bonusNote.textContent = access.hasPaidBefore
                     ? '📅 Standard Yearly Plan: 12 Months (365 Days) Access'
@@ -1916,6 +2016,7 @@
                 banner?.classList.add('hidden');
                 if (menuPill) { menuPill.textContent = '👑 Master Free'; menuPill.className = 'text-[10px] px-2 py-0.5 rounded-full bg-purple-700 text-white'; }
                 closeSubscriptionModal();
+                applyPaidOnlyViewLockState();
                 return;
             }
 
@@ -1923,6 +2024,7 @@
                 banner?.classList.add('hidden');
                 if (menuPill) { menuPill.textContent = '⭐ VIP Access'; menuPill.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-600 text-white'; }
                 closeSubscriptionModal();
+                applyPaidOnlyViewLockState();
                 return;
             }
 
@@ -1936,6 +2038,7 @@
                     menuPill.className = 'text-[10px] px-2 py-0.5 rounded-full bg-indigo-600 text-white';
                 }
                 closeSubscriptionModal();
+                applyPaidOnlyViewLockState();
                 return;
             }
 
@@ -1943,7 +2046,7 @@
                 if (banner && bannerMsg) {
                     banner.classList.remove('hidden');
                     bannerMsg.textContent = access.type === 'TRIAL'
-                        ? `🎁 7-Day Free Trial Active: તમારી પાસે ${access.daysLeft} દિવસ બાકી છે.`
+                        ? `🎁 7-Day Free Trial Active (1-Time Only): તમારી પાસે ${access.daysLeft} દિવસ બાકી છે.`
                         : `✅ ${access.planName} Active: ${access.daysLeft} દિવસ બાકી છે.`;
                 }
                 if (menuPill) {
@@ -1953,30 +2056,40 @@
             } else {
                 if (banner && bannerMsg) {
                     banner.classList.remove('hidden');
-                    bannerMsg.textContent = `⚠️ તમારો Free Access / Plan પૂરો થઈ ગયો છે! ચાલુ રાખવા માટે Plan પસંદ કરો.`;
+                    bannerMsg.textContent = `🔒 Free Trial પૂરો થયો છે: Daily Entry અને Data Backup ચાલુ છે • બાકી બધી સર્વિસ Paid Only (View Mode) છે.`;
                 }
                 if (menuPill) {
-                    menuPill.textContent = 'Expired';
-                    menuPill.className = 'text-[10px] px-2 py-0.5 rounded-full bg-red-600 text-white';
-                }
-                if (currentUserAccount && plantProfile.isConfigured) {
-                    openSubscriptionModal(true);
+                    menuPill.textContent = '🔒 Paid Only';
+                    menuPill.className = 'text-[10px] px-2 py-0.5 rounded-full bg-amber-600 text-white';
                 }
             }
+            applyPaidOnlyViewLockState();
+        }
+
+        function applyPaidOnlyViewLockState() {
+            const isLockedView = isViewOnlyPaidRestricted(activeCurrentTab);
+            const paidBanner = document.getElementById('paid-only-view-banner');
+            if (paidBanner) paidBanner.classList.toggle('hidden', !isLockedView);
+
+            PAID_ONLY_VIEW_TABS.forEach(t => {
+                const sec = document.getElementById(`view-${t}`);
+                if (sec) {
+                    const lockThis = !isDemoMode && !evaluateSubscriptionAccess().allowed;
+                    sec.classList.toggle('paid-only-locked-view', lockThis);
+                }
+            });
         }
 
         function openSubscriptionModal(forceLock = false) {
             const m = document.getElementById('subscription-modal');
-            const closeBtn = document.getElementById('sub-modal-close-btn');
             const statusText = document.getElementById('sub-modal-status-text');
             if (!m) return;
 
             const access = evaluateSubscriptionAccess();
-            if (closeBtn) closeBtn.classList.toggle('hidden', forceLock && !access.allowed);
             if (statusText) {
                 if (!access.allowed) {
-                    statusText.textContent = '⚠️ તમારો Free Trial / VIP Member સમય પૂરો થઈ ગયો છે. નીચેમાંથી પ્લાન પસંદ કરી પેમેન્ટ કરો.';
-                    statusText.className = 'text-xs font-bold text-red-600 mt-0.5';
+                    statusText.textContent = '🔒 તમારો 7-Day Free Trial / Plan પૂરો થયો છે. Daily Entry અને Backup ચાલુ છે; બાકી બધી સર્વિસ Paid Only છે — નીચેમાંથી પ્લાન પસંદ કરીને બધી સર્વિસ અનલોક કરો.';
+                    statusText.className = 'text-xs font-extrabold text-amber-800 mt-0.5';
                 } else if (access.type === 'VIP_FREE' || access.type === 'SUPER_ADMIN') {
                     statusText.textContent = '🎉 તમારું એકાઉન્ટ Permanent VIP Access છે! તમારે પેમેન્ટ કરવાની જરૂર નથી.';
                     statusText.className = 'text-xs font-bold text-emerald-700 mt-0.5';
@@ -2143,6 +2256,13 @@
                             }
                         ]
                     };
+                    const lookupIds = getAllAccountLookupIds(currentUserAccount, plantProfile);
+                    if (lookupIds.length) {
+                        recordLocalTrialClaim(lookupIds, plantProfile.subscription);
+                        if (typeof window.saveTrialClaimCloud === 'function') {
+                            window.saveTrialClaimCloud(lookupIds, plantProfile.subscription);
+                        }
+                    }
                     persistData();
                     closeSubscriptionModal();
                     updateSubscriptionUIAndGate();
@@ -2282,44 +2402,6 @@
                 saveSuperAdminConfigToLocalAndCloud();
                 renderSuperAdminPanel();
                 showToast('VIP Member Access હટાવી દેવામાં આવ્યું.', 'info');
-            });
-        }
-
-        function saveSuperAdminConfig() {
-            if (!isCurrentUserSuperAdmin()) return;
-            const val = (document.getElementById('sa-razorpay-key')?.value || '').trim();
-            if (!val) { showToast('Razorpay Key ID નાખો!', 'error'); return; }
-            superAdminConfig.razorpayKeyId = val;
-            saveSuperAdminConfigToLocalAndCloud();
-            showToast('✅ Razorpay Key ID સેવ થઈ ગઈ!');
-        }
-
-        function addVipFreeNumber(e) {
-            e.preventDefault();
-            if (!isCurrentUserSuperAdmin()) return;
-            const rawPhone = document.getElementById('sa-new-vip-phone')?.value || '';
-            const label = (document.getElementById('sa-new-vip-label')?.value || '').trim() || 'VIP Free Member';
-            const ph = normalizeTenDigitPhone(rawPhone);
-            if (ph.length !== 10) { showToast('સાચો 10 અંકનો મોબાઈલ નંબર નાખો!', 'error'); return; }
-            if (superAdminConfig.vipNumbers.some(v => normalizeTenDigitPhone(v.phone) === ph)) {
-                showToast('આ નંબર પહેલેથી Free VIP લિસ્ટમાં છે!', 'info');
-                return;
-            }
-            superAdminConfig.vipNumbers.push({ phone: ph, label, isMaster: false });
-            saveSuperAdminConfigToLocalAndCloud();
-            document.getElementById('sa-new-vip-phone').value = '';
-            document.getElementById('sa-new-vip-label').value = '';
-            renderSuperAdminPanel();
-            showToast(`✅ +91 ${ph} ને Lifetime Free Access મળી ગયું!`);
-        }
-
-        function removeVipFreeNumber(phone) {
-            if (!isCurrentUserSuperAdmin() || phone === MASTER_SUPER_ADMIN_PHONE) return;
-            showConfirm('Remove Free VIP?', `શું +91 ${phone} નો Free Access હટાવવો છે?`, () => {
-                superAdminConfig.vipNumbers = superAdminConfig.vipNumbers.filter(v => normalizeTenDigitPhone(v.phone) !== phone);
-                saveSuperAdminConfigToLocalAndCloud();
-                renderSuperAdminPanel();
-                showToast('Removed from Free VIP list.', 'info');
             });
         }
 
@@ -2625,6 +2707,14 @@
             showToast(`🎭 Demo Mode માં ${featureName} બંધ છે — Real Account બનાવો!`, 'info');
             return true;
         }
+        function blockIfPaidOnlyRestricted(actionLabel = 'આ સુવિધા') {
+            if (isDemoMode) return false;
+            const access = evaluateSubscriptionAccess();
+            if (access.allowed) return false;
+            showToast(`🔒 ${actionLabel} ફક્ત Paid Plan માં ઉપલબ્ધ છે!`, 'error');
+            openSubscriptionModal(false);
+            return true;
+        }
 
         async function onUserAuthenticated(userObj) {
             isDemoMode = false;
@@ -2636,7 +2726,6 @@
             closeAuthScreen();
             showToast(`🎉 સ્વાગત છે, ${userObj.name}!`);
 
-            // Check Cloud account mapping so same Gmail/Phone restores its existing plant on any phone/PC
             if ((!plantProfile.isConfigured || !plantProfile.syncCode) && typeof window.lookupCloudAccountPlant === 'function') {
                 const linkedSyncCode = await window.lookupCloudAccountPlant(userObj);
                 if (linkedSyncCode) {
@@ -2646,7 +2735,10 @@
                 }
             }
 
+            await ensurePlantSubscriptionInitialized();
             applyRoleUI();
+            const access = evaluateSubscriptionAccess();
+
             if (!plantProfile.isConfigured || !plantProfile.name || !plantProfile.syncCode) {
                 openSetupWizard();
                 if (userObj.name) document.getElementById('wiz-owner-name').value = userObj.name;
@@ -2655,6 +2747,9 @@
                 switchTab('daily');
                 if (typeof window.startFirebaseRoomListener === 'function') {
                     window.startFirebaseRoomListener(plantProfile.syncCode);
+                }
+                if (!access.allowed) {
+                    showToast('🔒 Free Trial પૂરો થયો છે: Daily Entry & Backup ચાલુ છે, બાકી Paid Only છે.', 'info');
                 }
             }
         }
@@ -2765,7 +2860,9 @@
                 try { localStorage.removeItem(prevStorageKey); } catch (err) {}
             }
             plantProfile.ownerAccountKey = newStorageKey;
+            await ensurePlantSubscriptionInitialized();
             persistData();
+            applyRoleUI();
             if (plantProfile.isConfigured && typeof window.registerUserPlantInCloud === 'function') {
                 await window.registerUserPlantInCloud(currentUserAccount, plantProfile);
             }
@@ -2780,6 +2877,7 @@
                 isAdminMode = false;
                 resetInMemoryPlantState();
                 applyRoleUI();
+                closeSubscriptionModal();
                 if (typeof window.firebaseSignOutUser === 'function') window.firebaseSignOutUser();
                 openAuthScreen();
             });
@@ -2805,7 +2903,7 @@
             m.classList.remove('hidden'); m.classList.add('flex');
         }
         function closeSetupWizard() { const m = document.getElementById('setup-wizard-modal'); if (m) { m.classList.add('hidden'); m.classList.remove('flex'); } }
-        function completeFirstTimeSetup(e) {
+        async function completeFirstTimeSetup(e) {
             e.preventDefault();
             const pName = document.getElementById('wiz-plant-name').value.trim(), cleanCode = sanitizeRoomCode(document.getElementById('wiz-sync-code').value), pin = document.getElementById('wiz-admin-pin').value.trim() || '1234';
             if (!pName || !cleanCode) return;
@@ -2819,13 +2917,19 @@
             plantProfile.address = document.getElementById('wiz-address').value.trim();
             plantProfile.syncCode = cleanCode; plantProfile.adminPin = pin;
             plantProfile.ownerAccountKey = getAccountStorageKey();
-            ensurePlantSubscriptionInitialized();
+            await ensurePlantSubscriptionInitialized();
             isAdminMode = true; persistData(); closeSetupWizard(); applyRoleUI();
             if (typeof window.registerUserPlantInCloud === 'function') {
                 window.registerUserPlantInCloud(currentUserAccount, plantProfile);
             }
             if (typeof window.startFirebaseRoomListener === 'function') window.startFirebaseRoomListener(cleanCode);
-            showToast(`🎉 ${pName} તૈયાર થઈ ગયું છે!`);
+            switchTab('daily');
+            const access = evaluateSubscriptionAccess();
+            if (!access.allowed) {
+                showToast(`🎉 ${pName} તૈયાર છે! Daily Entry & Backup ચાલુ છે (બાકી સર્વિસ Paid Only છે).`, 'info');
+            } else {
+                showToast(`🎉 ${pName} તૈયાર થઈ ગયું છે!`);
+            }
         }
         function restoreBackupFromWizard(event) { directLoginWithOldBackup(event); }
         function getFormattedPlantContacts() {
@@ -2934,6 +3038,10 @@
             if (isDemoMode && ['billing', 'billhistory', 'hisab', 'settings', 'superadmin'].includes(tabName)) { blockIfDemoBilling('Main Billing & Hisab'); return; }
             if (tabName === 'superadmin' && !isCurrentUserSuperAdmin()) { showToast('Access Denied: Master Super Admin Only!', 'error'); return; }
             if (['settings', 'hisab'].includes(tabName) && !isAdminMode) { showToast('Owner Admin PIN જરૂરી છે!', 'error'); handleRoleToggle(); return; }
+
+            activeCurrentTab = tabName;
+            const isLockedPaidOnly = isViewOnlyPaidRestricted(tabName);
+
             const TAB_SUBTITLES = {
                 daily: '📝 Daily Entry (રોજની એન્ટ્રી)',
                 history: '📜 All Supply History (બધી એન્ટ્રી)',
@@ -2953,11 +3061,15 @@
                 superadmin: '👑 Master Super Admin Control'
             };
             const subEl = document.getElementById('current-view-subtitle');
-            if (subEl && TAB_SUBTITLES[tabName]) subEl.textContent = TAB_SUBTITLES[tabName];
+            if (subEl && TAB_SUBTITLES[tabName]) {
+                subEl.textContent = isLockedPaidOnly ? `🔒 Paid Only (View Mode) • ${TAB_SUBTITLES[tabName]}` : TAB_SUBTITLES[tabName];
+            }
             document.getElementById('daily-summary-cards')?.classList.toggle('hidden', tabName !== 'daily');
             ['daily', 'history', 'billhistory', 'cashsale', 'customerlist', 'customers', 'billing', 'payments', 'expenses', 'hisab', 'settings', 'profile', 'about', 'privacy', 'community', 'superadmin'].forEach(t => {
                 document.getElementById(`view-${t}`)?.classList.toggle('hidden', t !== tabName);
             });
+            applyPaidOnlyViewLockState();
+
             if (tabName === 'daily') { renderDailyEntryBoard(); renderTodayEntriesTable(); }
             else if (tabName === 'history') { populateCustomerSelects(); renderAllHistoryTable(); }
             else if (tabName === 'billhistory') { populateBillHistoryFilters(); renderAllMonthlyBillsHistory(); }
@@ -3191,6 +3303,7 @@
         }
         function saveFullCashSale(e) {
             e.preventDefault();
+            if (blockIfPaidOnlyRestricted('Plant Cash Sale Register')) return;
             const date = (isAdminMode || isDemoMode) ? (document.getElementById('full-cash-date').value || getTodayStr()) : getTodayStr();
             const type = document.getElementById('full-cash-type').value, qty = parseFloat(document.getElementById('full-cash-qty').value) || 0, rate = parseFloat(document.getElementById('full-cash-rate').value) || 0, amount = parseFloat(document.getElementById('full-cash-amount').value) || (qty * rate);
             if (qty <= 0 || amount <= 0) return;
@@ -3199,6 +3312,7 @@
             showToast(`💵 ₹${amount} રોકડ વેચાણ સેવ થઈ ગયું!`);
         }
         function deleteCashSale(id) {
+            if (blockIfPaidOnlyRestricted('Delete Cash Sale')) return;
             if (!isAdminMode && !isDemoMode) { handleRoleToggle(); return; }
             showConfirm('Delete Cash Sale?', 'ડિલીટ કરવું છે?', () => { cashSales = cashSales.filter(cs => cs.id !== id); persistData(); window.refreshAllViews(); });
         }
@@ -3222,6 +3336,7 @@
         }
         function saveCustomer(e) {
             e.preventDefault();
+            if (blockIfPaidOnlyRestricted('Add / Edit Customer')) return;
             const id = document.getElementById('cust-id').value;
             if (id && !isAdminMode && !isDemoMode) { handleRoleToggle(); return; }
             let name = document.getElementById('cust-name').value.trim();
@@ -3242,6 +3357,7 @@
             persistData(); resetCustomerForm(); window.refreshAllViews();
         }
         function editCustomer(id) {
+            if (blockIfPaidOnlyRestricted('Edit Customer')) return;
             if (!isAdminMode && !isDemoMode) { handleRoleToggle(); return; }
             const c = customers.find(x => x.id === id); if (!c) return;
             document.getElementById('cust-id').value = c.id;
@@ -3253,6 +3369,7 @@
             switchTab('customers');
         }
         function deleteCustomer(id) {
+            if (blockIfPaidOnlyRestricted('Delete Customer')) return;
             if (!isAdminMode && !isDemoMode) { handleRoleToggle(); return; }
             showConfirm('Delete Customer?', 'ગ્રાહક ડિલીટ કરવો છે?', () => { customers = customers.filter(c => c.id !== id); persistData(); window.refreshAllViews(); });
         }
@@ -3267,6 +3384,7 @@
 
         // Export ALL existing customers in CSV Form
         function downloadCustomerExcelForm() {
+            if (blockIfPaidOnlyRestricted('Customer Excel Download')) return;
             ensureAllCustomerNumbers();
             const headers = ['Customer No', 'Company / Customer Name*', 'Contact Person', 'WhatsApp Mobile*', 'Email ID', 'Billing Type (GST/NON_GST)', 'GSTIN', 'Supply Type (JAR/LITRE/BOTH)', 'Rate Jar', 'Rate Litre', 'Opening Bal', 'Address'];
             const rows = customers.map(c => [
@@ -3284,6 +3402,7 @@
 
         // Import CSV with Duplicate Prevention
         function importCustomerExcelForm(event) {
+            if (blockIfPaidOnlyRestricted('Customer Excel Upload')) { event.target.value = ''; return; }
             const file = event.target.files[0]; if (!file) return;
             const reader = new FileReader();
             reader.onload = function(e) {
@@ -3374,12 +3493,23 @@
             el.value = ''; persistData(); window.refreshAllViews(); showToast(`${cust.custNo} ${cust.name}: ${qty} ${type} સેવ થઈ!`);
         }
 
+        function sendDailyWhatsApp(customerId) {
+            const cust = customers.find(c => c.id === customerId); if (!cust) return;
+            const dateStr = (isAdminMode || isDemoMode) ? (document.getElementById('entry-date')?.value || getTodayStr()) : getTodayStr();
+            const dayE = entries.filter(e => e.customerId === customerId && e.date === dateStr);
+            const tJar = dayE.filter(e => e.type === 'JAR').reduce((s, e) => s + (parseFloat(e.qty) || 0), 0);
+            const tLit = dayE.filter(e => e.type === 'LITRE').reduce((s, e) => s + (parseFloat(e.qty) || 0), 0);
+            const msg = `*💧 ${plantProfile.name || 'RO Plant'} - Delivery Update*\nDate: *${formatDisplayDate(dateStr)}*\nCustomer: *${cust.name} (${cust.custNo || ''})*\n20L Jar: *${tJar}*\nLitre: *${tLit} L*\nThank you!`;
+            window.open(`https://wa.me/${cleanPhoneForWhatsApp(cust.phone)}?text=${encodeURIComponent(msg)}`, '_blank');
+        }
+
         function deleteEntry(id) {
             if (!isAdminMode && !isDemoMode) { handleRoleToggle(); return; }
             showConfirm('Delete Entry?', 'એન્ટ્રી ડિલીટ કરવી છે?', () => { entries = entries.filter(e => e.id !== id); persistData(); window.refreshAllViews(); });
         }
 
         function openEditEntryModal(id) {
+            if (activeCurrentTab !== 'daily' && blockIfPaidOnlyRestricted('Edit Supply History')) return;
             const ent = entries.find(e => e.id === id); if (!ent) return;
             const cs = document.getElementById('edit-ent-customer');
             cs.innerHTML = customers.map(c => `<option value="${c.id}">[${c.custNo || ''}] ${c.name}</option>`).join('');
@@ -3449,6 +3579,7 @@
             });
         }
         function downloadHistoryReportCSV() {
+            if (blockIfPaidOnlyRestricted('Supply History CSV Download')) return;
             const list = getFilteredHistoryEntries(); if (!list.length) return;
             const csv = '\uFEFF"Date","Cust No","Customer","Type","Qty","Rate","Total"\n' + list.map(e => { const c = customers.find(x => x.id === e.customerId); return `"${formatDisplayDate(e.date)}","${c?.custNo || ''}","${c ? c.name : ''}","${e.type}","${e.qty}","${e.rate}","${getEntryBilledAmount(e).toFixed(2)}"`; }).join('\n');
             const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8;' })); a.download = `${sanitizeFilePrefix(plantProfile.name)}_History.csv`; a.click();
@@ -3516,10 +3647,10 @@
                 </tr>`;
             });
         }
-        function openBillPdfFromHistory(cid, m) { if (blockIfDemoBilling('Monthly Bill PDF')) return; switchTab('billing'); document.getElementById('bill-customer-select').value = cid; document.getElementById('bill-month-select').value = m; generateMonthlyBill(); }
-        function printBillFromHistory(cid, m) { if (blockIfDemoBilling('Print A4 Bill')) return; openBillPdfFromHistory(cid, m); setTimeout(() => printA4Invoice(), 300); }
-        function sendBillWhatsAppFromHistory(cid, m) { if (blockIfDemoBilling('WhatsApp Bill')) return; openBillPdfFromHistory(cid, m); sendMonthlyBillWhatsApp(); }
-        function sendBillEmailFromHistory(cid, m) { if (blockIfDemoBilling('Email Bill')) return; openBillPdfFromHistory(cid, m); sendMonthlyBillEmail(); }
+        function openBillPdfFromHistory(cid, m) { if (blockIfPaidOnlyRestricted('Monthly Bill PDF')) return; if (blockIfDemoBilling('Monthly Bill PDF')) return; switchTab('billing'); document.getElementById('bill-customer-select').value = cid; document.getElementById('bill-month-select').value = m; generateMonthlyBill(); }
+        function printBillFromHistory(cid, m) { if (blockIfPaidOnlyRestricted('Print A4 Bill')) return; if (blockIfDemoBilling('Print A4 Bill')) return; openBillPdfFromHistory(cid, m); setTimeout(() => printA4Invoice(), 300); }
+        function sendBillWhatsAppFromHistory(cid, m) { if (blockIfPaidOnlyRestricted('WhatsApp Bill')) return; if (blockIfDemoBilling('WhatsApp Bill')) return; openBillPdfFromHistory(cid, m); sendMonthlyBillWhatsApp(); }
+        function sendBillEmailFromHistory(cid, m) { if (blockIfPaidOnlyRestricted('Email Bill')) return; if (blockIfDemoBilling('Email Bill')) return; openBillPdfFromHistory(cid, m); sendMonthlyBillEmail(); }
         function filterBillCustomerDropdown() {
             const b = document.getElementById('bill-customer-select');
             if (!b) return;
@@ -3610,9 +3741,10 @@
             pw.classList.remove('hidden'); ab.classList.remove('hidden'); ab.classList.add('flex');
         }
 
-        function printA4Invoice() { window.print(); }
+        function printA4Invoice() { if (blockIfPaidOnlyRestricted('Print A4 Bill')) return; window.print(); }
 
         async function directPrinterPrint() {
+            if (blockIfPaidOnlyRestricted('Direct Wi-Fi / Bluetooth Print')) return;
             const el = document.getElementById('printable-invoice');
             if (!el) return;
             if (navigator.bluetooth && currentBillSummary) {
@@ -3638,21 +3770,25 @@
         }
 
         function sendMonthlyBillWhatsApp() {
+            if (blockIfPaidOnlyRestricted('WhatsApp Monthly Bill')) return;
             if (!currentBillSummary) return; const b = currentBillSummary;
             const msg = `*🧾 ${b.isGst ? 'GST INVOICE' : 'MONTHLY BILL'} - ${plantProfile.name || 'RO Plant'}*\nCust No: *${b.cust.custNo}*\nMonth: *${b.monthLabel}*\nCustomer: *${b.cust.name}*\nCurrent Bill: *₹${b.curTot.toFixed(2)}*\nPrevious Pending: ₹${b.prevBal.toFixed(2)}\nPaid: - ₹${b.paid.toFixed(2)}\n*Net Payable: ₹${b.net.toFixed(2)}*`;
             window.open(`https://wa.me/${cleanPhoneForWhatsApp(b.cust.phone)}?text=${encodeURIComponent(msg)}`, '_blank');
         }
         function sendMonthlyBillEmail() {
+            if (blockIfPaidOnlyRestricted('Email Monthly Bill')) return;
             if (!currentBillSummary) return; const b = currentBillSummary;
             window.open(`mailto:${encodeURIComponent(b.cust.email || '')}?subject=${encodeURIComponent(`Water Bill (${b.cust.custNo}) - ${b.monthLabel}`)}&body=${encodeURIComponent(`Net Payable: ₹${b.net.toFixed(2)}`)}`, '_blank');
         }
         function downloadBillAsImage() {
+            if (blockIfPaidOnlyRestricted('Download A4 PNG Bill')) return;
             const el = document.getElementById('printable-invoice'); if (!el || typeof html2canvas === 'undefined') return;
             html2canvas(el, { scale: 2, backgroundColor: '#ffffff' }).then(c => { const a = document.createElement('a'); a.download = `${currentBillSummary?.cust?.custNo || ''}_${currentBillSummary?.invNum || 'Bill'}_A4.png`; a.href = c.toDataURL('image/png'); a.click(); });
         }
 
         function savePayment(e) {
             e.preventDefault();
+            if (blockIfPaidOnlyRestricted('Payment Jama')) return;
             const cid = document.getElementById('pay-customer-select').value, d = (isAdminMode || isDemoMode) ? document.getElementById('pay-date').value : getTodayStr(), amt = parseFloat(document.getElementById('pay-amount').value);
             if (!cid || !amt || amt <= 0) return;
             payments.push({ id: 'pay_' + Date.now(), customerId: cid, date: d, amount: amt, mode: document.getElementById('pay-mode').value, note: document.getElementById('pay-note').value.trim() });
@@ -3660,6 +3796,7 @@
             showToast(`✅ ₹${amt} પેમેન્ટ જમા થઈ ગયું!`);
         }
         function deletePayment(id) {
+            if (blockIfPaidOnlyRestricted('Delete Payment')) return;
             if (!isAdminMode && !isDemoMode) { handleRoleToggle(); return; }
             showConfirm('Delete Payment?', 'ડિલીટ કરવું છે?', () => { payments = payments.filter(p => p.id !== id); persistData(); window.refreshAllViews(); });
         }
@@ -3675,6 +3812,7 @@
 
         function saveExpense(e) {
             e.preventDefault();
+            if (blockIfPaidOnlyRestricted('Plant Kharcho')) return;
             const d = (isAdminMode || isDemoMode) ? document.getElementById('exp-date').value : getTodayStr(), amt = parseFloat(document.getElementById('exp-amount').value);
             if (!amt || amt <= 0) return;
             expenses.push({ id: 'exp_' + Date.now(), date: d, category: document.getElementById('exp-category').value, amount: amt, mode: document.getElementById('exp-mode').value, note: document.getElementById('exp-note').value.trim() });
@@ -3682,6 +3820,7 @@
             showToast(`🛠️ ₹${amt} ખર્ચ સેવ થઈ ગયો!`);
         }
         function deleteExpense(id) {
+            if (blockIfPaidOnlyRestricted('Delete Expense')) return;
             if (!isAdminMode && !isDemoMode) { handleRoleToggle(); return; }
             showConfirm('Delete Expense?', 'ડિલીટ કરવું છે?', () => { expenses = expenses.filter(x => x.id !== id); persistData(); window.refreshAllViews(); });
         }
@@ -3752,6 +3891,7 @@
         }
 
         function handleBrandImageUpload(event, type) {
+            if (blockIfPaidOnlyRestricted('Logo / QR Upload')) { event.target.value = ''; return; }
             const file = event.target.files[0]; if (!file) return;
             const reader = new FileReader();
             reader.onload = function(e) {
@@ -3769,7 +3909,7 @@
             };
             reader.readAsDataURL(file);
         }
-        function clearBrandImage(type) { if (type === 'logo') plantProfile.logoData = ''; else plantProfile.qrData = ''; persistData(); window.refreshAllViews(); loadSettingsForm(); }
+        function clearBrandImage(type) { if (blockIfPaidOnlyRestricted('Clear Image')) return; if (type === 'logo') plantProfile.logoData = ''; else plantProfile.qrData = ''; persistData(); window.refreshAllViews(); loadSettingsForm(); }
 
         function loadSettingsForm() {
             document.getElementById('set-admin-pin').value = plantProfile.adminPin || '1234';
@@ -3796,6 +3936,7 @@
 
         function savePlantProfile(e) {
             e.preventDefault(); if (!isAdminMode) return;
+            if (blockIfPaidOnlyRestricted('Save Plant Settings')) return;
             const pin = document.getElementById('set-admin-pin').value.trim();
             if (pin.length >= 4) plantProfile.adminPin = pin;
             plantProfile.isConfigured = true;
@@ -3837,10 +3978,12 @@
         function restoreBackup(e) { directLoginWithOldBackup(e); }
         function clearAllDataConfirm() {
             if (!isAdminMode) return;
-            showConfirm('Reset All Data?', 'બધો ડેટા ભૂંસાઈ જશે. શું તમે ચોક્કસ છો?', () => {
+            showConfirm('Reset All Data?', 'બધો ડેટા ભૂંસાઈ જશે (નોંધ: તમારો 7-Day Free Trial ફરીથી શરૂ નહીં થાય). શું તમે ચોક્કસ છો?', () => {
+                const preservedSub = plantProfile.subscription || null;
                 customers = []; entries = []; payments = []; cashSales = []; expenses = [];
-                plantProfile.isConfigured = false; plantProfile.name = ''; plantProfile.syncCode = '';
-                window.saveLocalOnly(); window.refreshAllViews(); openSetupWizard();
+                plantProfile = { ...getBlankPlantProfile(), subscription: preservedSub };
+                window.saveLocalOnly(); window.refreshAllViews();
+                openSetupWizard();
             });
         }
 
@@ -3853,7 +3996,7 @@
             renderPaymentsTable(); renderExpensesTable(); renderOwnerHisab();
         };
 
-        window.addEventListener('DOMContentLoaded', () => {
+        window.addEventListener('DOMContentLoaded', async () => {
             loadSuperAdminConfig();
             try {
                 const cachedUsers = localStorage.getItem(REGISTERED_USERS_CACHE_KEY);
@@ -3866,10 +4009,26 @@
             ['entry-date', 'pay-date', 'full-cash-date', 'exp-date', 'bill-date-input', 'hisab-day-input'].forEach(id => { const el = document.getElementById(id); if (el) el.value = today; });
             ['exp-filter-month', 'bill-month-select', 'hisab-month-input'].forEach(id => { const el = document.getElementById(id); if (el) el.value = curMonth; });
             document.getElementById('cust-number').value = getNextCustomerNumber();
-            applyRoleUI(); switchTab('daily');
-            if (!currentUserAccount) openAuthScreen();
-            else if (!plantProfile.isConfigured || !plantProfile.name || !plantProfile.syncCode) openSetupWizard();
-            else updateSubscriptionUIAndGate();
+
+            if (currentUserAccount) {
+                await ensurePlantSubscriptionInitialized();
+            }
+
+            applyRoleUI();
+            const access = evaluateSubscriptionAccess();
+            if (!currentUserAccount) {
+                switchTab('daily');
+                openAuthScreen();
+            } else if (!plantProfile.isConfigured || !plantProfile.name || !plantProfile.syncCode) {
+                switchTab('daily');
+                openSetupWizard();
+            } else {
+                switchTab('daily');
+                updateSubscriptionUIAndGate();
+                if (!access.allowed) {
+                    showToast('🔒 Free Trial પૂરો થયો છે: Daily Entry & Backup ચાલુ છે, બાકી Paid Only છે.', 'info');
+                }
+            }
         });
     </script>
 
@@ -4016,6 +4175,38 @@
             } catch (err) { setSyncBadge(false, 'Sync Failed', `${err.code || err.message}`); }
         };
 
+        window.saveTrialClaimCloud = async function(lookupIds, subRecord) {
+            if (!db || !Array.isArray(lookupIds)) return;
+            for (const id of lookupIds) {
+                try {
+                    await setDoc(doc(db, 'saas_trial_claims', id), {
+                        lookupId: id,
+                        planStatus: subRecord.status || 'trial',
+                        planId: subRecord.planId || 'FREE_TRIAL_7D',
+                        planName: subRecord.planName || '7-Day Free Trial',
+                        startedAt: subRecord.startedAt || Date.now(),
+                        expiresAt: subRecord.expiresAt || Date.now(),
+                        hasPaidBefore: !!subRecord.hasPaidBefore,
+                        paymentHistory: subRecord.paymentHistory || [],
+                        updatedAt: Date.now()
+                    }, { merge: true });
+                } catch (e) {}
+            }
+        };
+
+        window.fetchTrialClaimCloud = async function(lookupIds) {
+            if (!db || !Array.isArray(lookupIds)) return null;
+            for (const id of lookupIds) {
+                try {
+                    const snap = await getDocFromServer(doc(db, 'saas_trial_claims', id));
+                    if (snap.exists() && snap.data()?.expiresAt) {
+                        return snap.data();
+                    }
+                } catch (e) {}
+            }
+            return null;
+        };
+
         window.registerUserPlantInCloud = async function(userObj, profileObj) {
             if (!db || !userObj || !profileObj?.syncCode) return;
             const lookupIds = window.getAllAccountLookupIds(userObj, profileObj);
@@ -4108,8 +4299,12 @@
                 }
                 try { await signInAnonymously(auth); } catch (e) {}
             }
-            if (!window.isDemoMode && currentUserAccount && plantProfile?.syncCode) {
-                window.startFirebaseRoomListener(plantProfile.syncCode);
+            if (!window.isDemoMode && currentUserAccount) {
+                await ensurePlantSubscriptionInitialized();
+                updateSubscriptionUIAndGate();
+                if (plantProfile?.syncCode) {
+                    window.startFirebaseRoomListener(plantProfile.syncCode);
+                }
             }
         };
 
@@ -4117,3 +4312,4 @@
     </script>
 </body>
 </html>
+```
