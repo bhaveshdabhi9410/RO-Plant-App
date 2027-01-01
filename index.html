@@ -15,6 +15,7 @@
       }
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <style>
@@ -234,6 +235,98 @@
         <div id="recaptcha-container"></div>
     </div>
 
+    <!-- Subscription Plans & Razorpay Paywall Modal -->
+    <div id="subscription-modal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-50 hidden items-center justify-center p-4 overflow-y-auto">
+        <div class="bg-white rounded-3xl max-w-3xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 my-auto">
+            <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-4 mb-5">
+                <div>
+                    <span id="sub-modal-badge" class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-amber-100 text-amber-900 uppercase">Subscription & Plans</span>
+                    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">RO Plant SaaS Pro Plans (પ્લાન પસંદ કરો)</h2>
+                    <p id="sub-modal-status-text" class="text-xs text-slate-600 mt-0.5">7-Day Free Trial • ત્યારબાદ તમારી પસંદગીનો પ્લાન લઈને અનલિમિટેડ ઉપયોગ કરો.</p>
+                </div>
+                <button type="button" id="sub-modal-close-btn" onclick="closeSubscriptionModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">✕</button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-5">
+                <!-- Plan 1: 1 Month -->
+                <div class="rounded-2xl border-2 border-slate-200 p-5 flex flex-col justify-between bg-slate-50/60 hover:border-sky-500 transition">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-slate-200 text-slate-700 uppercase">Starter Monthly</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-2">1 Month Plan</h3>
+                        <div class="mt-2 flex items-baseline gap-1">
+                            <span class="text-3xl font-extrabold text-sky-900">₹49</span>
+                            <span class="text-xs text-slate-500 font-semibold">/ 30 Days</span>
+                        </div>
+                        <ul class="mt-4 space-y-2 text-xs text-slate-600">
+                            <li>✅ Unlimited Daily Jar/Litre Entry</li>
+                            <li>✅ GST & Non-GST A4 Monthly Bills</li>
+                            <li>✅ WhatsApp Delivery SMS & PDF</li>
+                            <li>✅ PC + Mobile Cloud Sync</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="initiateRazorpayPlan('MONTHLY_49')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-extrabold text-sm shadow transition">
+                        💳 Pay ₹49 (1 Month)
+                    </button>
+                </div>
+
+                <!-- Plan 2: 6 Months -->
+                <div class="rounded-2xl border-2 border-indigo-300 p-5 flex flex-col justify-between bg-indigo-50/40 hover:border-indigo-600 transition">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-indigo-100 text-indigo-800 uppercase">Popular 6 Months</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-2">6 Months Plan</h3>
+                        <div class="mt-2 flex items-baseline gap-1">
+                            <span class="text-3xl font-extrabold text-indigo-900">₹249</span>
+                            <span class="text-xs text-slate-500 font-semibold">/ 180 Days</span>
+                        </div>
+                        <p class="text-[11px] text-emerald-700 font-bold mt-1">Save ₹45 vs Monthly!</p>
+                        <ul class="mt-3 space-y-2 text-xs text-slate-600">
+                            <li>✅ All Pro Features Unlocked</li>
+                            <li>✅ Owner Hisab & Profit Report</li>
+                            <li>✅ Direct Wi-Fi / Bluetooth Print</li>
+                            <li>✅ Priority Cloud Backup</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="initiateRazorpayPlan('HALFYEAR_249')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-indigo-700 hover:bg-indigo-800 text-white font-extrabold text-sm shadow transition">
+                        💳 Pay ₹249 (6 Months)
+                    </button>
+                </div>
+
+                <!-- Plan 3: 12 Months + 1 Month Free -->
+                <div class="rounded-2xl border-2 border-emerald-500 p-5 flex flex-col justify-between bg-gradient-to-b from-emerald-50 to-white relative shadow-md">
+                    <span class="absolute -top-3 right-4 px-3 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-600 text-white uppercase shadow">🎁 +1 Month Free</span>
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold bg-emerald-100 text-emerald-800 uppercase">Best Value Yearly</span>
+                        <h3 class="text-lg font-extrabold text-slate-900 mt-2">12 Months Plan</h3>
+                        <div class="mt-2 flex items-baseline gap-1">
+                            <span class="text-3xl font-extrabold text-emerald-800">₹549</span>
+                            <span class="text-xs text-slate-500 font-semibold">/ Year</span>
+                        </div>
+                        <p id="yearly-bonus-note" class="text-[11px] font-extrabold text-amber-800 bg-amber-100 px-2 py-1 rounded-lg mt-1.5">
+                            🎉 First-Time Offer: 12 + 1 = 13 Months (395 Days)!
+                        </p>
+                        <ul class="mt-3 space-y-2 text-xs text-slate-600">
+                            <li>✅ 13 Months Access on 1st Payment</li>
+                            <li>✅ Complete White-Label Branding</li>
+                            <li>✅ Unlimited Customers & Invoices</li>
+                            <li>✅ 24/7 Cloud Sync & Support</li>
+                        </ul>
+                    </div>
+                    <button type="button" onclick="initiateRazorpayPlan('YEARLY_549')" class="mt-5 w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-lg transition">
+                        💳 Pay ₹549 (12+1 Months)
+                    </button>
+                </div>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs">
+                <span class="text-slate-600">🔒 100% Secure Payment via <strong>Razorpay (UPI / GPay / PhonePe / Card)</strong></span>
+                <div class="flex items-center gap-2">
+                    <button type="button" onclick="downloadBackup()" class="px-3 py-1.5 rounded-lg bg-white border border-slate-300 font-bold text-slate-700 hover:bg-slate-100">⬇️ Download Backup</button>
+                    <button type="button" onclick="closeSubscriptionModal(); enterDemoMode();" class="px-3 py-1.5 rounded-lg bg-amber-100 border border-amber-300 font-bold text-amber-900">🎭 Try Demo</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- First-Time New Plant Setup Wizard Modal -->
     <div id="setup-wizard-modal" class="fixed inset-0 bg-slate-950/85 backdrop-blur-xs z-50 hidden items-center justify-center p-4 overflow-y-auto">
         <div class="bg-white rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl border border-slate-200 my-auto">
@@ -394,25 +487,14 @@
                         <span>⚙️</span><span>Plant Profile, Logo, PIN & Sync</span>
                     </button>
 
-                    <div class="my-1.5 border-t border-slate-100"></div>
-
-                    <button onclick="closeAppMenu(); toggleDemoModeFromMenu();" class="w-full text-left px-4 py-2 text-xs font-extrabold text-amber-800 bg-amber-50/80 hover:bg-amber-100 flex items-center gap-3">
-                        <span>🎭</span><span id="menu-demo-toggle-label">Try Demo Customer Mode</span>
+                    <button onclick="closeAppMenu(); openSubscriptionModal(false);" class="w-full text-left px-4 py-2.5 text-sm font-extrabold text-emerald-800 bg-emerald-50/80 hover:bg-emerald-100 flex items-center justify-between gap-2 border-y border-emerald-100">
+                        <span class="flex items-center gap-3"><span>💎</span><span>My Plan & Subscription</span></span>
+                        <span id="menu-plan-status-pill" class="text-[10px] px-2 py-0.5 rounded-full bg-emerald-600 text-white">7D Trial</span>
                     </button>
 
-                    <button onclick="closeAppMenu(); openSetupWizard();" class="w-full text-left px-4 py-2 text-xs font-bold text-sky-800 hover:bg-sky-50 flex items-center gap-3">
-                        <span>🚀</span><span>New Plant Setup / Switch Plant</span>
+                    <button onclick="selectMenuTab('superadmin')" id="tab-superadmin" class="super-admin-only-el hidden w-full text-left px-4 py-2.5 text-sm font-extrabold text-purple-900 bg-purple-100/80 hover:bg-purple-200 flex items-center gap-3">
+                        <span>👑</span><span>Super Admin VIP Free Control</span>
                     </button>
-                    <button onclick="closeAppMenu(); exportCSV();" class="admin-only-el hidden w-full text-left px-4 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-50 flex items-center gap-3">
-                        <span>📊</span><span>Export Excel (.CSV)</span>
-                    </button>
-                    <button onclick="closeAppMenu(); downloadBackup();" class="w-full text-left px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-3">
-                        <span>⬇️</span><span>Backup Data (.JSON)</span>
-                    </button>
-                    <label class="w-full text-left px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50 flex items-center gap-3 cursor-pointer">
-                        <span>⬆️</span><span>Restore Backup (.JSON)</span>
-                        <input type="file" id="restore-file-input" accept=".json" onchange="restoreBackup(event)" class="hidden">
-                    </label>
 
                     <div class="my-1.5 border-t border-slate-100"></div>
 
@@ -429,6 +511,16 @@
             </div>
         </div>
     </header>
+
+    <!-- Subscription Trial / Plan Status Banner -->
+    <div id="subscription-status-banner" class="hidden bg-gradient-to-r from-indigo-900 via-sky-900 to-teal-900 text-white px-4 py-2 text-xs font-semibold no-print">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <span id="sub-banner-message">🎁 7-Day Free Trial Active</span>
+            <button type="button" onclick="openSubscriptionModal(false)" class="px-3.5 py-1 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-950 font-extrabold text-xs shadow">
+                💎 Upgrade Plan (₹49 / ₹249 / ₹549)
+            </button>
+        </div>
+    </div>
 
     <!-- Demo Mode Top Alert Bar -->
     <div id="demo-mode-banner" class="hidden bg-amber-400 text-slate-950 px-4 py-2 text-xs font-bold shadow-xs no-print">
@@ -1262,6 +1354,68 @@
             </div>
         </section>
 
+        <!-- TAB 15: SUPER ADMIN VIP FREE ACCESS CONTROL (MASTER OWNER ONLY) -->
+        <section id="view-superadmin" class="hidden space-y-6">
+            <div class="bg-white rounded-2xl p-6 shadow-xs border-2 border-purple-300 max-w-4xl mx-auto space-y-6">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-purple-100 pb-4">
+                    <div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-extrabold bg-purple-100 text-purple-900 uppercase">👑 Master Super Admin (8488868383)</span>
+                        <h2 class="text-xl font-extrabold text-slate-900 mt-1">Free Lifetime VIP Access & Razorpay Key Control</h2>
+                        <p class="text-xs text-slate-500 mt-0.5">અહીં ઉમેરેલા મોબાઈલ નંબર અથવા Sync ID વાળા એકાઉન્ટને ક્યારેય પેમેન્ટ નહીં કરવું પડે (Lifetime Free).</p>
+                    </div>
+                    <button onclick="switchTab('daily')" class="self-start sm:self-auto px-4 py-2 rounded-xl bg-slate-100 text-xs font-bold">← Back</button>
+                </div>
+
+                <!-- Razorpay Key Config -->
+                <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 space-y-3">
+                    <p class="text-xs font-extrabold text-sky-950">💳 Razorpay Live / Test Key ID Setting</p>
+                    <div class="flex flex-col sm:flex-row gap-2">
+                        <input type="text" id="sa-razorpay-key" placeholder="rzp_live_xxxxxxxxxxxx or rzp_test_xxxxxxxxxxxx" class="w-full px-3.5 py-2 rounded-xl border border-sky-300 bg-white font-mono text-xs font-bold">
+                        <button type="button" onclick="saveSuperAdminConfig()" class="shrink-0 px-5 py-2 rounded-xl bg-sky-700 hover:bg-sky-800 text-white text-xs font-extrabold shadow">
+                            💾 Save Razorpay Key
+                        </button>
+                    </div>
+                    <p class="text-[11px] text-sky-700">Razorpay Dashboard માંથી Live Key ID મળે એટલે અહીં પેસ્ટ કરીને Save કરો — ગ્રાહકોના પેમેન્ટ સીધા તમારા બેંક ખાતામાં આવવા લાગશે.</p>
+                </div>
+
+                <!-- Add New VIP Free Number -->
+                <div class="bg-purple-50/70 border border-purple-200 rounded-2xl p-4 space-y-3">
+                    <h3 class="text-sm font-extrabold text-purple-950">➕ Add New Free Lifetime Mobile Number (નવો Free નંબર ઉમેરો)</h3>
+                    <form onsubmit="addVipFreeNumber(event)" class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Mobile Number (10 Digits) *</label>
+                            <input type="tel" id="sa-new-vip-phone" maxlength="10" inputmode="numeric" required placeholder="e.g. 9825012345" class="w-full px-3.5 py-2 rounded-xl border border-purple-300 bg-white font-mono font-bold text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-700 mb-1">Name / Relation (કોનું એકાઉન્ટ છે)</label>
+                            <input type="text" id="sa-new-vip-label" placeholder="e.g. Brother / Friend Plant" class="w-full px-3.5 py-2 rounded-xl border border-purple-300 bg-white text-sm">
+                        </div>
+                        <button type="submit" class="py-2.5 px-4 rounded-xl bg-purple-700 hover:bg-purple-800 text-white font-extrabold text-xs shadow">
+                            ✅ Grant Lifetime Free
+                        </button>
+                    </form>
+                </div>
+
+                <!-- List of VIP Numbers -->
+                <div>
+                    <h3 class="text-sm font-extrabold text-slate-800 mb-2">📋 Active Lifetime Free VIP Numbers List</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-slate-200 text-xs font-semibold text-slate-500 uppercase bg-slate-50">
+                                    <th class="py-2.5 px-4">Mobile Number</th>
+                                    <th class="py-2.5 px-4">Account Label</th>
+                                    <th class="py-2.5 px-4">Role / Status</th>
+                                    <th class="py-2.5 px-4 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="sa-vip-table-body" class="divide-y divide-slate-100 text-sm"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- Footer -->
@@ -1284,23 +1438,342 @@
     <script>
         const STORAGE_KEY = 'ro_plant_whitelabel_saas_v1';
         const USER_AUTH_KEY = 'ro_plant_saas_user_auth_v1';
+        const SUPER_ADMIN_CONFIG_KEY = 'ro_plant_super_admin_cfg_v1';
+
+        const MASTER_SUPER_ADMIN_PHONE = '8488868383';
+        const DEFAULT_VIP_FREE_LIST = [
+            { phone: '8488868383', label: 'Master Super Admin (Owner)', isMaster: true },
+            { phone: '9558094005', label: 'VIP Family / Brother Free #1', isMaster: false },
+            { phone: '7600687474', label: 'VIP Family / Brother Free #2', isMaster: false },
+            { phone: '7600303057', label: 'VIP Family / Brother Free #3', isMaster: false }
+        ];
+
+        const SUBSCRIPTION_PLANS = {
+            MONTHLY_49: { id: 'MONTHLY_49', name: '1 Month Plan', amountInr: 49, baseDays: 30, firstTimeBonusDays: 0 },
+            HALFYEAR_249: { id: 'HALFYEAR_249', name: '6 Months Plan', amountInr: 249, baseDays: 180, firstTimeBonusDays: 0 },
+            YEARLY_549: { id: 'YEARLY_549', name: '12 Months Plan (+1 Month Free on 1st Pay)', amountInr: 549, baseDays: 365, firstTimeBonusDays: 30 }
+        };
+
+        let superAdminConfig = {
+            razorpayKeyId: 'rzp_test_YourKeyHere',
+            vipNumbers: [...DEFAULT_VIP_FREE_LIST]
+        };
+
         let isAdminMode = false, isDemoMode = false, returnedToAuthFromPrivacy = false;
         let currentUserAccount = null, generatedDemoOtp = '', generatedResetOtp = '';
         let customers = [], entries = [], payments = [], cashSales = [], expenses = [];
         let plantProfile = {
             isConfigured: false, name: '', tagline: 'Pure & Hygienic RO Drinking Water', gst: '', email: '',
             contact1Name: '', contact1Phone: '', contact2Name: '', contact2Phone: '', contact: '', address: '',
-            bankName: '', bankAc: '', bankIfsc: '', upi1: '', upi2: '', bank: '', logoData: '', qrData: '', syncCode: '', adminPin: '1234'
+            bankName: '', bankAc: '', bankIfsc: '', upi1: '', upi2: '', bank: '', logoData: '', qrData: '', syncCode: '', adminPin: '1234',
+            subscription: null
         };
 
-        function getCustomerNumber(cust, index = 0) {
-            if (cust && cust.custNo) return cust.custNo;
-            return `C-${String(index + 1).padStart(3, '0')}`;
+        function normalizeTenDigitPhone(p) {
+            const d = (p || '').replace(/\D/g, '');
+            return d.length >= 10 ? d.slice(-10) : d;
         }
 
-        function ensureAllCustomerNumbers() {
-            customers.forEach((c, idx) => {
-                if (!c.custNo) c.custNo = `C-${String(idx + 1).padStart(3, '0')}`;
+        function loadSuperAdminConfig() {
+            try {
+                const raw = localStorage.getItem(SUPER_ADMIN_CONFIG_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    if (parsed.razorpayKeyId) superAdminConfig.razorpayKeyId = parsed.razorpayKeyId;
+                    if (Array.isArray(parsed.vipNumbers)) {
+                        const map = new Map();
+                        DEFAULT_VIP_FREE_LIST.forEach(item => map.set(item.phone, item));
+                        parsed.vipNumbers.forEach(item => {
+                            const ph = normalizeTenDigitPhone(item.phone);
+                            if (ph.length === 10 && !map.has(ph)) map.set(ph, { phone: ph, label: item.label || 'VIP Free', isMaster: ph === MASTER_SUPER_ADMIN_PHONE });
+                        });
+                        superAdminConfig.vipNumbers = Array.from(map.values());
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function saveSuperAdminConfigToLocalAndCloud() {
+            try { localStorage.setItem(SUPER_ADMIN_CONFIG_KEY, JSON.stringify(superAdminConfig)); } catch (e) {}
+            if (typeof window.pushSuperAdminConfigCloud === 'function') {
+                window.pushSuperAdminConfigCloud(superAdminConfig);
+            }
+        }
+
+        function getActiveUserPhones() {
+            const phones = [];
+            if (currentUserAccount?.phone) phones.push(normalizeTenDigitPhone(currentUserAccount.phone));
+            if (plantProfile?.contact1Phone) phones.push(normalizeTenDigitPhone(plantProfile.contact1Phone));
+            if (plantProfile?.contact2Phone) phones.push(normalizeTenDigitPhone(plantProfile.contact2Phone));
+            return phones.filter(p => p.length === 10);
+        }
+
+        function isCurrentUserSuperAdmin() {
+            if (isDemoMode) return false;
+            return getActiveUserPhones().includes(MASTER_SUPER_ADMIN_PHONE);
+        }
+
+        function isCurrentUserVipFree() {
+            if (isDemoMode) return false;
+            const userPhones = getActiveUserPhones();
+            const vipSet = new Set(superAdminConfig.vipNumbers.map(v => normalizeTenDigitPhone(v.phone)));
+            return userPhones.some(p => vipSet.has(p));
+        }
+
+        function ensurePlantSubscriptionInitialized() {
+            if (isDemoMode) return;
+            if (!plantProfile.subscription || !plantProfile.subscription.expiresAt) {
+                const now = Date.now();
+                const sevenDaysMs = 7 * 24 * 60 * 60 * 1000;
+                plantProfile.subscription = {
+                    status: 'trial',
+                    planId: 'FREE_TRIAL_7D',
+                    planName: '7-Day Free Trial',
+                    startedAt: now,
+                    expiresAt: now + sevenDaysMs,
+                    hasPaidBefore: false,
+                    paymentHistory: []
+                };
+                window.saveLocalOnly();
+            }
+        }
+
+        function evaluateSubscriptionAccess() {
+            if (isDemoMode) return { allowed: true, type: 'DEMO', daysLeft: 999 };
+            if (isCurrentUserSuperAdmin()) return { allowed: true, type: 'SUPER_ADMIN', daysLeft: 99999 };
+            if (isCurrentUserVipFree()) return { allowed: true, type: 'VIP_FREE', daysLeft: 99999 };
+
+            ensurePlantSubscriptionInitialized();
+            const sub = plantProfile.subscription;
+            const now = Date.now();
+            const msLeft = (sub.expiresAt || 0) - now;
+            const daysLeft = Math.max(0, Math.ceil(msLeft / (24 * 60 * 60 * 1000)));
+            return {
+                allowed: msLeft > 0,
+                type: sub.status === 'active' ? 'PAID' : 'TRIAL',
+                daysLeft,
+                planName: sub.planName || '7-Day Free Trial',
+                hasPaidBefore: !!sub.hasPaidBefore
+            };
+        }
+
+        function updateSubscriptionUIAndGate() {
+            const saEls = document.querySelectorAll('.super-admin-only-el');
+            saEls.forEach(el => el.classList.toggle('hidden', !isCurrentUserSuperAdmin()));
+
+            const banner = document.getElementById('subscription-status-banner');
+            const bannerMsg = document.getElementById('sub-banner-message');
+            const menuPill = document.getElementById('menu-plan-status-pill');
+            const bonusNote = document.getElementById('yearly-bonus-note');
+
+            if (isDemoMode) {
+                banner?.classList.add('hidden');
+                return;
+            }
+
+            const access = evaluateSubscriptionAccess();
+            if (bonusNote) {
+                bonusNote.textContent = access.hasPaidBefore
+                    ? '📅 Standard Yearly Plan: 12 Months (365 Days) Access'
+                    : '🎉 First-Time Payment Offer: 12 + 1 = 13 Months (395 Days)!';
+            }
+
+            if (access.type === 'SUPER_ADMIN') {
+                banner?.classList.add('hidden');
+                if (menuPill) { menuPill.textContent = '👑 Master Free'; menuPill.className = 'text-[10px] px-2 py-0.5 rounded-full bg-purple-700 text-white'; }
+                closeSubscriptionModal();
+                return;
+            }
+
+            if (access.type === 'VIP_FREE') {
+                banner?.classList.add('hidden');
+                if (menuPill) { menuPill.textContent = '⭐ VIP Free'; menuPill.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-600 text-white'; }
+                closeSubscriptionModal();
+                return;
+            }
+
+            if (access.allowed) {
+                if (banner && bannerMsg) {
+                    banner.classList.remove('hidden');
+                    bannerMsg.textContent = access.type === 'TRIAL'
+                        ? `🎁 7-Day Free Trial Active: તમારી પાસે ${access.daysLeft} દિવસ બાકી છે.`
+                        : `✅ ${access.planName} Active: ${access.daysLeft} દિવસ બાકી છે.`;
+                }
+                if (menuPill) {
+                    menuPill.textContent = `${access.daysLeft}d Left`;
+                    menuPill.className = 'text-[10px] px-2 py-0.5 rounded-full bg-emerald-600 text-white';
+                }
+            } else {
+                if (banner && bannerMsg) {
+                    banner.classList.remove('hidden');
+                    bannerMsg.textContent = `⚠️ તમારો 7-Day Free Trial / Plan પૂરો થઈ ગયો છે! ચાલુ રાખવા માટે Plan પસંદ કરો.`;
+                }
+                if (menuPill) {
+                    menuPill.textContent = 'Expired';
+                    menuPill.className = 'text-[10px] px-2 py-0.5 rounded-full bg-red-600 text-white';
+                }
+                if (currentUserAccount && plantProfile.isConfigured) {
+                    openSubscriptionModal(true);
+                }
+            }
+        }
+
+        function openSubscriptionModal(forceLock = false) {
+            const m = document.getElementById('subscription-modal');
+            const closeBtn = document.getElementById('sub-modal-close-btn');
+            const statusText = document.getElementById('sub-modal-status-text');
+            if (!m) return;
+
+            const access = evaluateSubscriptionAccess();
+            if (closeBtn) closeBtn.classList.toggle('hidden', forceLock && !access.allowed);
+            if (statusText) {
+                if (!access.allowed) {
+                    statusText.textContent = '⚠️ તમારો 7-Day Free Trial / Plan પૂરો થઈ ગયો છે. નીચેમાંથી પ્લાન પસંદ કરી પેમેન્ટ કરો.';
+                    statusText.className = 'text-xs font-bold text-red-600 mt-0.5';
+                } else if (access.type === 'VIP_FREE' || access.type === 'SUPER_ADMIN') {
+                    statusText.textContent = '🎉 તમારું એકાઉન્ટ Lifetime Free VIP છે! તમારે પેમેન્ટ કરવાની જરૂર નથી.';
+                    statusText.className = 'text-xs font-bold text-emerald-700 mt-0.5';
+                } else {
+                    statusText.textContent = `હાલનો પ્લાન: ${access.planName} (${access.daysLeft} દિવસ બાકી).`;
+                    statusText.className = 'text-xs text-slate-600 mt-0.5';
+                }
+            }
+            m.classList.remove('hidden');
+            m.classList.add('flex');
+        }
+
+        function closeSubscriptionModal() {
+            const m = document.getElementById('subscription-modal');
+            if (m) { m.classList.add('hidden'); m.classList.remove('flex'); }
+        }
+
+        function initiateRazorpayPlan(planKey) {
+            const plan = SUBSCRIPTION_PLANS[planKey];
+            if (!plan) return;
+            ensurePlantSubscriptionInitialized();
+
+            const sub = plantProfile.subscription;
+            const isFirstTimeYearly = (plan.id === 'YEARLY_549' && !sub.hasPaidBefore);
+            const totalDaysToAdd = plan.baseDays + (isFirstTimeYearly ? plan.firstTimeBonusDays : 0);
+
+            const keyId = (superAdminConfig.razorpayKeyId || '').trim();
+            if (!keyId || keyId === 'rzp_test_YourKeyHere' || typeof Razorpay === 'undefined') {
+                showToast('⚠️ Super Admin Panel માં Razorpay Live Key ID સેટ કરો!', 'error');
+                return;
+            }
+
+            const options = {
+                key: keyId,
+                amount: plan.amountInr * 100,
+                currency: 'INR',
+                name: 'RO Plant Management SaaS',
+                description: isFirstTimeYearly ? `${plan.name} (12+1 Months Free)` : plan.name,
+                image: 'https://bhaveshdabhi9410.github.io/RO-Plant-App/icon-512.png',
+                prefill: {
+                    name: currentUserAccount?.name || plantProfile.contact1Name || '',
+                    email: currentUserAccount?.email || plantProfile.email || '',
+                    contact: getActiveUserPhones()[0] || ''
+                },
+                notes: {
+                    plantSyncCode: plantProfile.syncCode || '',
+                    planId: plan.id,
+                    daysGranted: String(totalDaysToAdd)
+                },
+                theme: { color: '#075985' },
+                handler: function(response) {
+                    const now = Date.now();
+                    const baseStart = (sub.expiresAt && sub.expiresAt > now) ? sub.expiresAt : now;
+                    const newExpiry = baseStart + (totalDaysToAdd * 24 * 60 * 60 * 1000);
+
+                    sub.status = 'active';
+                    sub.planId = plan.id;
+                    sub.planName = isFirstTimeYearly ? '12 + 1 Months Pro Plan' : plan.name;
+                    sub.expiresAt = newExpiry;
+                    sub.hasPaidBefore = true;
+                    sub.lastPaymentId = response.razorpay_payment_id || ('pay_' + now);
+                    sub.paymentHistory = sub.paymentHistory || [];
+                    sub.paymentHistory.push({
+                        paymentId: response.razorpay_payment_id || ('pay_' + now),
+                        planId: plan.id,
+                        amount: plan.amountInr,
+                        daysAdded: totalDaysToAdd,
+                        paidAt: now
+                    });
+
+                    persistData();
+                    closeSubscriptionModal();
+                    updateSubscriptionUIAndGate();
+                    showToast(`🎉 પેમેન્ટ સફળ! ${totalDaysToAdd} દિવસ માટે પ્લાન ચાલુ થઈ ગયો!`);
+                }
+            };
+
+            try {
+                const rzp = new Razorpay(options);
+                rzp.open();
+            } catch (err) {
+                showToast('❌ Razorpay ખોલવામાં ભૂલ આવી.', 'error');
+            }
+        }
+
+        // Super Admin VIP Functions
+        function renderSuperAdminPanel() {
+            const keyInput = document.getElementById('sa-razorpay-key');
+            if (keyInput) keyInput.value = superAdminConfig.razorpayKeyId || '';
+            const tbody = document.getElementById('sa-vip-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+            superAdminConfig.vipNumbers.forEach(item => {
+                tbody.innerHTML += `
+                    <tr>
+                        <td class="py-2.5 px-4 font-mono font-extrabold text-slate-900">+91 ${item.phone}</td>
+                        <td class="py-2.5 px-4 font-semibold">${item.label || 'VIP Free'}</td>
+                        <td class="py-2.5 px-4">
+                            <span class="px-2 py-0.5 rounded-full text-xs font-bold ${item.isMaster ? 'bg-purple-100 text-purple-900' : 'bg-emerald-100 text-emerald-800'}">
+                                ${item.isMaster ? '👑 Master Super Admin' : '⭐ Lifetime Free'}
+                            </span>
+                        </td>
+                        <td class="py-2.5 px-4 text-right">
+                            ${item.isMaster ? '<span class="text-xs text-slate-400">Protected</span>' : `<button type="button" onclick="removeVipFreeNumber('${item.phone}')" class="px-2.5 py-1 rounded bg-red-100 text-red-700 text-xs font-bold">Remove</button>`}
+                        </td>
+                    </tr>`;
+            });
+        }
+
+        function saveSuperAdminConfig() {
+            if (!isCurrentUserSuperAdmin()) return;
+            const val = (document.getElementById('sa-razorpay-key')?.value || '').trim();
+            if (!val) { showToast('Razorpay Key ID નાખો!', 'error'); return; }
+            superAdminConfig.razorpayKeyId = val;
+            saveSuperAdminConfigToLocalAndCloud();
+            showToast('✅ Razorpay Key ID સેવ થઈ ગઈ!');
+        }
+
+        function addVipFreeNumber(e) {
+            e.preventDefault();
+            if (!isCurrentUserSuperAdmin()) return;
+            const rawPhone = document.getElementById('sa-new-vip-phone')?.value || '';
+            const label = (document.getElementById('sa-new-vip-label')?.value || '').trim() || 'VIP Free Member';
+            const ph = normalizeTenDigitPhone(rawPhone);
+            if (ph.length !== 10) { showToast('સાચો 10 અંકનો મોબાઈલ નંબર નાખો!', 'error'); return; }
+            if (superAdminConfig.vipNumbers.some(v => normalizeTenDigitPhone(v.phone) === ph)) {
+                showToast('આ નંબર પહેલેથી Free VIP લિસ્ટમાં છે!', 'info');
+                return;
+            }
+            superAdminConfig.vipNumbers.push({ phone: ph, label, isMaster: false });
+            saveSuperAdminConfigToLocalAndCloud();
+            document.getElementById('sa-new-vip-phone').value = '';
+            document.getElementById('sa-new-vip-label').value = '';
+            renderSuperAdminPanel();
+            showToast(`✅ +91 ${ph} ને Lifetime Free Access મળી ગયું!`);
+        }
+
+        function removeVipFreeNumber(phone) {
+            if (!isCurrentUserSuperAdmin() || phone === MASTER_SUPER_ADMIN_PHONE) return;
+            showConfirm('Remove Free VIP?', `શું +91 ${phone} નો Free Access હટાવવો છે?`, () => {
+                superAdminConfig.vipNumbers = superAdminConfig.vipNumbers.filter(v => normalizeTenDigitPhone(v.phone) !== phone);
+                saveSuperAdminConfigToLocalAndCloud();
+                renderSuperAdminPanel();
+                showToast('Removed from Free VIP list.', 'info');
             });
         }
 
@@ -1312,6 +1785,27 @@
             });
             return `C-${String(maxNum + 1).padStart(3, '0')}`;
         }
+
+        function ensureAllCustomerNumbers() {
+            if (!Array.isArray(customers)) return;
+            let maxNum = 0;
+            customers.forEach(c => {
+                const m = (c.custNo || '').match(/(\d+)$/);
+                if (m) maxNum = Math.max(maxNum, parseInt(m[1], 10));
+            });
+            let changed = false;
+            customers.forEach(c => {
+                if (!c.custNo || !String(c.custNo).trim()) {
+                    maxNum += 1;
+                    c.custNo = `C-${String(maxNum).padStart(3, '0')}`;
+                    changed = true;
+                }
+            });
+            if (changed && typeof window.saveLocalOnly === 'function') {
+                window.saveLocalOnly();
+            }
+        }
+        window.ensureAllCustomerNumbers = ensureAllCustomerNumbers;
 
         function customerMatchesQuery(cust, q) {
             if (!q) return true;
@@ -1698,9 +2192,10 @@
         function cleanPhoneForWhatsApp(p) { let d = (p || '').replace(/\D/g, ''); return d.length === 10 ? '91' + d : d; }
 
         function switchTab(tabName) {
-            if (isDemoMode && ['billing', 'billhistory', 'hisab', 'settings'].includes(tabName)) { blockIfDemoBilling('Main Billing & Hisab'); return; }
+            if (isDemoMode && ['billing', 'billhistory', 'hisab', 'settings', 'superadmin'].includes(tabName)) { blockIfDemoBilling('Main Billing & Hisab'); return; }
+            if (tabName === 'superadmin' && !isCurrentUserSuperAdmin()) { showToast('Access Denied: Master Super Admin Only!', 'error'); return; }
             if (['settings', 'hisab'].includes(tabName) && !isAdminMode) { showToast('Owner Admin PIN જરૂરી છે!', 'error'); handleRoleToggle(); return; }
-            ['daily', 'history', 'billhistory', 'cashsale', 'customerlist', 'customers', 'billing', 'payments', 'expenses', 'hisab', 'settings', 'profile', 'about', 'privacy'].forEach(t => {
+            ['daily', 'history', 'billhistory', 'cashsale', 'customerlist', 'customers', 'billing', 'payments', 'expenses', 'hisab', 'settings', 'profile', 'about', 'privacy', 'superadmin'].forEach(t => {
                 document.getElementById(`view-${t}`)?.classList.toggle('hidden', t !== tabName);
             });
             if (tabName === 'daily') { renderDailyEntryBoard(); renderTodayEntriesTable(); }
@@ -1715,6 +2210,7 @@
             else if (tabName === 'hisab') renderOwnerHisab();
             else if (tabName === 'settings') loadSettingsForm();
             else if (tabName === 'profile') updateAccountProfileUI();
+            else if (tabName === 'superadmin') renderSuperAdminPanel();
         }
 
         function getCustomerLedger(customerId, upToMonth = null) {
@@ -2412,6 +2908,7 @@
 
         window.refreshAllViews = function() {
             updateHeaderBranding(); updateAccountProfileUI(); updateDashboardStats();
+            updateSubscriptionUIAndGate();
             renderDailyEntryBoard(); renderTodayEntriesTable(); renderAllHistoryTable();
             populateBillHistoryFilters(); renderAllMonthlyBillsHistory(); renderCashSalesTable();
             renderCustomersTable(); populateCustomerSelects(); generateMonthlyBill();
@@ -2419,7 +2916,7 @@
         };
 
         window.addEventListener('DOMContentLoaded', () => {
-            loadUserAccount(); loadLocalData();
+            loadSuperAdminConfig(); loadUserAccount(); loadLocalData();
             const today = getTodayStr(), curMonth = getCurrentMonthStr();
             ['entry-date', 'pay-date', 'full-cash-date', 'exp-date', 'bill-date-input', 'hisab-day-input'].forEach(id => { const el = document.getElementById(id); if (el) el.value = today; });
             ['exp-filter-month', 'bill-month-select', 'hisab-month-input'].forEach(id => { const el = document.getElementById(id); if (el) el.value = curMonth; });
@@ -2427,6 +2924,7 @@
             applyRoleUI(); switchTab('daily');
             if (!currentUserAccount) openAuthScreen();
             else if (!plantProfile.isConfigured || !plantProfile.name || !plantProfile.syncCode) openSetupWizard();
+            else updateSubscriptionUIAndGate();
         });
     </script>
 
@@ -2522,7 +3020,7 @@
                 if (Array.isArray(p.payments)) payments = p.payments;
                 if (Array.isArray(p.cashSales)) cashSales = p.cashSales;
                 if (Array.isArray(p.expenses)) expenses = p.expenses;
-                ensureAllCustomerNumbers();
+                if (typeof window.ensureAllCustomerNumbers === 'function') window.ensureAllCustomerNumbers();
                 if (p.plantProfile) plantProfile = { ...plantProfile, ...p.plantProfile, syncCode: cleanRoom, isConfigured: true };
                 window.saveLocalOnly(); window.refreshAllViews();
             } finally { isApplyingRemote = false; }
@@ -2566,6 +3064,13 @@
             } catch (err) { setSyncBadge(false, 'Sync Failed', `${err.code || err.message}`); }
         };
 
+        window.pushSuperAdminConfigCloud = async function(cfgObj) {
+            if (!db) return;
+            try {
+                await setDoc(doc(db, 'saas_admin', 'global_config'), { ...cfgObj, updatedAt: Date.now() }, { merge: true });
+            } catch (e) {}
+        };
+
         window.reinitCloudSync = async function() {
             if (isDemoMode) return;
             try {
@@ -2574,6 +3079,24 @@
                 else { app = getApps()[0]; if (!db) db = getFirestore(app); }
                 auth = getAuth(app);
                 if (!auth.currentUser) { try { await signInAnonymously(auth); } catch (e) {} }
+                try {
+                    const saSnap = await getDocFromServer(doc(db, 'saas_admin', 'global_config'));
+                    if (saSnap.exists()) {
+                        const d = saSnap.data();
+                        if (d.razorpayKeyId) superAdminConfig.razorpayKeyId = d.razorpayKeyId;
+                        if (Array.isArray(d.vipNumbers)) {
+                            const map = new Map();
+                            DEFAULT_VIP_FREE_LIST.forEach(item => map.set(item.phone, item));
+                            d.vipNumbers.forEach(item => {
+                                const ph = normalizeTenDigitPhone(item.phone);
+                                if (ph.length === 10 && !map.has(ph)) map.set(ph, { phone: ph, label: item.label || 'VIP Free', isMaster: ph === MASTER_SUPER_ADMIN_PHONE });
+                            });
+                            superAdminConfig.vipNumbers = Array.from(map.values());
+                        }
+                        localStorage.setItem(SUPER_ADMIN_CONFIG_KEY, JSON.stringify(superAdminConfig));
+                        updateSubscriptionUIAndGate();
+                    }
+                } catch (e) {}
                 await window.startFirebaseRoomListener(plantProfile?.syncCode || '');
             } catch (err) { setSyncBadge(false, 'Offline Mode', `${err.code || err.message}`); }
         };
