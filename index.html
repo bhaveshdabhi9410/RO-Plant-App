@@ -1,3 +1,13 @@
+<link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#075985">
+    <link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/3105/3105807.png">
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('sw.js').catch(() => {});
+        });
+      }
+    </script>
 નંબર નાખો!', 'error');
 return;
 }
