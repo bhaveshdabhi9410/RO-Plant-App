@@ -576,8 +576,8 @@
     <!-- Main Content Container -->
     <main class="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6 flex-1 space-y-6">
 
-        <!-- Top 4 Summary Cards -->
-        <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 no-print">
+        <!-- Top 4 Summary Cards (Shown ONLY in Daily Entry tab) -->
+        <section id="daily-summary-cards" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 no-print">
             <div onclick="switchTab('customerlist')" class="cursor-pointer bg-white rounded-2xl p-4 shadow-xs border border-slate-200/80 hover:border-sky-300 transition flex items-center justify-between">
                 <div>
                     <p class="text-xs font-medium text-slate-500">Total Customers</p>
@@ -2954,6 +2954,7 @@
             };
             const subEl = document.getElementById('current-view-subtitle');
             if (subEl && TAB_SUBTITLES[tabName]) subEl.textContent = TAB_SUBTITLES[tabName];
+            document.getElementById('daily-summary-cards')?.classList.toggle('hidden', tabName !== 'daily');
             ['daily', 'history', 'billhistory', 'cashsale', 'customerlist', 'customers', 'billing', 'payments', 'expenses', 'hisab', 'settings', 'profile', 'about', 'privacy', 'community', 'superadmin'].forEach(t => {
                 document.getElementById(`view-${t}`)?.classList.toggle('hidden', t !== tabName);
             });
